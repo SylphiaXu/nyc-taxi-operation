@@ -1,0 +1,18 @@
+{
+  "dataset_name": "weather_zone_hour.parquet",
+  "source_sha256": "9bc134dc0b01596d174081b647efc6c498f4ab12f253bc4f5a2828df0aecd6ff",
+  "normalized_sha256": "026571a3a72487cc8b3199e26b564b90344882306306a073f86f1f57a92d949e",
+  "source_zone_hour_rows": 2294596,
+  "grid_hour_rows": 70064,
+  "zones": 262,
+  "grids": 8,
+  "min_hour_utc": "2025-01-01T00:00:00-05:00",
+  "max_hour_utc": "2025-12-31T23:00:00-05:00",
+  "normalization": "Lossless unique weather_grid_id + UTC hour; identical repeated zone measurements checked",
+  "provider": "Open-Meteo Historical Weather API / Copernicus ERA5",
+  "attribution_url": "https://open-meteo.com/en/docs/historical-weather-api",
+  "terms_url": "https://open-meteo.com/en/terms",
+  "data_license": "CC BY 4.0",
+  "project_source_provenance": "docs/data_sources/weather_provenance.json",
+  "coverage_note": "C-reviewed 2025 zone-hour data; both ambiguous local fall-back hours excluded; no 2026 weather included"
+}

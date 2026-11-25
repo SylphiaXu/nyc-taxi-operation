@@ -3,8 +3,107 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  actual-full:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-full]')
+    needs: postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: taxi_verify
+          POSTGRES_PASSWORD: ephemeral-verification-only
+          POSTGRES_DB: taxi_verification
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U taxi_verify -d taxi_verification"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGUSER: taxi_verify
+      PGPASSWORD: ephemeral-verification-only
+      PGDATABASE: taxi_verification
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/verify_real_database.py --full
+      - name: Export portable warehouse backup
+        run: >-
+          docker exec -e PGPASSWORD=ephemeral-verification-only ${{ job.services.postgres.id }}
+          pg_dump -U taxi_verify -d taxi_verification --no-owner --no-privileges -Fc
+          > outputs/database_verification/NYC_Taxi_Warehouse.dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-postgres-full
+          path: outputs/database_verification/
   integration:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pytest
+      - run: python -m pytest tests -q
+  actual-pilot:
+    needs: postgres
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: taxi_verify
+          POSTGRES_PASSWORD: ephemeral-verification-only
+          POSTGRES_DB: taxi_verification
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U taxi_verify -d taxi_verification"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGUSER: taxi_verify
+      PGPASSWORD: ephemeral-verification-only
+      PGDATABASE: taxi_verification
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/verify_real_database.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-postgres-pilot
+          path: outputs/database_verification/
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: taxi_test_owner
+          POSTGRES_PASSWORD: ephemeral-ci-only
+          POSTGRES_DB: taxi_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U taxi_test_owner -d taxi_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGUSER: taxi_test_owner
+      PGPASSWORD: ephemeral-ci-only
+      PGDATABASE: taxi_test
+      RUN_POSTGRES_TESTS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
