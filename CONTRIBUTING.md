@@ -6,8 +6,8 @@ For a private repository, the instructor also needs access if the course require
 
 | Owner | Main analytical perspective | Shared engineering responsibility |
 |---|---|---|
-| A | Time, calendar, peak shifts and holiday comparisons | Time transformation, common row key, integrated pipeline checks |
-| B | Pickup zones, destinations, OD and distance | Spatial validation, warehouse schema/loading and spatial query checks |
+| A | Time, calendar, peak shifts and holiday comparisons | PostgreSQL schema/loading, time transformation and database reconciliation |
+| B | Pickup zones, destinations, OD and distance | Spatial validation, shared aggregation/query functions and OD extensions |
 | C | Weather associations and fare distributions | Weather mapping, fare-quality rules, application integration and demo |
 
 Each owner is responsible for understanding their data, producing an executable
@@ -18,11 +18,16 @@ shared during integration; it does not replace the analytical responsibility abo
 
 Follow the [current staged delivery plan](docs/SCHEDULE_2026-12-05_CN.md).
 While A is available before November 29, A prioritizes the shared ETL, an initial
-working PostgreSQL database and basic Python/SQL queries. B then takes over ongoing
-database work and spatial queries; C connects the frontend and validates the
+working PostgreSQL database and basic Python/SQL queries. A owns the initial
+warehouse and handoff; B extends analytical queries and spatial/OD outputs, while
+C connects the frontend and validates the
 weather/fare behavior. Each member still develops and explains their own analytical
 perspective. This sequence replaces the earlier plan that left the initial database
 until B returned.
+
+The implemented database interface and loading steps are documented in
+[A's database walkthrough](docs/A_DATABASE_WALKTHROUGH_CN.md). Each teammate can
+load the same checksummed bundle into a local database for independent work.
 
 ## Small, reviewable changes
 
@@ -51,3 +56,4 @@ one snapshot; later genuine commits and reviews document the collaboration.
 The notebook runs from a clean kernel, names its data version and scope, reports
 sample sizes and missingness, uses a fair denominator, and includes a finding
 supported by the executed output. A teammate can explain the result and reproduce it.
+

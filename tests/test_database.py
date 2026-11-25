@@ -99,6 +99,25 @@ def test_city_refresh_preserves_zero_hour_exposure_and_reconciles_sources(db,tmp
     assert profile.trip_count.sum()==5 and profile.eligible_hours.sum()==744
 
 
+def test_fall_dst_uses_real_elapsed_minutes_without_counting_ambiguous_zero_hours(db,tmp_path):
+    source='green_tripdata_2025-11.parquet'
+    raw=pd.DataFrame({'lpep_pickup_datetime':pd.to_datetime(['2025-11-02 00:30','2025-11-02 02:30','2025-11-02 01:30']),
+        'lpep_dropoff_datetime':pd.to_datetime(['2025-11-02 02:30','2025-11-02 02:40','2025-11-02 01:40']),
+        'PULocationID':[161]*3,'DOLocationID':[162]*3,'fare_amount':[20.]*3,'total_amount':[25.]*3})
+    detail=tmp_path/('trip_time_'+source)
+    frame=transform(raw,'green',source,'2025-11',0);frame.to_parquet(detail,index=False)
+    qa=tmp_path/'qa_november.json'
+    qa.write_text(json.dumps({'source_file':source,'source_rows':3,'output_rows':3,'source_sha256':'a'*64,
+        'source_bytes':100,'is_valid_pickup_time':2,'is_valid_duration':2}))
+    load_time_source(db,detail,qa)
+    row=zone_summary(db,start_date='2025-11-02',end_date='2025-11-02',hours=[0,1,2],zone_ids=[161]).iloc[0]
+    assert row.trip_count==2 and row.eligible_hours==2
+    assert row.duration_minutes_sum==190
+    refresh_city_summary(db)
+    coverage=db.execute('SELECT count(*) n,count(*) FILTER(WHERE eligible_for_hourly_analysis) eligible FROM taxi.city_time_hour').fetchone()
+    assert coverage['n']==721 and coverage['eligible']==719
+
+
 def test_exposure_includes_zero_hours_and_keeps_separate_samples(db,tmp_path):
     load_time_source(db,*sample(tmp_path))
     row=zone_summary(db,start_date='2025-01-01',end_date='2025-01-01',hours=[0,1],zone_ids=[161]).iloc[0]

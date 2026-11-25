@@ -69,6 +69,16 @@ docker compose up -d
 
 ## 第 3 步：先建空表，再加载数据
 
+已下载并解压完整导入包的话，可以用一个命令完成本节所有加载，并核对包内文件的哈希、参考表和最终数据库数量：
+
+```bat
+python scripts/load_database_bundle.py --directory data/prepared
+```
+
+成功时最后出现 `Database loaded and reconciled`，核对报告保存在 `outputs/database_check.json`。若只想先检查导入包是否完整，追加 `--validate-only`，此时不连接数据库。
+
+下面是分步命令，帮助理解这一键脚本分别做了什么；已经使用上面命令成功加载，就不必再执行一遍：
+
 ```powershell
 .\.venv\Scripts\python.exe -m src.database init
 .\.venv\Scripts\python.exe -m src.database load-references
@@ -113,6 +123,15 @@ docker compose up -d
 不要用全年总数直接比较只有少数天的假日和很多天的普通工作日。`avg_trips_per_hour` 使用实际符合条件的小时数，包含正常的零接客小时。接客次数描述已经完成的行程，不等于全部需求。
 
 随后再通过 `zone_summary(..., day_types=[...])` 下钻同一时间窗口的区域差异，并与 B/C 共同完成时间 × 区域 × 天气分析。2026 年只与 2025 年相同的 1–9 月比较，不与 2025 全年直接比较。
+
+交互式分析已放在 `notebooks/02_database_time_analysis.ipynb`。在 Anaconda Prompt 的项目目录运行：
+
+```bat
+python -m pip install -r requirements-analysis.txt
+python -m jupyter lab
+```
+
+在网页中打开该 notebook，从上往下执行。它先核对数据库，再输出日历类型的小时曲线、有效时长曲线和区域下钻表。没有实际执行的单元格不代表已有结论。
 
 ## 第 6 步：交接给 B 和 C
 
