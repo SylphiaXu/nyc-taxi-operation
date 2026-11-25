@@ -20,10 +20,10 @@ Start with the [step-by-step Chinese database walkthrough](docs/A_DATABASE_WALKT
 It covers Anaconda on Windows, isolated PostgreSQL setup, loading the 42-source
 aggregate bundle, reconciliation, time queries and the B/C query interface.
 
-The `taxi` warehouse has been tested against real PostgreSQL: 19 checks passed and
-the official January 2025 Green source (48,326 input rows) completed loading,
-querying and unchanged-input rerun verification. Full-scope database verification
-is a separate Actions job; see its report before claiming all sources are loaded.
+The `taxi` warehouse has been tested against real PostgreSQL: 20 checks passed,
+and all 42 reviewed sources (83,277,166 input records) completed aggregation,
+loading, reconciliation and unchanged-input rerun verification. See the
+[actual verification and time baseline](reports/database/README.md).
 The Actions database is temporary and is not a continuously hosted team database.
 
 ## Current scope and status
@@ -38,7 +38,7 @@ and live application are finished.
 | B — space | Zone/distance transformation, reference boundaries, per-file quality report | Same 42 source files; develop spatial and OD analysis |
 | C — weather / fares | Weather preparation, fare cleaning, joined workflow and supplied QA | Reviewed joined workflow supports **2025 only**; 2026 integration remains to be extended |
 | Shared integration | Batch entry point combining A/B/C transformations | Seven synthetic/reference checks and an actual Jan 2025 Green pilot; full-scope integrated rerun still required |
-| Warehouse | Versioned `taxi` schema, source loading, audit and query modules | Actual PostgreSQL pilot verified; load the bundle on the team's machine for continued use |
+| Warehouse | Versioned `taxi` schema, source loading, audit and query modules | All 42 sources verified in PostgreSQL; load the bundle on the team's machine for continued use |
 | Application | Reserved `app/` folder and agreed intended behavior | Working Streamlit/API demo still to implement |
 
 The inspected time delivery contains **83,277,166 records**, from 42 monthly source

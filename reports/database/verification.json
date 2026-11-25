@@ -1,0 +1,384 @@
+{
+  "status": "PASS",
+  "scope": "full-42-sources",
+  "postgres_version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "warehouse": {
+    "status": "PASS",
+    "sources": {
+      "source_files": 42,
+      "input_rows": "83277166",
+      "raw_source_bytes": "1432696813",
+      "valid_pickup_rows": "83264670",
+      "valid_duration_rows": "82268857"
+    },
+    "zone_hour": {
+      "fact_rows": 2742484,
+      "valid_pickup_rows": "83264670",
+      "valid_duration_rows": "82268857"
+    },
+    "references": [
+      {
+        "name": "calendar",
+        "row_count": 730
+      },
+      {
+        "name": "weather_map",
+        "row_count": 262
+      },
+      {
+        "name": "zones",
+        "row_count": 266
+      }
+    ],
+    "weather": {
+      "grid_hours": 70064
+    },
+    "city_time": {
+      "rows": 30622
+    },
+    "database_bytes": 872486591
+  },
+  "sources_verified": [
+    {
+      "source_file": "green_tripdata_2025-01.parquet",
+      "status": "loaded",
+      "input_rows": 48326,
+      "fact_rows": 13886,
+      "valid_pickup_rows": 48283,
+      "valid_duration_rows": 48002
+    },
+    {
+      "source_file": "green_tripdata_2025-02.parquet",
+      "status": "loaded",
+      "input_rows": 46621,
+      "fact_rows": 13305,
+      "valid_pickup_rows": 46602,
+      "valid_duration_rows": 46116
+    },
+    {
+      "source_file": "green_tripdata_2025-03.parquet",
+      "status": "loaded",
+      "input_rows": 51539,
+      "fact_rows": 15590,
+      "valid_pickup_rows": 51528,
+      "valid_duration_rows": 50929
+    },
+    {
+      "source_file": "green_tripdata_2025-04.parquet",
+      "status": "loaded",
+      "input_rows": 52132,
+      "fact_rows": 15274,
+      "valid_pickup_rows": 52120,
+      "valid_duration_rows": 51504
+    },
+    {
+      "source_file": "green_tripdata_2025-05.parquet",
+      "status": "loaded",
+      "input_rows": 55399,
+      "fact_rows": 15935,
+      "valid_pickup_rows": 55389,
+      "valid_duration_rows": 54801
+    },
+    {
+      "source_file": "green_tripdata_2025-06.parquet",
+      "status": "loaded",
+      "input_rows": 49390,
+      "fact_rows": 15074,
+      "valid_pickup_rows": 49374,
+      "valid_duration_rows": 48898
+    },
+    {
+      "source_file": "green_tripdata_2025-07.parquet",
+      "status": "loaded",
+      "input_rows": 48205,
+      "fact_rows": 15630,
+      "valid_pickup_rows": 48192,
+      "valid_duration_rows": 47949
+    },
+    {
+      "source_file": "green_tripdata_2025-08.parquet",
+      "status": "loaded",
+      "input_rows": 46306,
+      "fact_rows": 15676,
+      "valid_pickup_rows": 46283,
+      "valid_duration_rows": 46049
+    },
+    {
+      "source_file": "green_tripdata_2025-09.parquet",
+      "status": "loaded",
+      "input_rows": 48893,
+      "fact_rows": 15712,
+      "valid_pickup_rows": 48860,
+      "valid_duration_rows": 48674
+    },
+    {
+      "source_file": "green_tripdata_2025-10.parquet",
+      "status": "loaded",
+      "input_rows": 49416,
+      "fact_rows": 15454,
+      "valid_pickup_rows": 49395,
+      "valid_duration_rows": 49189
+    },
+    {
+      "source_file": "green_tripdata_2025-11.parquet",
+      "status": "loaded",
+      "input_rows": 46912,
+      "fact_rows": 15231,
+      "valid_pickup_rows": 46836,
+      "valid_duration_rows": 46618
+    },
+    {
+      "source_file": "green_tripdata_2025-12.parquet",
+      "status": "loaded",
+      "input_rows": 48236,
+      "fact_rows": 15389,
+      "valid_pickup_rows": 48210,
+      "valid_duration_rows": 47963
+    },
+    {
+      "source_file": "green_tripdata_2026-01.parquet",
+      "status": "loaded",
+      "input_rows": 40272,
+      "fact_rows": 14048,
+      "valid_pickup_rows": 40250,
+      "valid_duration_rows": 40110
+    },
+    {
+      "source_file": "green_tripdata_2026-02.parquet",
+      "status": "loaded",
+      "input_rows": 37373,
+      "fact_rows": 13020,
+      "valid_pickup_rows": 37362,
+      "valid_duration_rows": 37224
+    },
+    {
+      "source_file": "green_tripdata_2026-03.parquet",
+      "status": "loaded",
+      "input_rows": 44208,
+      "fact_rows": 15471,
+      "valid_pickup_rows": 44199,
+      "valid_duration_rows": 43991
+    },
+    {
+      "source_file": "green_tripdata_2026-04.parquet",
+      "status": "loaded",
+      "input_rows": 44238,
+      "fact_rows": 15328,
+      "valid_pickup_rows": 44235,
+      "valid_duration_rows": 44024
+    },
+    {
+      "source_file": "green_tripdata_2026-05.parquet",
+      "status": "loaded",
+      "input_rows": 44921,
+      "fact_rows": 15343,
+      "valid_pickup_rows": 44911,
+      "valid_duration_rows": 44705
+    },
+    {
+      "source_file": "green_tripdata_2026-06.parquet",
+      "status": "loaded",
+      "input_rows": 44163,
+      "fact_rows": 15275,
+      "valid_pickup_rows": 44150,
+      "valid_duration_rows": 43977
+    },
+    {
+      "source_file": "green_tripdata_2026-07.parquet",
+      "status": "loaded",
+      "input_rows": 41252,
+      "fact_rows": 14821,
+      "valid_pickup_rows": 41236,
+      "valid_duration_rows": 41099
+    },
+    {
+      "source_file": "green_tripdata_2026-08.parquet",
+      "status": "loaded",
+      "input_rows": 40687,
+      "fact_rows": 14628,
+      "valid_pickup_rows": 40673,
+      "valid_duration_rows": 40556
+    },
+    {
+      "source_file": "green_tripdata_2026-09.parquet",
+      "status": "loaded",
+      "input_rows": 46676,
+      "fact_rows": 16275,
+      "valid_pickup_rows": 46650,
+      "valid_duration_rows": 46543
+    },
+    {
+      "source_file": "yellow_tripdata_2025-01.parquet",
+      "status": "loaded",
+      "input_rows": 3475226,
+      "fact_rows": 97014,
+      "valid_pickup_rows": 3475204,
+      "valid_duration_rows": 3471950
+    },
+    {
+      "source_file": "yellow_tripdata_2025-02.parquet",
+      "status": "loaded",
+      "input_rows": 3577543,
+      "fact_rows": 102362,
+      "valid_pickup_rows": 3577512,
+      "valid_duration_rows": 3571215
+    },
+    {
+      "source_file": "yellow_tripdata_2025-03.parquet",
+      "status": "loaded",
+      "input_rows": 4145257,
+      "fact_rows": 122557,
+      "valid_pickup_rows": 4145224,
+      "valid_duration_rows": 4121571
+    },
+    {
+      "source_file": "yellow_tripdata_2025-04.parquet",
+      "status": "loaded",
+      "input_rows": 3970553,
+      "fact_rows": 115079,
+      "valid_pickup_rows": 3970546,
+      "valid_duration_rows": 3934393
+    },
+    {
+      "source_file": "yellow_tripdata_2025-05.parquet",
+      "status": "loaded",
+      "input_rows": 4591845,
+      "fact_rows": 129715,
+      "valid_pickup_rows": 4591821,
+      "valid_duration_rows": 4526236
+    },
+    {
+      "source_file": "yellow_tripdata_2025-06.parquet",
+      "status": "loaded",
+      "input_rows": 4322960,
+      "fact_rows": 125640,
+      "valid_pickup_rows": 4322940,
+      "valid_duration_rows": 4253182
+    },
+    {
+      "source_file": "yellow_tripdata_2025-07.parquet",
+      "status": "loaded",
+      "input_rows": 3898963,
+      "fact_rows": 127378,
+      "valid_pickup_rows": 3898956,
+      "valid_duration_rows": 3841958
+    },
+    {
+      "source_file": "yellow_tripdata_2025-08.parquet",
+      "status": "loaded",
+      "input_rows": 3574091,
+      "fact_rows": 124643,
+      "valid_pickup_rows": 3574074,
+      "valid_duration_rows": 3525213
+    },
+    {
+      "source_file": "yellow_tripdata_2025-09.parquet",
+      "status": "loaded",
+      "input_rows": 4251015,
+      "fact_rows": 119113,
+      "valid_pickup_rows": 4251008,
+      "valid_duration_rows": 4192620
+    },
+    {
+      "source_file": "yellow_tripdata_2025-10.parquet",
+      "status": "loaded",
+      "input_rows": 4428699,
+      "fact_rows": 120727,
+      "valid_pickup_rows": 4428686,
+      "valid_duration_rows": 4359465
+    },
+    {
+      "source_file": "yellow_tripdata_2025-11.parquet",
+      "status": "loaded",
+      "input_rows": 4181444,
+      "fact_rows": 120012,
+      "valid_pickup_rows": 4169733,
+      "valid_duration_rows": 4105297
+    },
+    {
+      "source_file": "yellow_tripdata_2025-12.parquet",
+      "status": "loaded",
+      "input_rows": 4305006,
+      "fact_rows": 125857,
+      "valid_pickup_rows": 4304997,
+      "valid_duration_rows": 4245429
+    },
+    {
+      "source_file": "yellow_tripdata_2026-01.parquet",
+      "status": "loaded",
+      "input_rows": 3724889,
+      "fact_rows": 123598,
+      "valid_pickup_rows": 3724882,
+      "valid_duration_rows": 3678503
+    },
+    {
+      "source_file": "yellow_tripdata_2026-02.parquet",
+      "status": "loaded",
+      "input_rows": 3399866,
+      "fact_rows": 112267,
+      "valid_pickup_rows": 3399850,
+      "valid_duration_rows": 3358131
+    },
+    {
+      "source_file": "yellow_tripdata_2026-03.parquet",
+      "status": "loaded",
+      "input_rows": 3952451,
+      "fact_rows": 123383,
+      "valid_pickup_rows": 3952432,
+      "valid_duration_rows": 3902486
+    },
+    {
+      "source_file": "yellow_tripdata_2026-04.parquet",
+      "status": "loaded",
+      "input_rows": 3831240,
+      "fact_rows": 116571,
+      "valid_pickup_rows": 3831228,
+      "valid_duration_rows": 3780866
+    },
+    {
+      "source_file": "yellow_tripdata_2026-05.parquet",
+      "status": "loaded",
+      "input_rows": 4090836,
+      "fact_rows": 120535,
+      "valid_pickup_rows": 4090822,
+      "valid_duration_rows": 4037796
+    },
+    {
+      "source_file": "yellow_tripdata_2026-06.parquet",
+      "status": "loaded",
+      "input_rows": 3837248,
+      "fact_rows": 97719,
+      "valid_pickup_rows": 3837231,
+      "valid_duration_rows": 3786568
+    },
+    {
+      "source_file": "yellow_tripdata_2026-07.parquet",
+      "status": "loaded",
+      "input_rows": 3530109,
+      "fact_rows": 100480,
+      "valid_pickup_rows": 3530063,
+      "valid_duration_rows": 3487004
+    },
+    {
+      "source_file": "yellow_tripdata_2026-08.parquet",
+      "status": "loaded",
+      "input_rows": 3336716,
+      "fact_rows": 99566,
+      "valid_pickup_rows": 3336701,
+      "valid_duration_rows": 3292864
+    },
+    {
+      "source_file": "yellow_tripdata_2026-09.parquet",
+      "status": "loaded",
+      "input_rows": 3876044,
+      "fact_rows": 101903,
+      "valid_pickup_rows": 3876022,
+      "valid_duration_rows": 3827189
+    }
+  ],
+  "source_hashes_checked": true,
+  "rerun_verified_for_each_source": true,
+  "wall_seconds": 194.81,
+  "weather_scope": "Audited 2025 snapshot only; no 2026 weather is claimed",
+  "hosting_note": "Isolated verification database; restore the exported dump into the team database for continued use"
+}
