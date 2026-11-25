@@ -1,0 +1,550 @@
+{
+  "checked_date": "2026-11-25",
+  "folders": [
+    {
+      "folder_id": "10lk9fZVusnKNcoOzsY7vN6X99Bund1Wp",
+      "title": "04_Presentation",
+      "files": [
+        {
+          "id": "1KP-Yrv0e4vzLtEPuvbD1TsF1XtwYcqrH",
+          "name": "Proposal_Addendum_MVP_Team.pptx",
+          "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "bytes": 44564,
+          "url": "https://docs.google.com/presentation/d/1KP-Yrv0e4vzLtEPuvbD1TsF1XtwYcqrH/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-23T01:55:14.218Z"
+        },
+        {
+          "id": "1E5Ph1GTWLpJIetDNucjjGB3vwyDfq4n5",
+          "name": "Member_C_Speaker_Notes.md",
+          "mime_type": "text/markdown",
+          "bytes": 12309,
+          "url": "https://docs.google.com/document/d/1E5Ph1GTWLpJIetDNucjjGB3vwyDfq4n5/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-12T17:15:41.846Z"
+        },
+        {
+          "id": "1J-iZ3zPcGph8J0XTq1K2VGtg0G9nPjwT",
+          "name": "Member_C_P8-P10.pptx",
+          "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "bytes": 54249,
+          "url": "https://docs.google.com/presentation/d/1J-iZ3zPcGph8J0XTq1K2VGtg0G9nPjwT/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-12T17:15:35.249Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1kzb-nbzbUSzyz2GZCkcsUULkD6NnKiVj",
+      "title": "03_Code",
+      "files": [
+        {
+          "id": "1H39gZsXPluyDL0hK8X_vqz5RGjNBoq3T",
+          "name": "guide_sample.json",
+          "mime_type": "application/json",
+          "bytes": 1466,
+          "url": "https://drive.google.com/file/d/1H39gZsXPluyDL0hK8X_vqz5RGjNBoq3T/view?usp=drivesdk",
+          "modified_time": "2026-11-12T02:31:56.536Z"
+        },
+        {
+          "id": "119KvZBOtaRPqM3yZ4Is6Ag2FxmWLP2b3",
+          "name": "guide_sample.py",
+          "mime_type": "text/x-python",
+          "bytes": 1886,
+          "url": "https://drive.google.com/file/d/119KvZBOtaRPqM3yZ4Is6Ag2FxmWLP2b3/view?usp=drivesdk",
+          "modified_time": "2026-11-12T02:31:50.341Z"
+        },
+        {
+          "id": "1j-Lh-KV-ATARcWGeEPdWILtyaoclQcI6",
+          "name": "worked_example.json",
+          "mime_type": "application/json",
+          "bytes": 2399,
+          "url": "https://drive.google.com/file/d/1j-Lh-KV-ATARcWGeEPdWILtyaoclQcI6/view?usp=drivesdk",
+          "modified_time": "2026-11-12T00:04:01.659Z"
+        },
+        {
+          "id": "1n5vQ3drlF5Pg70jd3JTbKCzC-tZ7Flma",
+          "name": "example_query.py",
+          "mime_type": "text/x-python",
+          "bytes": 2474,
+          "url": "https://drive.google.com/file/d/1n5vQ3drlF5Pg70jd3JTbKCzC-tZ7Flma/view?usp=drivesdk",
+          "modified_time": "2026-11-12T00:03:56.739Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1lQ2pcAea04p9gBdRlkI6kiL4lNd5cOzI",
+      "title": "02_Data",
+      "files": [
+        {
+          "id": "1y51Y3-YozmbHcRVznIB0mSbykmLj88se",
+          "name": "NYC_Calendar_2025_2026_Cleaned.zip",
+          "mime_type": "application/zip",
+          "bytes": 1014344,
+          "url": "https://drive.google.com/file/d/1y51Y3-YozmbHcRVznIB0mSbykmLj88se/view?usp=drivesdk",
+          "modified_time": "2026-11-23T15:26:49.351Z"
+        },
+        {
+          "id": "1zWfKD6c-WPSKk1oWjLmE_EEkEw5XtekU",
+          "name": "NYC_Calendar_2025_2026.xlsx",
+          "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "bytes": 1274828,
+          "url": "https://docs.google.com/spreadsheets/d/1zWfKD6c-WPSKk1oWjLmE_EEkEw5XtekU/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-23T15:26:37.826Z"
+        },
+        {
+          "id": "1_a2rNT79ao-RQaad1gcKNBMUDHe_YyZA",
+          "name": "calendar_hourly_2025_2026.csv",
+          "mime_type": "text/csv",
+          "bytes": 2190017,
+          "url": "https://drive.google.com/file/d/1_a2rNT79ao-RQaad1gcKNBMUDHe_YyZA/view?usp=drivesdk",
+          "modified_time": "2026-11-23T15:26:32.661Z"
+        },
+        {
+          "id": "1KR6GSQNm4pXZ0Ou5M0MlFm4w9NiMpgQT",
+          "name": "cleaned data",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1KR6GSQNm4pXZ0Ou5M0MlFm4w9NiMpgQT",
+          "modified_time": "2026-11-23T15:19:02.606Z"
+        },
+        {
+          "id": "1738WhQZdbN_MDv0KYCK6PKlg7xYcrVQk",
+          "name": "NYC_Weather_2025_2026",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1738WhQZdbN_MDv0KYCK6PKlg7xYcrVQk",
+          "modified_time": "2026-11-12T15:53:05.058Z"
+        },
+        {
+          "id": "1J2lvbMJ9jUVL1o4w0A6NgYWsq6bniLaS",
+          "name": "TLC_2025_2026_Raw",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1J2lvbMJ9jUVL1o4w0A6NgYWsq6bniLaS",
+          "modified_time": "2026-11-10T02:34:25.862Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1xIgu6KT1Pm0JLJDj-wveA7fbG-VzLUYo",
+      "title": "01_Proposal_and_Planning",
+      "files": []
+    },
+    {
+      "folder_id": "1KR6GSQNm4pXZ0Ou5M0MlFm4w9NiMpgQT",
+      "title": "cleaned data",
+      "files": [
+        {
+          "id": "1kL6mCa_SE9OPSJ-Hz_kqsrzThI5l4N6i",
+          "name": "Weather",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1kL6mCa_SE9OPSJ-Hz_kqsrzThI5l4N6i",
+          "modified_time": "2026-11-23T15:33:14.813Z"
+        },
+        {
+          "id": "1EXkMsuSJgf7ny-tzMWERAWZgLAllbmxF",
+          "name": "Zones",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1EXkMsuSJgf7ny-tzMWERAWZgLAllbmxF",
+          "modified_time": "2026-11-23T15:33:09.209Z"
+        },
+        {
+          "id": "1k9YsFo_1Iyd0X6pOTlJXK6KDB6xl5kMT",
+          "name": "Time",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1k9YsFo_1Iyd0X6pOTlJXK6KDB6xl5kMT",
+          "modified_time": "2026-11-23T15:32:58.096Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1738WhQZdbN_MDv0KYCK6PKlg7xYcrVQk",
+      "title": "NYC_Weather_2025_2026",
+      "files": [
+        {
+          "id": "1iw5tr4VpZQlouXlTbCzGhlAMD3oQJLu9",
+          "name": "NYC_Weather_2025_2026_Complete.zip",
+          "mime_type": "application/zip",
+          "bytes": 4815335,
+          "url": "https://drive.google.com/file/d/1iw5tr4VpZQlouXlTbCzGhlAMD3oQJLu9/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:01:44.838Z"
+        },
+        {
+          "id": "1G_PaDY3IGoM07e8RJwqnW3bXyxYrIT9P",
+          "name": "validate_and_pack.py",
+          "mime_type": "text/x-python",
+          "bytes": 3231,
+          "url": "https://drive.google.com/file/d/1G_PaDY3IGoM07e8RJwqnW3bXyxYrIT9P/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:01:36.336Z"
+        },
+        {
+          "id": "1srAZG5hsfMMmuBQ5EDpQyNnRC-tTrXZ3",
+          "name": "fetch_nyc_weather.py",
+          "mime_type": "text/x-python",
+          "bytes": 12746,
+          "url": "https://drive.google.com/file/d/1srAZG5hsfMMmuBQ5EDpQyNnRC-tTrXZ3/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:01:30.290Z"
+        },
+        {
+          "id": "16WaFOLhHNwU4SXoQgdNeeqhL8XH1i-Ju",
+          "name": "FIELD_DICTIONARY.json",
+          "mime_type": "application/json",
+          "bytes": 968,
+          "url": "https://drive.google.com/file/d/16WaFOLhHNwU4SXoQgdNeeqhL8XH1i-Ju/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:01:13.106Z"
+        },
+        {
+          "id": "1Gajd05slyTLOoByBh55guArjrmb47yE1",
+          "name": "PROVENANCE_AND_VALIDATION.json",
+          "mime_type": "application/json",
+          "bytes": 17902,
+          "url": "https://drive.google.com/file/d/1Gajd05slyTLOoByBh55guArjrmb47yE1/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:01:07.716Z"
+        },
+        {
+          "id": "1Gx8LyldAOrhfv6LGr_xLQzKi4nhPuX3c",
+          "name": "README.md",
+          "mime_type": "text/markdown",
+          "bytes": 8896,
+          "url": "https://docs.google.com/document/d/1Gx8LyldAOrhfv6LGr_xLQzKi4nhPuX3c/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-12T16:01:01.437Z"
+        },
+        {
+          "id": "1LMyCvXF5zgLfKfbw805E3LhIZdocfYH5",
+          "name": "NYC_Taxi_Zone_Weather_Lookup.csv",
+          "mime_type": "text/csv",
+          "bytes": 36971,
+          "url": "https://drive.google.com/file/d/1LMyCvXF5zgLfKfbw805E3LhIZdocfYH5/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:00:48.688Z"
+        },
+        {
+          "id": "1HkprEBk8j1_fLh_utnt1QfvleWq2ZrYz",
+          "name": "NYC_Hourly_Weather_2026_ERA5.csv",
+          "mime_type": "text/csv",
+          "bytes": 6752669,
+          "url": "https://drive.google.com/file/d/1HkprEBk8j1_fLh_utnt1QfvleWq2ZrYz/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:00:42.512Z"
+        },
+        {
+          "id": "1jGloNdUD40nKTw-h0p-E8NzMIZ2mgwGC",
+          "name": "NYC_Hourly_Weather_2025_ERA5.csv",
+          "mime_type": "text/csv",
+          "bytes": 9020183,
+          "url": "https://drive.google.com/file/d/1jGloNdUD40nKTw-h0p-E8NzMIZ2mgwGC/view?usp=drivesdk",
+          "modified_time": "2026-11-12T16:00:35.477Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1J2lvbMJ9jUVL1o4w0A6NgYWsq6bniLaS",
+      "title": "TLC_2025_2026_Raw",
+      "files": [
+        {
+          "id": "1oSQb08WIj1_3aWmqfbIAa2Nk-Gsybtgr",
+          "name": "README_DATA.md",
+          "mime_type": "text/markdown",
+          "bytes": 2851,
+          "url": "https://docs.google.com/document/d/1oSQb08WIj1_3aWmqfbIAa2Nk-Gsybtgr/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-10T02:50:17.801Z"
+        },
+        {
+          "id": "1oh0U4H3DF0AHtRMp0okS9VTE_3zP5307",
+          "name": "DATA_MANIFEST.csv",
+          "mime_type": "text/csv",
+          "bytes": 9983,
+          "url": "https://drive.google.com/file/d/1oh0U4H3DF0AHtRMp0okS9VTE_3zP5307/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:50:11.117Z"
+        },
+        {
+          "id": "1ABL8rUy0wBuTrq8eh8KpY7JVO04r-1Jc",
+          "name": "Weather_Zones_Dictionaries",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1ABL8rUy0wBuTrq8eh8KpY7JVO04r-1Jc",
+          "modified_time": "2026-11-10T02:38:54.357Z"
+        },
+        {
+          "id": "1qksKib9JruZ8UClxXoiS4lDajjigeRDd",
+          "name": "2026",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1qksKib9JruZ8UClxXoiS4lDajjigeRDd",
+          "modified_time": "2026-11-10T02:34:40.842Z"
+        },
+        {
+          "id": "1cTeI150t6SbGqGUiCx5pOg6278QPSu_1",
+          "name": "2025",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1cTeI150t6SbGqGUiCx5pOg6278QPSu_1",
+          "modified_time": "2026-11-10T02:34:36.295Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1kL6mCa_SE9OPSJ-Hz_kqsrzThI5l4N6i",
+      "title": "Weather",
+      "files": [
+        {
+          "id": "1IAzXiMLlpz0oeZhdCSoIBKmYMx0WSSnp",
+          "name": "鏀惰垂鏁版嵁浣跨敤璇存槑_鍏堢湅杩欓噷-8eed608fdaa147168db490f0f8a95b29.md",
+          "mime_type": "text/markdown",
+          "bytes": 6531,
+          "url": "https://docs.google.com/document/d/1IAzXiMLlpz0oeZhdCSoIBKmYMx0WSSnp/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-25T14:20:46.593Z"
+        },
+        {
+          "id": "1a_8rM9hPatLIfAiBTBAXWdJRS_5Nnqgm",
+          "name": "HANDOFF.md",
+          "mime_type": "text/markdown",
+          "bytes": 6080,
+          "url": "https://docs.google.com/document/d/1a_8rM9hPatLIfAiBTBAXWdJRS_5Nnqgm/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-25T14:11:52.000Z"
+        },
+        {
+          "id": "1DgTFHXLP0Ka0nURh8kVWi8RlLn5gFiQQ",
+          "name": "quality_report_2025.json",
+          "mime_type": "application/json",
+          "bytes": 145900,
+          "url": "https://drive.google.com/file/d/1DgTFHXLP0Ka0nURh8kVWi8RlLn5gFiQQ/view?usp=drivesdk",
+          "modified_time": "2026-11-25T14:11:44.000Z"
+        },
+        {
+          "id": "1nauub3WU8BBx31sFQiNXSp3nzsR0DPAZ",
+          "name": "run_fare_weather.py",
+          "mime_type": "text/x-python-script",
+          "bytes": 11048,
+          "url": "https://drive.google.com/file/d/1nauub3WU8BBx31sFQiNXSp3nzsR0DPAZ/view?usp=drivesdk",
+          "modified_time": "2026-11-25T14:11:02.000Z"
+        },
+        {
+          "id": "1j3iSWf6gdaphV3e7TpahxxedhTMmbkMd",
+          "name": "clean_fare.py",
+          "mime_type": "text/x-python-script",
+          "bytes": 7033,
+          "url": "https://drive.google.com/file/d/1j3iSWf6gdaphV3e7TpahxxedhTMmbkMd/view?usp=drivesdk",
+          "modified_time": "2026-11-25T14:09:56.000Z"
+        },
+        {
+          "id": "1vcuArcXRzeFUDmFvJvvqJjLB-PRmLGGU",
+          "name": "join_weather.py",
+          "mime_type": "text/x-python-script",
+          "bytes": 2266,
+          "url": "https://drive.google.com/file/d/1vcuArcXRzeFUDmFvJvvqJjLB-PRmLGGU/view?usp=drivesdk",
+          "modified_time": "2026-11-24T07:20:06.000Z"
+        },
+        {
+          "id": "1OzhlvDvykohP46uMzANxQQQ0qAwZ18CH",
+          "name": "prepare_weather.py",
+          "mime_type": "text/x-python-script",
+          "bytes": 14948,
+          "url": "https://drive.google.com/file/d/1OzhlvDvykohP46uMzANxQQQ0qAwZ18CH/view?usp=drivesdk",
+          "modified_time": "2026-11-24T07:17:56.000Z"
+        },
+        {
+          "id": "11b1QkNGSYhC5zenpzvBZJ9qGsou69vPE",
+          "name": "weather_class_trip_profiles_2025_01.csv",
+          "mime_type": "text/csv",
+          "bytes": 476,
+          "url": "https://drive.google.com/file/d/11b1QkNGSYhC5zenpzvBZJ9qGsou69vPE/view?usp=drivesdk",
+          "modified_time": "2026-11-24T07:17:44.000Z"
+        },
+        {
+          "id": "1k3_3jvWWv4LhLt8VQwqq52at2fR90qIN",
+          "name": "weather_quality_report.json",
+          "mime_type": "application/json",
+          "bytes": 4184,
+          "url": "https://drive.google.com/file/d/1k3_3jvWWv4LhLt8VQwqq52at2fR90qIN/view?usp=drivesdk",
+          "modified_time": "2026-11-24T06:23:18.000Z"
+        },
+        {
+          "id": "1Kh5jJ7DMBWhyNqQ3zsNZVhjKYgV5swvB",
+          "name": "澶╂皵鏁版嵁浣跨敤璇存槑_鍏堢湅杩欓噷.md",
+          "mime_type": "text/markdown",
+          "bytes": 11063,
+          "url": "https://docs.google.com/document/d/1Kh5jJ7DMBWhyNqQ3zsNZVhjKYgV5swvB/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-24T03:36:41.719Z"
+        },
+        {
+          "id": "10kQTd8z8slu0nCg-mOd9s0iAGvk8LmtE",
+          "name": "quality_report_2025_01.json",
+          "mime_type": "application/json",
+          "bytes": 4582,
+          "url": "https://drive.google.com/file/d/10kQTd8z8slu0nCg-mOd9s0iAGvk8LmtE/view?usp=drivesdk",
+          "modified_time": "2026-11-24T02:26:36.133Z"
+        },
+        {
+          "id": "1ii1ta9dUjNnc5IgQwilgHjS0dmBAuDH_",
+          "name": "weather_zone_hour.parquet",
+          "mime_type": "application/octet-stream",
+          "bytes": 19791688,
+          "url": "https://drive.google.com/file/d/1ii1ta9dUjNnc5IgQwilgHjS0dmBAuDH_/view?usp=drivesdk",
+          "modified_time": "2026-11-24T01:57:27.347Z"
+        },
+        {
+          "id": "1DeaJByvRlsqhwtj-aczOSfgJp9yU1GNv",
+          "name": "repair_weather_parquet.py",
+          "mime_type": "text/x-python-script",
+          "bytes": 2839,
+          "url": "https://drive.google.com/file/d/1DeaJByvRlsqhwtj-aczOSfgJp9yU1GNv/view?usp=drivesdk",
+          "modified_time": "2026-11-24T01:57:11.201Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1EXkMsuSJgf7ny-tzMWERAWZgLAllbmxF",
+      "title": "Zones",
+      "files": [
+        {
+          "id": "1U8hhI-PXhv7Tj0WPajt0CDId42i2vzGQ",
+          "name": "LOCATION_CLEANING.zip",
+          "mime_type": "application/zip",
+          "bytes": 1035238,
+          "url": "https://drive.google.com/file/d/1U8hhI-PXhv7Tj0WPajt0CDId42i2vzGQ/view?usp=drivesdk",
+          "modified_time": "2026-11-24T00:54:38.000Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1k9YsFo_1Iyd0X6pOTlJXK6KDB6xl5kMT",
+      "title": "Time",
+      "files": [
+        {
+          "id": "17JEoyx-WuvaFOUZs6-0rYC5JOVHlSkr3",
+          "name": "鏃堕棿鏁版嵁浣跨敤璇存槑_鍏堢湅杩欓噷.md",
+          "mime_type": "text/markdown",
+          "bytes": 5339,
+          "url": "https://docs.google.com/document/d/17JEoyx-WuvaFOUZs6-0rYC5JOVHlSkr3/edit?usp=drivesdk&ouid=107026132925718434088&rtpof=true&sd=true",
+          "modified_time": "2026-11-24T00:50:22.604Z"
+        },
+        {
+          "id": "1oDqKFuuHvbUeC9n_wrzEs42IRM7kXhFl",
+          "name": "Trip_Time_Analysis_Ready.zip",
+          "mime_type": "application/zip",
+          "bytes": 28707204,
+          "url": "https://drive.google.com/file/d/1oDqKFuuHvbUeC9n_wrzEs42IRM7kXhFl/view?usp=drivesdk",
+          "modified_time": "2026-11-23T23:19:19.199Z"
+        },
+        {
+          "id": "12IgRAbKUQ0OxC7El2NSnA42IGdayWvYq",
+          "name": "data",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/12IgRAbKUQ0OxC7El2NSnA42IGdayWvYq",
+          "modified_time": "2026-11-23T16:02:45.149Z"
+        },
+        {
+          "id": "1gdi_yxrehadFQlP62dVh4rNeeRuI5uzh",
+          "name": "time_hourly_summary.csv",
+          "mime_type": "text/csv",
+          "bytes": 9419045,
+          "url": "https://drive.google.com/file/d/1gdi_yxrehadFQlP62dVh4rNeeRuI5uzh/view?usp=drivesdk",
+          "modified_time": "2026-11-23T15:58:55.619Z"
+        },
+        {
+          "id": "1oJwwUhgIPdr3-VuKtGjYBhOAvbyx13vE",
+          "name": "calendar.csv",
+          "mime_type": "text/csv",
+          "bytes": 144925,
+          "url": "https://drive.google.com/file/d/1oJwwUhgIPdr3-VuKtGjYBhOAvbyx13vE/view?usp=drivesdk",
+          "modified_time": "2026-11-23T15:38:59.689Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1ABL8rUy0wBuTrq8eh8KpY7JVO04r-1Jc",
+      "title": "Weather_Zones_Dictionaries",
+      "files": [
+        {
+          "id": "1dfVsrHU0pnyZ4ju3SU3KZAtt_z-QI3Tj",
+          "name": "taxi_zones.zip",
+          "mime_type": "application/zip",
+          "bytes": 1022574,
+          "url": "https://drive.google.com/file/d/1dfVsrHU0pnyZ4ju3SU3KZAtt_z-QI3Tj/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:44:18.787Z"
+        },
+        {
+          "id": "111tD6RnHFJrTgiVBVsA0f0Y7CvTyqs7F",
+          "name": "weather_2026_metadata.json",
+          "mime_type": "application/json",
+          "bytes": 490,
+          "url": "https://drive.google.com/file/d/111tD6RnHFJrTgiVBVsA0f0Y7CvTyqs7F/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:42:53.256Z"
+        },
+        {
+          "id": "11TjVrQuDdVfYeKO9p-DYhp1GBdlxDa-5",
+          "name": "weather_2025_metadata.json",
+          "mime_type": "application/json",
+          "bytes": 490,
+          "url": "https://drive.google.com/file/d/11TjVrQuDdVfYeKO9p-DYhp1GBdlxDa-5/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:42:29.286Z"
+        },
+        {
+          "id": "1h4ttANKmHIaU7cDIaPP9GAyEBR-MmznP",
+          "name": "Manhattan_Weather_2026_ERA5_raw.json",
+          "mime_type": "application/json",
+          "bytes": 285618,
+          "url": "https://drive.google.com/file/d/1h4ttANKmHIaU7cDIaPP9GAyEBR-MmznP/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:41:51.618Z"
+        },
+        {
+          "id": "1mcE8VH87nyCdAWZinG_ahxXfWIGjJP67",
+          "name": "taxi_zone_lookup.csv",
+          "mime_type": "text/csv",
+          "bytes": 12331,
+          "url": "https://drive.google.com/file/d/1mcE8VH87nyCdAWZinG_ahxXfWIGjJP67/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:41:46.062Z"
+        },
+        {
+          "id": "1qlwtBNb7Y1IewXNbekBqldVgqeCn-gWf",
+          "name": "Manhattan_Weather_2025_ERA5_raw.json",
+          "mime_type": "application/json",
+          "bytes": 380656,
+          "url": "https://drive.google.com/file/d/1qlwtBNb7Y1IewXNbekBqldVgqeCn-gWf/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:41:44.593Z"
+        },
+        {
+          "id": "1mQgbimLYnoBl5sDYm85nbDfBB-9iwOcI",
+          "name": "Manhattan_Hourly_Weather_2026_ERA5.csv",
+          "mime_type": "text/csv",
+          "bytes": 756471,
+          "url": "https://drive.google.com/file/d/1mQgbimLYnoBl5sDYm85nbDfBB-9iwOcI/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:41:37.911Z"
+        },
+        {
+          "id": "1YN5VCASIC2IRwF4dHrFmiFU3EomxCdYO",
+          "name": "Manhattan_Hourly_Weather_2025_ERA5.csv",
+          "mime_type": "text/csv",
+          "bytes": 1010728,
+          "url": "https://drive.google.com/file/d/1YN5VCASIC2IRwF4dHrFmiFU3EomxCdYO/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:41:28.643Z"
+        },
+        {
+          "id": "1fqvvsqJ3VufgsAOD1cUE0ok0gs8aQHJG",
+          "name": "data_dictionary_yellow.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 148556,
+          "url": "https://drive.google.com/file/d/1fqvvsqJ3VufgsAOD1cUE0ok0gs8aQHJG/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:40:38.686Z"
+        },
+        {
+          "id": "1IP39e0q3v9cIjp3n0baZBX7iae1o0HlD",
+          "name": "data_dictionary_hvfhs.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 117347,
+          "url": "https://drive.google.com/file/d/1IP39e0q3v9cIjp3n0baZBX7iae1o0HlD/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:40:32.992Z"
+        },
+        {
+          "id": "1iguAc096aj_KW7c_MKLtmEwpc08sRntz",
+          "name": "data_dictionary_green.pdf",
+          "mime_type": "application/pdf",
+          "bytes": 148750,
+          "url": "https://drive.google.com/file/d/1iguAc096aj_KW7c_MKLtmEwpc08sRntz/view?usp=drivesdk",
+          "modified_time": "2026-11-10T02:40:26.761Z"
+        }
+      ]
+    }
+  ]
+}

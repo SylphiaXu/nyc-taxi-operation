@@ -1,0 +1,23 @@
+﻿holiday_year,holiday_code,holiday_name,actual_date,observed_date,observed_shift_days,source_id,source_url
+2025,new_year,New Year's Day,2025-01-01,2025-01-01,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,mlk,Martin Luther King Jr. Day,2025-01-20,2025-01-20,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,washington,Washington's Birthday,2025-02-17,2025-02-17,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,memorial,Memorial Day,2025-05-26,2025-05-26,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,juneteenth,Juneteenth,2025-06-19,2025-06-19,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,independence,Independence Day,2025-07-04,2025-07-04,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,labor,Labor Day,2025-09-01,2025-09-01,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,columbus,Columbus Day,2025-10-13,2025-10-13,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,veterans,Veterans Day,2025-11-11,2025-11-11,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,thanksgiving,Thanksgiving Day,2025-11-27,2025-11-27,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2025,christmas,Christmas Day,2025-12-25,2025-12-25,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,new_year,New Year's Day,2026-01-01,2026-01-01,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,mlk,Martin Luther King Jr. Day,2026-01-19,2026-01-19,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,washington,Washington's Birthday,2026-02-16,2026-02-16,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,memorial,Memorial Day,2026-05-25,2026-05-25,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,juneteenth,Juneteenth,2026-06-19,2026-06-19,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,independence,Independence Day,2026-07-04,2026-07-03,-1,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,labor,Labor Day,2026-09-07,2026-09-07,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,columbus,Columbus Day,2026-10-12,2026-10-12,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,veterans,Veterans Day,2026-11-11,2026-11-11,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,thanksgiving,Thanksgiving Day,2026-11-26,2026-11-26,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+2026,christmas,Christmas Day,2026-12-25,2026-12-25,0,OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/

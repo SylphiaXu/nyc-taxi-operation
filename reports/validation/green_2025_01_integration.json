@@ -1,0 +1,21 @@
+{
+  "source_file": "green_tripdata_2025-01.parquet",
+  "source_sha256": "84f3a121667157efcbf012c3566a6065df6f8e0312c678cb2f29cd72cc9c0f10",
+  "source_rows": 48326,
+  "output_rows": 48326,
+  "counts": {
+    "is_valid_pickup_time": 48283,
+    "is_valid_duration": 48002,
+    "calendar_matched": 48320,
+    "weather_matched": 48160,
+    "fare_amount_usable": 48135,
+    "total_amount_usable": 48140
+  },
+  "row_key": [
+    "source_file",
+    "source_row_number"
+  ],
+  "status": "PASS",
+  "scope": "2025 integrated time, zone, fare and weather transformations",
+  "note": "Counts are summed across batches; no batch median is used as a whole-file median."
+}

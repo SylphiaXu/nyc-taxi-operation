@@ -1,0 +1,116 @@
+{
+  "input": {
+    "weather_filename": "NYC_Hourly_Weather_2025_ERA5(1).csv",
+    "lookup_filename": "NYC_Taxi_Zone_Weather_Lookup(1).csv",
+    "weather_sha256": "900ac7449445f6c3daa52c5667a14cefe0cf8643a7fb2cd0e205973208345c68",
+    "published_sha256_matches": true
+  },
+  "weather": {
+    "rows": 70080,
+    "grids": 8,
+    "utc_start": "2025-01-01T05:00:00+00:00",
+    "utc_end": "2026-01-01T04:00:00+00:00",
+    "local_start": "2025-01-01 00:00:00",
+    "local_end": "2025-12-31 23:00:00",
+    "missing_measurements": {
+      "temperature_2m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "wind_speed_10m": 0
+    },
+    "duplicate_grid_utc": 0,
+    "duplicate_grid_local_before_dst_exclusion": 8,
+    "dst_ambiguous_grid_rows_excluded": 16,
+    "dst_hour_local": "2025-11-02 01:00",
+    "classes_grid_hours": {
+      "dry": 58617,
+      "rain": 10660,
+      "other_precipitation": 803
+    },
+    "grids_row_counts": {
+      "era5_40.50_-73.75": 8760,
+      "era5_40.50_-74.00": 8760,
+      "era5_40.50_-74.25": 8760,
+      "era5_40.75_-73.75": 8760,
+      "era5_40.75_-74.00": 8760,
+      "era5_40.75_-74.25": 8760,
+      "era5_41.00_-73.75": 8760,
+      "era5_41.00_-74.00": 8760
+    },
+    "units": {
+      "temperature_2m": "C",
+      "precipitation": "mm",
+      "rain": "mm",
+      "snowfall": "cm",
+      "wind_speed_10m": "km/h"
+    },
+    "source": "Open-Meteo Historical Weather API, ERA5 reanalysis (not direct zone observations)",
+    "grid_resolution_degrees": 0.25
+  },
+  "zone_lookup": {
+    "rows": 262,
+    "unique_zone_ids": 262,
+    "zone_id_range": [
+      2,
+      263
+    ],
+    "weather_grids": 8,
+    "borough_counts": {
+      "Queens": 69,
+      "Manhattan": 69,
+      "Brooklyn": 61,
+      "Bronx": 43,
+      "Staten Island": 20
+    },
+    "zones_by_grid": {
+      "era5_40.75_-74.00": 152,
+      "era5_40.75_-73.75": 61,
+      "era5_40.50_-74.00": 23,
+      "era5_40.50_-74.25": 10,
+      "era5_41.00_-74.00": 6,
+      "era5_40.50_-73.75": 5,
+      "era5_41.00_-73.75": 3,
+      "era5_40.75_-74.25": 2
+    },
+    "duplicate_zone_ids": 0
+  },
+  "join_validation": {
+    "status": "PENDING: real Yellow/Green trip data not provided",
+    "trip_row_count_before_after": null,
+    "trip_weather_match_rate": null,
+    "invalid_trip_zones": null,
+    "invalid_trip_timestamps": null,
+    "excluded_fall_back_trip_rows": null
+  },
+  "fare_validation": {
+    "status": "PENDING: real Yellow/Green trip data and data dictionaries not provided"
+  },
+  "zone_hour": {
+    "zone_hour_rows": 2294596,
+    "unique_zone_hours": 2294596,
+    "local_hours_per_zone": 8758,
+    "excluded_zone_hour_rows_due_to_fallback": 524,
+    "zone_hour_missing_weather": 0,
+    "zone_hour_duplicate_keys": 0,
+    "weather_grid_count": 8,
+    "local_hour_start": "2025-01-01 00:00:00",
+    "local_hour_end": "2025-12-31 23:00:00",
+    "output_file": "weather_zone_hour.parquet",
+    "output_format": "parquet (Parquet 1.0 PLAIN + GZIP fallback writer)",
+    "parquet_size_bytes": 26628707,
+    "parquet_row_groups": 262,
+    "parquet_columns": 14,
+    "csv_gzip_backup": "weather_zone_hour.csv.gz",
+    "parquet_validation": "Footer metadata and several compressed data pages decoded and checked internally; independent pyarrow read still recommended before database deployment"
+  },
+  "created_utc": "2026-11-24T01:20:36.203473+00:00",
+  "limitations": [
+    "ERA5 weather represents 8 shared coarse grid series, not 262 independent measurements or street-level precipitation.",
+    "A taxi pickup location is identified by a zone polygon (not the precise street coordinate).",
+    "All trips in the repeated local fallback hour 2025-11-02 01:00 must be excluded or quarantined from weather comparisons; this weather dimension deliberately has no corresponding key.",
+    "Any missing weather on unmatched taxi records must remain missing, not converted to zero rainfall.",
+    "Matching rate / fare anomaly counts cannot be measured until real Yellow/Green taxi trip files are supplied.",
+    "Metadata and readback of minimal pure-Python Parquet encoding verified, but the runtime lacks pyarrow for a fully independent Parquet compatibility test."
+  ]
+}

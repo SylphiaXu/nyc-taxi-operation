@@ -1,0 +1,36 @@
+﻿column,parquet_type,description
+source_file,large_string,原始文件名；联合主键第一部分。
+source_row_number,uint32,原始文件内从0开始的物理行号；联合主键第二部分，未去重/重排。
+service_type,large_string,yellow或green；未包含Uber/Lyft。
+source_month,large_string,来源月份YYYY-MM；不是从异常行程日期猜测。
+pickup_datetime,timestamp[us],统一名称后的原始纽约当地上车时间；无UTC偏移，不覆盖异常值。
+dropoff_datetime,timestamp[us],统一名称后的原始纽约当地下车时间；跨午夜保留完整日期。
+pickup_datetime_utc,"timestamp[us, tz=UTC]",可可靠确定时的UTC上车时间；越界/夏令时歧义或不存在小时为NULL。
+dropoff_datetime_utc,"timestamp[us, tz=UTC]",可可靠确定时的UTC下车时间；歧义或不存在小时不猜测。
+pickup_date,date32[day],上车当地日期，关联calendar.csv的date。
+dropoff_date,date32[day],下车当地日期，可能为次日。
+pickup_date_key,int32,YYYYMMDD；关联calendar.csv的date_key。
+pickup_hour,int8,当地上车小时0-23；未人为预设高峰时段。
+dropoff_hour,int8,当地下车小时0-23。
+pickup_hour_start_utc,"timestamp[us, tz=UTC]",UTC整点小时键；用于可靠天气关联和真实小时汇总。
+duration_minutes_elapsed,double,可计算的UTC经过分钟数，保留负值/零值/超长值供审计。
+trip_duration_minutes,double,默认分析分钟数；仅is_valid_duration为true时有值。
+pickup_missing,bool,上车时间缺失或无法解析。
+dropoff_missing,bool,下车时间缺失或无法解析。
+pickup_outside_project_range,bool,"上车不在[2025-01-01,2027-01-01)纽约当地时间。"
+dropoff_outside_plausible_range,bool,"下车不在[2024-01-01,2028-01-01)预设安全转换范围。"
+pickup_outside_source_month,bool,上车日期不属于来源文件标注月份；保留但默认不计数，避免错月/重复覆盖。
+pickup_dst_ambiguous,bool,秋季重复01时，无法从无偏移时间确定属于哪次。
+dropoff_dst_ambiguous,bool,下车位于秋季重复01时。
+pickup_dst_nonexistent,bool,上车位于春季不存在的02时。
+dropoff_dst_nonexistent,bool,下车位于春季不存在的02时。
+duration_nonpositive,bool,可计算UTC经过时间小于或等于0。
+duration_over_360min,bool,经过时间超过6小时；项目可调检查阈值，不是TLC规定。
+calendar_matched,bool,上车当地日期在已验证日历范围；不等于时间质量完全通过。
+is_valid_pickup_time,bool,上车存在、在项目/来源月内、无夏令时歧义/不存在小时。
+is_valid_duration,bool,有效上车+有效下车+可确定真实经过时间且0<分钟<=360。
+PULocationID,int32,保留原始上车分区编号；未执行B负责的分区清洗。
+DOLocationID,int32,保留原始下车分区编号；未知值未擅自删除。
+trip_distance,double,保留原始英里距离，未作异常距离清洗。
+fare_amount,double,保留原始基础车费；本次没有清洗收费，不应直接当成利润。
+total_amount,double,保留原始乘客总收费；本次没有清洗收费，不含现金小费。

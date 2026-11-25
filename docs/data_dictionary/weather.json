@@ -1,0 +1,15 @@
+{
+  "grain": "one row per weather_grid_id × UTC pickup-hour start",
+  "timezone": "America/New_York for pickup_hour; authoritative time_utc is UTC",
+  "temperature_2m": "degrees C; instantaneous at pickup-hour start",
+  "precipitation": "mm; total over the pickup hour, retrieved from next API timestamp",
+  "rain": "mm liquid precipitation over pickup hour",
+  "snowfall": "cm snowfall over pickup hour, not water-equivalent mm",
+  "wind_speed_10m": "km/h; instantaneous at pickup-hour start",
+  "is_rainy": "rain > 0 mm",
+  "is_dry": "precipitation = 0 mm",
+  "is_dst_ambiguous_hour": "both occurrences of repeated local fall-back hour are true; do not join naively on local timestamps",
+  "local_hour_fold": "0 first occurrence, 1 second occurrence of repeated local hour",
+  "LocationID": "official TLC pickup zone ID; lookup excludes EWR/unknown zones",
+  "weather_grid_id": "shared reference grid, not a weather station or exact pickup location"
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "September 2025, weekdays, pickup 17:00\u201320:00, rain > 0 mm, Manhattan pickups, Yellow+Green",
+  "eligible_hours": 7,
+  "counts": {
+    "yellow": {
+      "matched_rows": 56389,
+      "accepted_rows": 48702,
+      "excluded_rows": 7687
+    },
+    "green": {
+      "matched_rows": 509,
+      "accepted_rows": 500,
+      "excluded_rows": 9
+    }
+  },
+  "top_zones": [
+    {
+      "PULocationID": 161,
+      "trips": 2467,
+      "base_fares": 45900.09,
+      "mean_fare": 18.605630320226997,
+      "mean_duration": 19.397682745574922,
+      "LocationID": 161,
+      "Zone": "Midtown Center",
+      "trips_per_hour": 352.42857142857144,
+      "fares_per_hour": 6557.155714285714
+    },
+    {
+      "PULocationID": 237,
+      "trips": 3113,
+      "base_fares": 42572.64,
+      "mean_fare": 13.675759717314488,
+      "mean_duration": 13.254186743762716,
+      "LocationID": 237,
+      "Zone": "Upper East Side South",
+      "trips_per_hour": 444.7142857142857,
+      "fares_per_hour": 6081.805714285714
+    },
+    {
+      "PULocationID": 162,
+      "trips": 2158,
+      "base_fares": 39109.38,
+      "mean_fare": 18.1229749768304,
+      "mean_duration": 18.619902687673772,
+      "LocationID": 162,
+      "Zone": "Midtown East",
+      "trips_per_hour": 308.2857142857143,
+      "fares_per_hour": 5587.0542857142855
+    },
+    {
+      "PULocationID": 230,
+      "trips": 1713,
+      "base_fares": 35601.15,
+      "mean_fare": 20.78292469352014,
+      "mean_duration": 21.67070441720179,
+      "LocationID": 230,
+      "Zone": "Times Sq/Theatre District",
+      "trips_per_hour": 244.71428571428572,
+      "fares_per_hour": 5085.878571428571
+    },
+    {
+      "PULocationID": 236,
+      "trips": 2490,
+      "base_fares": 33002.03,
+      "mean_fare": 13.253827309236947,
+      "mean_duration": 12.229029451137885,
+      "LocationID": 236,
+      "Zone": "Upper East Side North",
+      "trips_per_hour": 355.7142857142857,
+      "fares_per_hour": 4714.575714285714
+    }
+  ],
+  "method": "Positive base fare and distance; duration >0 and <=180 minutes; unmodified source has no trip ID, so exact duplicates were not dropped automatically. Hour denominator includes all eligible rainy hours, including zero-trip zone hours. This worked example is descriptive, not a causal weather estimate or dispatch recommendation."
+}

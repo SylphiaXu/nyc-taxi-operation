@@ -1,0 +1,40 @@
+﻿start_date,end_date,event_name,event_kind,school_year,source_id,source_url
+2024-12-23,2025-01-01,Winter recess,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-01-20,2025-01-20,MLK Day,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-01-27,2025-01-27,High-school professional development,no_attendance_partial,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-01-29,2025-01-29,Lunar New Year,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-02-17,2025-02-21,Midwinter recess,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-03-31,2025-03-31,Eid al-Fitr,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-04-14,2025-04-18,Spring recess,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-05-26,2025-05-26,Memorial Day,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-06-05,2025-06-05,Eid al-Adha / Anniversary Day,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-06-06,2025-06-06,Clerical day for specified schools,no_attendance_partial,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-06-19,2025-06-19,Juneteenth,closed,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-06-26,2025-06-26,Last day of school,last_day,2024-25,NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf
+2025-09-04,2025-09-04,First day of school,first_day,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-09-23,2025-09-24,Rosh Hashanah,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-10-02,2025-10-02,Yom Kippur,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-10-13,2025-10-13,Italian Heritage / Indigenous Peoples Day,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-10-20,2025-10-20,Diwali,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-11-04,2025-11-04,Election Day,no_attendance_all,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-11-11,2025-11-11,Veterans Day,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-11-27,2025-11-28,Thanksgiving recess,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2025-12-24,2026-01-02,Winter recess,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-01-19,2026-01-19,MLK Day,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-01-26,2026-01-26,High-school professional development,no_attendance_partial,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-02-16,2026-02-20,Midwinter recess,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-03-20,2026-03-20,Eid al-Fitr,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-04-02,2026-04-10,Spring recess,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-05-25,2026-05-25,Memorial Day,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-05-27,2026-05-27,Eid al-Adha,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-06-04,2026-06-04,All-student professional development,no_attendance_all,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-06-05,2026-06-05,Clerical day for specified schools,no_attendance_partial,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-06-19,2026-06-19,Juneteenth,closed,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-06-26,2026-06-26,Last day of school,last_day,2025-26,NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar
+2026-09-10,2026-09-10,First day of school,first_day,2026-27,NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar
+2026-09-21,2026-09-21,Yom Kippur,closed,2026-27,NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar
+2026-10-12,2026-10-12,Italian Heritage / Indigenous Peoples Day,closed,2026-27,NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar
+2026-11-03,2026-11-03,Election Day remote instruction,remote_all,2026-27,NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar
+2026-11-11,2026-11-11,Veterans Day,closed,2026-27,NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar
+2026-11-26,2026-11-27,Thanksgiving recess,closed,2026-27,NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar
+2026-12-24,2027-01-01,Winter recess,closed,2026-27,NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar

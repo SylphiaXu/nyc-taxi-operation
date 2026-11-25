@@ -1,0 +1,5187 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "source_file_month_start": "2025-01",
+    "source_file_month_end": "2025-12",
+    "taxi_services": [
+      "yellow",
+      "green"
+    ],
+    "pickup_timezone": "America/New_York"
+  },
+  "input_provenance": {
+    "green": "12 uploaded files read, each SHA-256 verified against same-name official NYC TLC original",
+    "yellow": "12 official NYC TLC files used because attached files exceeded the 32 MiB transfer limit; attachment equivalence unverified",
+    "weather": "User-supplied weather_zone_hour.parquet, read back and checked",
+    "files": [
+      {
+        "source_file": "green_tripdata_2025-01.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "84f3a121667157efcbf012c3566a6065df6f8e0312c678cb2f29cd72cc9c0f10",
+        "bytes": 1178451,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-02.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "b3ffe16a96ba0c68c8a8f8b10f049294ae6eb8d21f2e13b3fdbd452fa2e3498e",
+        "bytes": 1117474,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-03.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "d58e8d08e5e8a34c12f0d3f5ea049ae25c7c8215218a6af7bf6b8124ecde1c79",
+        "bytes": 1253510,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-04.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "6cf7ca2a4dd8907437e2e4b4728f62b353712ff09b322223a61e01aecee02411",
+        "bytes": 1269227,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-05.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "dcbf4afce26d1adc544a89ee1bdac88089b1bbaa300685144d31eee646da58bb",
+        "bytes": 1338798,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-06.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "451bc9f29382cca5dc33db05ff399cb137735d19c7449bbaa8b3348b0824f8e3",
+        "bytes": 1212934,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-07.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "bbd6f9e5955570521df5c6dd40c1a75b37cccd730fcaff4fb50bcd32d2d35f69",
+        "bytes": 1188380,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-08.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "ebaab192c199b850b0244e10c90622e472c1d4f2851168f950c9f75fe8db18d1",
+        "bytes": 1149707,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-09.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "932ea2cb6a56f83c4389148ce73427b07a63106375b607a361cd107cf7a32042",
+        "bytes": 1209831,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-10.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "b124d57fb63fe610d085ce9ebef1528c082932313d86133a33d9c7a000883fe6",
+        "bytes": 1205685,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-11.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "efcd45635c7982aa7ac832e5922c2e5495ebb5ce44e35491fea58d63fa7eba05",
+        "bytes": 1164775,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "green_tripdata_2025-12.parquet",
+        "input_origin": "uploaded_attachment",
+        "sha256": "d1e9def5085c3be62dc8f827c9bbb6d32455b8ba69921d3e823d95435ab155fc",
+        "bytes": 1171145,
+        "matches_official_public_sha256": true
+      },
+      {
+        "source_file": "yellow_tripdata_2025-01.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
+        "bytes": 59158238,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-02.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3",
+        "bytes": 60343086,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-02.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-03.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "20c4b77cce457b7cfdae77c5069ca7dc91c167f876a41467f4502ab69487a186",
+        "bytes": 69964745,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-03.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-04.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "6f98938de9380a3f85600533816f0dc0e6d9b5b210e485d623952bac599bbe28",
+        "bytes": 67352824,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-04.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-05.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "7ef46bcd0fceee7f8c0bb38a532be05bceefabb512d4bb0b32a7727dd862b15c",
+        "bytes": 77837865,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-05.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-06.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+        "bytes": 73542954,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-07.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "1efa6a0458dc60341f7f81dcbb5015af731f42d1a109f4e0d594dd46970fd4ef",
+        "bytes": 66943728,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-07.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-08.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "b982ace703e3564d92e94edae5ec93515f4f1fb07a5b95e7404c32464c1a6a89",
+        "bytes": 62293743,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-08.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-09.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "cd39b9901f01d1fd752d45cbaec91ee5f68c4dddf9e261e938c1dbab404644c7",
+        "bytes": 72432945,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-09.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-10.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "e1f63caf331bc6230d9c6f757cb88e55fdc2bddde185fb414d2c947abdc773c3",
+        "bytes": 75267589,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-10.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-11.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "2cf2f3127f96d4d5dea30f8afe05119cf8e4ba57bd9e60b789d3f296fc8459ab",
+        "bytes": 71134255,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-11.parquet"
+      },
+      {
+        "source_file": "yellow_tripdata_2025-12.parquet",
+        "input_origin": "nyc_tlc_official_public_substitute",
+        "sha256": "eaba7ff61ebb6453fc6f673fda43d621380307f869b768b124992e8486c785e1",
+        "bytes": 73701327,
+        "attachment_not_read_reason": "executor transfer limit of 32 MiB",
+        "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-12.parquet"
+      }
+    ]
+  },
+  "fare_policy": {
+    "currency": "USD",
+    "preserve_all_input_rows": true,
+    "leave_missing_amounts_null": true,
+    "high_review_threshold_usd_strictly_greater": {
+      "fare_amount": 500,
+      "total_amount": 500
+    },
+    "typical_fare_sample": "Separate per-amount filters: 0 < amount <= 500",
+    "base_fare": "fare_amount",
+    "passenger_total": "TLC total_amount; excludes cash tips",
+    "annual_median_policy": "Monthly medians are reported in fare_by_month; aggregating monthly medians does not yield an annual median"
+  },
+  "fare_totals_by_service": {
+    "yellow": {
+      "rows_before": 48722602,
+      "rows_after": 48722602,
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 2848620,
+          "zero": 21614,
+          "high_review": 844,
+          "usable": 45851524
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 973721,
+          "zero": 6801,
+          "high_review": 1210,
+          "usable": 47740870
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1693,
+          "zero": 19142481
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 72894,
+          "zero": 45362920
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 414216,
+          "zero": 27344200
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 762381,
+          "zero": 664078
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 804443,
+          "zero": 795791
+        },
+        "congestion_surcharge": {
+          "source_null": 11611894,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 11611894,
+          "negative": 635917,
+          "zero": 3431493
+        },
+        "airport_fee": {
+          "source_null": 11611894,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 11611894,
+          "negative": 166785,
+          "zero": 33748678
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 509663,
+          "zero": 13307801
+        }
+      },
+      "code_counts": {
+        "payment_type": {
+          "credit_card": 31054000,
+          "flex_fare": 11611894,
+          "cash": 4654345,
+          "dispute": 1094213,
+          "no_charge": 308147,
+          "unknown": 3
+        },
+        "ratecodeid": {
+          "standard": 34292985,
+          "missing": 11611894,
+          "unknown": 804397,
+          "jfk": 1297934,
+          "negotiated": 448421,
+          "newark": 150692,
+          "nassau_or_westchester": 116228,
+          "group_ride": 51
+        }
+      },
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 11611894,
+        "any_present_money_negative": 2856096,
+        "either_core_amount_high": 1211
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ]
+    },
+    "green": {
+      "rows_before": 591375,
+      "rows_after": 591375,
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1736,
+          "zero": 2733,
+          "high_review": 26,
+          "usable": 586880
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1774,
+          "zero": 932,
+          "high_review": 27,
+          "usable": 588642
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 68,
+          "zero": 212747
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 3,
+          "zero": 569591
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 688,
+          "zero": 354617
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1534,
+          "zero": 32528
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1770,
+          "zero": 3269
+        },
+        "congestion_surcharge": {
+          "source_null": 49880,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 49880,
+          "negative": 52,
+          "zero": 369317
+        },
+        "cbd_congestion_fee": {
+          "source_null": 3824,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 3824,
+          "negative": 15,
+          "zero": 533061
+        },
+        "ehail_fee": {
+          "source_null": 591375,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 591375,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "code_counts": {
+        "payment_type": {
+          "credit_card": 406612,
+          "cash": 129832,
+          "missing": 49880,
+          "no_charge": 3784,
+          "dispute": 1244,
+          "unknown": 23
+        },
+        "ratecodeid": {
+          "standard": 507259,
+          "missing": 49880,
+          "negotiated": 31433,
+          "jfk": 1460,
+          "nassau_or_westchester": 677,
+          "newark": 336,
+          "unknown": 325,
+          "group_ride": 5
+        },
+        "trip_type": {
+          "street_hail": 511664,
+          "missing": 49927,
+          "dispatch": 29784
+        }
+      },
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 591375,
+        "any_present_money_negative": 1776,
+        "either_core_amount_high": 27
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ]
+    }
+  },
+  "fare_by_month": [
+    {
+      "service": "green",
+      "trip_rows_before": 48326,
+      "trip_rows_after": 48326,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 150,
+          "zero": 41,
+          "high_review": 0,
+          "usable": 48135,
+          "median_positive_usd": 13.5,
+          "median_usable_usd": 13.5
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 153,
+          "zero": 33,
+          "high_review": 0,
+          "usable": 48140,
+          "median_positive_usd": 18.78,
+          "median_usable_usd": 18.78
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4,
+          "zero": 16449
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 47126
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 54,
+          "zero": 27586
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 131,
+          "zero": 1926
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 153,
+          "zero": 127
+        },
+        "congestion_surcharge": {
+          "source_null": 1836,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1836,
+          "negative": 1,
+          "zero": 32061
+        },
+        "cbd_congestion_fee": {
+          "source_null": 1836,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1836,
+          "negative": 0,
+          "zero": 43183
+        },
+        "ehail_fee": {
+          "source_null": 48326,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 48326,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 34635,
+            "cash": 11424,
+            "missing": 1836,
+            "no_charge": 332,
+            "dispute": 98,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "no_charge": 107,
+            "dispute": 42,
+            "cash": 1
+          },
+          "negative_total": {
+            "no_charge": 107,
+            "dispute": 42,
+            "cash": 4
+          },
+          "zero_total": {
+            "no_charge": 13,
+            "credit_card": 10,
+            "cash": 8,
+            "dispute": 2
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 44409,
+            "negotiated": 1906,
+            "missing": 1836,
+            "jfk": 100,
+            "nassau_or_westchester": 41,
+            "newark": 26,
+            "unknown": 7,
+            "group_ride": 1
+          },
+          "negative_base_fare": {
+            "standard": 121,
+            "negotiated": 20,
+            "jfk": 7,
+            "newark": 2
+          },
+          "negative_total": {
+            "standard": 124,
+            "negotiated": 20,
+            "jfk": 7,
+            "newark": 2
+          },
+          "zero_total": {
+            "negotiated": 22,
+            "standard": 9,
+            "unknown": 2
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 44680,
+            "missing": 1843,
+            "dispatch": 1803
+          },
+          "negative_base_fare": {
+            "street_hail": 129,
+            "dispatch": 21
+          },
+          "negative_total": {
+            "street_hail": 132,
+            "dispatch": 21
+          },
+          "zero_total": {
+            "dispatch": 21,
+            "street_hail": 10,
+            "missing": 2
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 48326,
+        "any_present_money_negative": 153,
+        "either_core_amount_high": 0
+      },
+      "source_file": "green_tripdata_2025-01.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 46621,
+      "trip_rows_after": 46621,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 162,
+          "zero": 52,
+          "high_review": 2,
+          "usable": 46405,
+          "median_positive_usd": 13.5,
+          "median_usable_usd": 13.5
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 165,
+          "zero": 74,
+          "high_review": 2,
+          "usable": 46380,
+          "median_positive_usd": 18.84,
+          "median_usable_usd": 18.84
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4,
+          "zero": 16066
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 45304
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 63,
+          "zero": 27240
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 141,
+          "zero": 1854
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 165,
+          "zero": 114
+        },
+        "congestion_surcharge": {
+          "source_null": 2517,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 2517,
+          "negative": 3,
+          "zero": 30378
+        },
+        "cbd_congestion_fee": {
+          "source_null": 1988,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1988,
+          "negative": 0,
+          "zero": 40782
+        },
+        "ehail_fee": {
+          "source_null": 46621,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 46621,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 33074,
+            "cash": 10573,
+            "missing": 2517,
+            "no_charge": 351,
+            "dispute": 106
+          },
+          "negative_base_fare": {
+            "no_charge": 120,
+            "dispute": 40,
+            "cash": 2
+          },
+          "negative_total": {
+            "no_charge": 120,
+            "dispute": 40,
+            "cash": 5
+          },
+          "zero_total": {
+            "missing": 50,
+            "no_charge": 9,
+            "credit_card": 6,
+            "cash": 5,
+            "dispute": 4
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 42079,
+            "missing": 2517,
+            "negotiated": 1847,
+            "jfk": 107,
+            "nassau_or_westchester": 38,
+            "newark": 23,
+            "unknown": 10
+          },
+          "negative_base_fare": {
+            "standard": 135,
+            "negotiated": 24,
+            "jfk": 3
+          },
+          "negative_total": {
+            "standard": 137,
+            "negotiated": 24,
+            "jfk": 4
+          },
+          "zero_total": {
+            "missing": 50,
+            "negotiated": 15,
+            "standard": 7,
+            "unknown": 2
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 42411,
+            "missing": 2527,
+            "dispatch": 1683
+          },
+          "negative_base_fare": {
+            "street_hail": 138,
+            "dispatch": 24
+          },
+          "negative_total": {
+            "street_hail": 141,
+            "dispatch": 24
+          },
+          "zero_total": {
+            "missing": 52,
+            "dispatch": 14,
+            "street_hail": 8
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 46621,
+        "any_present_money_negative": 165,
+        "either_core_amount_high": 2
+      },
+      "source_file": "green_tripdata_2025-02.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 51539,
+      "trip_rows_after": 51539,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 155,
+          "zero": 76,
+          "high_review": 0,
+          "usable": 51308,
+          "median_positive_usd": 14.0,
+          "median_usable_usd": 14.0
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 160,
+          "zero": 147,
+          "high_review": 0,
+          "usable": 51232,
+          "median_positive_usd": 19.5,
+          "median_usable_usd": 19.5
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4,
+          "zero": 19112
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 49912
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 53,
+          "zero": 31756
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 138,
+          "zero": 2365
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 160,
+          "zero": 166
+        },
+        "congestion_surcharge": {
+          "source_null": 3549,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 3549,
+          "negative": 3,
+          "zero": 33555
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1,
+          "zero": 46710
+        },
+        "ehail_fee": {
+          "source_null": 51539,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 51539,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 35445,
+            "cash": 12064,
+            "missing": 3549,
+            "no_charge": 357,
+            "dispute": 122,
+            "unknown": 2
+          },
+          "negative_base_fare": {
+            "no_charge": 110,
+            "dispute": 45
+          },
+          "negative_total": {
+            "no_charge": 110,
+            "dispute": 45,
+            "cash": 5
+          },
+          "zero_total": {
+            "missing": 110,
+            "no_charge": 19,
+            "dispute": 7,
+            "credit_card": 7,
+            "cash": 3,
+            "unknown": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 45367,
+            "missing": 3549,
+            "negotiated": 2351,
+            "jfk": 111,
+            "unknown": 86,
+            "nassau_or_westchester": 44,
+            "newark": 31
+          },
+          "negative_base_fare": {
+            "standard": 131,
+            "negotiated": 21,
+            "jfk": 3
+          },
+          "negative_total": {
+            "standard": 135,
+            "negotiated": 22,
+            "jfk": 3
+          },
+          "zero_total": {
+            "missing": 110,
+            "standard": 23,
+            "negotiated": 13,
+            "unknown": 1
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 45717,
+            "missing": 3556,
+            "dispatch": 2266
+          },
+          "negative_base_fare": {
+            "street_hail": 135,
+            "dispatch": 20
+          },
+          "negative_total": {
+            "street_hail": 140,
+            "dispatch": 20
+          },
+          "zero_total": {
+            "missing": 111,
+            "street_hail": 23,
+            "dispatch": 13
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 51539,
+        "any_present_money_negative": 160,
+        "either_core_amount_high": 0
+      },
+      "source_file": "green_tripdata_2025-03.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 52132,
+      "trip_rows_after": 52132,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 133,
+          "zero": 106,
+          "high_review": 0,
+          "usable": 51893,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 136,
+          "zero": 114,
+          "high_review": 0,
+          "usable": 51882,
+          "median_positive_usd": 20.0,
+          "median_usable_usd": 20.0
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 8,
+          "zero": 18646
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 50336
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 61,
+          "zero": 30739
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 121,
+          "zero": 2417
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 136,
+          "zero": 215
+        },
+        "congestion_surcharge": {
+          "source_null": 3188,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 3188,
+          "negative": 6,
+          "zero": 33378
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 2,
+          "zero": 47049
+        },
+        "ehail_fee": {
+          "source_null": 52132,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 52132,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 36873,
+            "cash": 11665,
+            "missing": 3188,
+            "no_charge": 288,
+            "dispute": 118
+          },
+          "negative_base_fare": {
+            "no_charge": 90,
+            "dispute": 43
+          },
+          "negative_total": {
+            "no_charge": 90,
+            "dispute": 43,
+            "cash": 3
+          },
+          "zero_total": {
+            "missing": 81,
+            "no_charge": 17,
+            "dispute": 6,
+            "credit_card": 6,
+            "cash": 4
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 46207,
+            "missing": 3188,
+            "negotiated": 2379,
+            "jfk": 145,
+            "unknown": 114,
+            "nassau_or_westchester": 64,
+            "newark": 35
+          },
+          "negative_base_fare": {
+            "standard": 112,
+            "negotiated": 14,
+            "jfk": 6,
+            "newark": 1
+          },
+          "negative_total": {
+            "standard": 114,
+            "negotiated": 14,
+            "jfk": 7,
+            "newark": 1
+          },
+          "zero_total": {
+            "missing": 81,
+            "negotiated": 20,
+            "standard": 10,
+            "unknown": 2,
+            "newark": 1
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 46577,
+            "missing": 3195,
+            "dispatch": 2360
+          },
+          "negative_base_fare": {
+            "street_hail": 119,
+            "dispatch": 14
+          },
+          "negative_total": {
+            "street_hail": 122,
+            "dispatch": 14
+          },
+          "zero_total": {
+            "missing": 81,
+            "dispatch": 21,
+            "street_hail": 12
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 52132,
+        "any_present_money_negative": 136,
+        "either_core_amount_high": 0
+      },
+      "source_file": "green_tripdata_2025-04.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 55399,
+      "trip_rows_after": 55399,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 175,
+          "zero": 84,
+          "high_review": 2,
+          "usable": 55138,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 178,
+          "zero": 77,
+          "high_review": 2,
+          "usable": 55142,
+          "median_positive_usd": 20.4,
+          "median_usable_usd": 20.4
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 6,
+          "zero": 18925
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1,
+          "zero": 53387
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 78,
+          "zero": 32500
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 162,
+          "zero": 3003
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 177,
+          "zero": 299
+        },
+        "congestion_surcharge": {
+          "source_null": 3244,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 3244,
+          "negative": 6,
+          "zero": 35463
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 49878
+        },
+        "ehail_fee": {
+          "source_null": 55399,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 55399,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 39553,
+            "cash": 12088,
+            "missing": 3244,
+            "no_charge": 366,
+            "dispute": 143,
+            "unknown": 5
+          },
+          "negative_base_fare": {
+            "no_charge": 118,
+            "dispute": 55,
+            "missing": 1,
+            "cash": 1
+          },
+          "negative_total": {
+            "no_charge": 118,
+            "dispute": 55,
+            "cash": 4,
+            "missing": 1
+          },
+          "zero_total": {
+            "missing": 36,
+            "no_charge": 17,
+            "credit_card": 11,
+            "cash": 7,
+            "dispute": 6
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 48846,
+            "missing": 3244,
+            "negotiated": 2968,
+            "jfk": 156,
+            "unknown": 86,
+            "nassau_or_westchester": 65,
+            "newark": 33,
+            "group_ride": 1
+          },
+          "negative_base_fare": {
+            "standard": 155,
+            "negotiated": 14,
+            "jfk": 3,
+            "newark": 2,
+            "missing": 1
+          },
+          "negative_total": {
+            "standard": 156,
+            "negotiated": 14,
+            "jfk": 5,
+            "newark": 2,
+            "missing": 1
+          },
+          "zero_total": {
+            "missing": 36,
+            "negotiated": 29,
+            "standard": 9,
+            "unknown": 3
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 49262,
+            "missing": 3248,
+            "dispatch": 2889
+          },
+          "negative_base_fare": {
+            "street_hail": 160,
+            "dispatch": 14,
+            "missing": 1
+          },
+          "negative_total": {
+            "street_hail": 163,
+            "dispatch": 14,
+            "missing": 1
+          },
+          "zero_total": {
+            "missing": 38,
+            "dispatch": 29,
+            "street_hail": 10
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 55399,
+        "any_present_money_negative": 178,
+        "either_core_amount_high": 2
+      },
+      "source_file": "green_tripdata_2025-05.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 49390,
+      "trip_rows_after": 49390,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 156,
+          "zero": 131,
+          "high_review": 1,
+          "usable": 49102,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 160,
+          "zero": 84,
+          "high_review": 1,
+          "usable": 49145,
+          "median_positive_usd": 20.45,
+          "median_usable_usd": 20.45
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 2,
+          "zero": 17390
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 47542
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 61,
+          "zero": 29529
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 141,
+          "zero": 2989
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 159,
+          "zero": 354
+        },
+        "congestion_surcharge": {
+          "source_null": 3785,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 3785,
+          "negative": 5,
+          "zero": 30728
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 2,
+          "zero": 44477
+        },
+        "ehail_fee": {
+          "source_null": 49390,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 49390,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 34026,
+            "cash": 11126,
+            "missing": 3785,
+            "no_charge": 312,
+            "dispute": 136,
+            "unknown": 5
+          },
+          "negative_base_fare": {
+            "no_charge": 104,
+            "dispute": 51,
+            "cash": 1
+          },
+          "negative_total": {
+            "no_charge": 104,
+            "dispute": 51,
+            "cash": 5
+          },
+          "zero_total": {
+            "missing": 59,
+            "no_charge": 11,
+            "dispute": 7,
+            "cash": 5,
+            "credit_card": 1,
+            "unknown": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 42501,
+            "missing": 3785,
+            "negotiated": 2857,
+            "jfk": 145,
+            "nassau_or_westchester": 51,
+            "newark": 34,
+            "unknown": 16,
+            "group_ride": 1
+          },
+          "negative_base_fare": {
+            "standard": 133,
+            "negotiated": 18,
+            "jfk": 5
+          },
+          "negative_total": {
+            "standard": 134,
+            "negotiated": 19,
+            "jfk": 7
+          },
+          "zero_total": {
+            "missing": 59,
+            "negotiated": 14,
+            "standard": 10,
+            "unknown": 1
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 42952,
+            "missing": 3791,
+            "dispatch": 2647
+          },
+          "negative_base_fare": {
+            "street_hail": 138,
+            "dispatch": 18
+          },
+          "negative_total": {
+            "street_hail": 141,
+            "dispatch": 19
+          },
+          "zero_total": {
+            "missing": 60,
+            "dispatch": 13,
+            "street_hail": 11
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 49390,
+        "any_present_money_negative": 160,
+        "either_core_amount_high": 1
+      },
+      "source_file": "green_tripdata_2025-06.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 48205,
+      "trip_rows_after": 48205,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 130,
+          "zero": 239,
+          "high_review": 1,
+          "usable": 47835,
+          "median_positive_usd": 13.5,
+          "median_usable_usd": 13.5
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 131,
+          "zero": 108,
+          "high_review": 1,
+          "usable": 47965,
+          "median_positive_usd": 20.35,
+          "median_usable_usd": 20.35
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4,
+          "zero": 18238
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 46215
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 54,
+          "zero": 28638
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 110,
+          "zero": 2755
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 130,
+          "zero": 233
+        },
+        "congestion_surcharge": {
+          "source_null": 5185,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 5185,
+          "negative": 1,
+          "zero": 28936
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 43574
+        },
+        "ehail_fee": {
+          "source_null": 48205,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 48205,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 31921,
+            "cash": 10699,
+            "missing": 5185,
+            "no_charge": 313,
+            "dispute": 85,
+            "unknown": 2
+          },
+          "negative_base_fare": {
+            "no_charge": 97,
+            "dispute": 31,
+            "missing": 1,
+            "cash": 1
+          },
+          "negative_total": {
+            "no_charge": 97,
+            "dispute": 31,
+            "cash": 3
+          },
+          "zero_total": {
+            "missing": 85,
+            "no_charge": 17,
+            "cash": 5,
+            "dispute": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 40112,
+            "missing": 5185,
+            "negotiated": 2720,
+            "jfk": 106,
+            "nassau_or_westchester": 50,
+            "newark": 31,
+            "group_ride": 1
+          },
+          "negative_base_fare": {
+            "standard": 108,
+            "negotiated": 19,
+            "jfk": 1,
+            "newark": 1,
+            "missing": 1
+          },
+          "negative_total": {
+            "standard": 109,
+            "negotiated": 20,
+            "jfk": 1,
+            "newark": 1
+          },
+          "zero_total": {
+            "missing": 85,
+            "negotiated": 21,
+            "standard": 2
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 40431,
+            "missing": 5185,
+            "dispatch": 2589
+          },
+          "negative_base_fare": {
+            "street_hail": 110,
+            "dispatch": 19,
+            "missing": 1
+          },
+          "negative_total": {
+            "street_hail": 111,
+            "dispatch": 20
+          },
+          "zero_total": {
+            "missing": 85,
+            "dispatch": 20,
+            "street_hail": 3
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 48205,
+        "any_present_money_negative": 132,
+        "either_core_amount_high": 1
+      },
+      "source_file": "green_tripdata_2025-07.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 46306,
+      "trip_rows_after": 46306,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 132,
+          "zero": 291,
+          "high_review": 2,
+          "usable": 45881,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 136,
+          "zero": 82,
+          "high_review": 2,
+          "usable": 46086,
+          "median_positive_usd": 21.0,
+          "median_usable_usd": 21.0
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 7,
+          "zero": 17987
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1,
+          "zero": 44063
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 50,
+          "zero": 27735
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 117,
+          "zero": 3824
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 136,
+          "zero": 430
+        },
+        "congestion_surcharge": {
+          "source_null": 4742,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 4742,
+          "negative": 7,
+          "zero": 28395
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1,
+          "zero": 41449
+        },
+        "ehail_fee": {
+          "source_null": 46306,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 46306,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 30701,
+            "cash": 10457,
+            "missing": 4742,
+            "no_charge": 319,
+            "dispute": 83,
+            "unknown": 4
+          },
+          "negative_base_fare": {
+            "no_charge": 97,
+            "dispute": 34,
+            "cash": 1
+          },
+          "negative_total": {
+            "no_charge": 97,
+            "dispute": 34,
+            "cash": 5
+          },
+          "zero_total": {
+            "no_charge": 42,
+            "missing": 25,
+            "cash": 14,
+            "dispute": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 37607,
+            "missing": 4742,
+            "negotiated": 3744,
+            "jfk": 106,
+            "nassau_or_westchester": 86,
+            "newark": 20,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "standard": 113,
+            "negotiated": 19
+          },
+          "negative_total": {
+            "standard": 114,
+            "negotiated": 20,
+            "jfk": 2
+          },
+          "zero_total": {
+            "negotiated": 57,
+            "missing": 25
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 38035,
+            "missing": 4743,
+            "dispatch": 3528
+          },
+          "negative_base_fare": {
+            "street_hail": 115,
+            "dispatch": 17
+          },
+          "negative_total": {
+            "street_hail": 118,
+            "dispatch": 18
+          },
+          "zero_total": {
+            "dispatch": 55,
+            "missing": 25,
+            "street_hail": 2
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 46306,
+        "any_present_money_negative": 136,
+        "either_core_amount_high": 2
+      },
+      "source_file": "green_tripdata_2025-08.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 48893,
+      "trip_rows_after": 48893,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 114,
+          "zero": 332,
+          "high_review": 7,
+          "usable": 48440,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 119,
+          "zero": 43,
+          "high_review": 8,
+          "usable": 48723,
+          "median_positive_usd": 21.3,
+          "median_usable_usd": 21.3
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 10,
+          "zero": 17701
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1,
+          "zero": 46580
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 46,
+          "zero": 29818
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 105,
+          "zero": 3466
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 119,
+          "zero": 415
+        },
+        "congestion_surcharge": {
+          "source_null": 5407,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 5407,
+          "negative": 4,
+          "zero": 29225
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 1,
+          "zero": 44065
+        },
+        "ehail_fee": {
+          "source_null": 48893,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 48893,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 33045,
+            "cash": 10113,
+            "missing": 5407,
+            "no_charge": 245,
+            "dispute": 82,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "no_charge": 79,
+            "dispute": 35
+          },
+          "negative_total": {
+            "no_charge": 79,
+            "dispute": 35,
+            "cash": 5
+          },
+          "zero_total": {
+            "no_charge": 20,
+            "missing": 16,
+            "cash": 7
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 39962,
+            "missing": 5407,
+            "negotiated": 3278,
+            "jfk": 130,
+            "nassau_or_westchester": 93,
+            "newark": 21,
+            "group_ride": 1,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "standard": 98,
+            "negotiated": 14,
+            "jfk": 2
+          },
+          "negative_total": {
+            "standard": 102,
+            "negotiated": 14,
+            "jfk": 3
+          },
+          "zero_total": {
+            "negotiated": 27,
+            "missing": 16
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 40417,
+            "missing": 5408,
+            "dispatch": 3068
+          },
+          "negative_base_fare": {
+            "street_hail": 100,
+            "dispatch": 14
+          },
+          "negative_total": {
+            "street_hail": 105,
+            "dispatch": 14
+          },
+          "zero_total": {
+            "dispatch": 27,
+            "missing": 16
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 48893,
+        "any_present_money_negative": 119,
+        "either_core_amount_high": 8
+      },
+      "source_file": "green_tripdata_2025-09.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 49416,
+      "trip_rows_after": 49416,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 128,
+          "zero": 383,
+          "high_review": 3,
+          "usable": 48902,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 131,
+          "zero": 50,
+          "high_review": 3,
+          "usable": 49232,
+          "median_positive_usd": 20.85,
+          "median_usable_usd": 20.85
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 3,
+          "zero": 17327
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 47482
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 54,
+          "zero": 29562
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 111,
+          "zero": 2747
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 131,
+          "zero": 201
+        },
+        "congestion_surcharge": {
+          "source_null": 5015,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 5015,
+          "negative": 5,
+          "zero": 29952
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 2,
+          "zero": 44748
+        },
+        "ehail_fee": {
+          "source_null": 49416,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 49416,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 33953,
+            "cash": 10074,
+            "missing": 5015,
+            "no_charge": 285,
+            "dispute": 88,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "no_charge": 92,
+            "dispute": 34,
+            "missing": 1,
+            "cash": 1
+          },
+          "negative_total": {
+            "no_charge": 92,
+            "dispute": 34,
+            "cash": 5
+          },
+          "zero_total": {
+            "no_charge": 22,
+            "missing": 21,
+            "dispute": 5,
+            "cash": 2
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 41492,
+            "missing": 5015,
+            "negotiated": 2690,
+            "jfk": 134,
+            "nassau_or_westchester": 50,
+            "newark": 33,
+            "unknown": 2
+          },
+          "negative_base_fare": {
+            "standard": 104,
+            "negotiated": 18,
+            "jfk": 3,
+            "newark": 2,
+            "missing": 1
+          },
+          "negative_total": {
+            "standard": 108,
+            "negotiated": 18,
+            "jfk": 3,
+            "newark": 2
+          },
+          "zero_total": {
+            "missing": 21,
+            "negotiated": 20,
+            "standard": 7,
+            "newark": 2
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 41866,
+            "missing": 5017,
+            "dispatch": 2533
+          },
+          "negative_base_fare": {
+            "street_hail": 109,
+            "dispatch": 18,
+            "missing": 1
+          },
+          "negative_total": {
+            "street_hail": 113,
+            "dispatch": 18
+          },
+          "zero_total": {
+            "missing": 21,
+            "dispatch": 20,
+            "street_hail": 9
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 49416,
+        "any_present_money_negative": 132,
+        "either_core_amount_high": 3
+      },
+      "source_file": "green_tripdata_2025-10.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 46912,
+      "trip_rows_after": 46912,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 142,
+          "zero": 467,
+          "high_review": 3,
+          "usable": 46300,
+          "median_positive_usd": 13.5,
+          "median_usable_usd": 13.5
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 143,
+          "zero": 48,
+          "high_review": 3,
+          "usable": 46718,
+          "median_positive_usd": 20.4,
+          "median_usable_usd": 20.4
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 6,
+          "zero": 16963
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 45128
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 47,
+          "zero": 30059
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 117,
+          "zero": 2752
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 142,
+          "zero": 430
+        },
+        "congestion_surcharge": {
+          "source_null": 5569,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 5569,
+          "negative": 6,
+          "zero": 28038
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4,
+          "zero": 42845
+        },
+        "ehail_fee": {
+          "source_null": 46912,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 46912,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 31628,
+            "cash": 9341,
+            "missing": 5569,
+            "no_charge": 286,
+            "dispute": 86,
+            "unknown": 2
+          },
+          "negative_base_fare": {
+            "no_charge": 101,
+            "dispute": 36,
+            "credit_card": 3,
+            "cash": 1,
+            "missing": 1
+          },
+          "negative_total": {
+            "no_charge": 101,
+            "dispute": 36,
+            "credit_card": 3,
+            "cash": 2,
+            "missing": 1
+          },
+          "zero_total": {
+            "missing": 24,
+            "no_charge": 16,
+            "cash": 7,
+            "dispute": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 38725,
+            "missing": 5569,
+            "negotiated": 2432,
+            "jfk": 112,
+            "nassau_or_westchester": 53,
+            "newark": 20,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "standard": 111,
+            "negotiated": 26,
+            "jfk": 4,
+            "missing": 1
+          },
+          "negative_total": {
+            "standard": 112,
+            "negotiated": 26,
+            "jfk": 4,
+            "missing": 1
+          },
+          "zero_total": {
+            "missing": 24,
+            "negotiated": 20,
+            "standard": 4
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 39051,
+            "missing": 5570,
+            "dispatch": 2291
+          },
+          "negative_base_fare": {
+            "street_hail": 115,
+            "dispatch": 26,
+            "missing": 1
+          },
+          "negative_total": {
+            "street_hail": 116,
+            "dispatch": 26,
+            "missing": 1
+          },
+          "zero_total": {
+            "missing": 24,
+            "dispatch": 17,
+            "street_hail": 7
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 46912,
+        "any_present_money_negative": 143,
+        "either_core_amount_high": 3
+      },
+      "source_file": "green_tripdata_2025-11.parquet"
+    },
+    {
+      "service": "green",
+      "trip_rows_before": 48236,
+      "trip_rows_after": 48236,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 159,
+          "zero": 531,
+          "high_review": 5,
+          "usable": 47541,
+          "median_positive_usd": 13.5,
+          "median_usable_usd": 13.5
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 162,
+          "zero": 72,
+          "high_review": 5,
+          "usable": 47997,
+          "median_positive_usd": 20.0,
+          "median_usable_usd": 20.0
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 10,
+          "zero": 17943
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 0,
+          "zero": 46516
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 67,
+          "zero": 29455
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 140,
+          "zero": 2430
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 162,
+          "zero": 285
+        },
+        "congestion_surcharge": {
+          "source_null": 5843,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 5843,
+          "negative": 5,
+          "zero": 29208
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 2,
+          "zero": 44301
+        },
+        "ehail_fee": {
+          "source_null": 48236,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 48236,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 31758,
+            "cash": 10208,
+            "missing": 5843,
+            "no_charge": 330,
+            "dispute": 97
+          },
+          "negative_base_fare": {
+            "no_charge": 120,
+            "dispute": 38,
+            "credit_card": 1
+          },
+          "negative_total": {
+            "no_charge": 120,
+            "dispute": 38,
+            "cash": 3,
+            "credit_card": 1
+          },
+          "zero_total": {
+            "missing": 51,
+            "no_charge": 19,
+            "cash": 1,
+            "dispute": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 39952,
+            "missing": 5843,
+            "negotiated": 2261,
+            "jfk": 108,
+            "nassau_or_westchester": 42,
+            "newark": 29,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "standard": 136,
+            "negotiated": 21,
+            "jfk": 1,
+            "newark": 1
+          },
+          "negative_total": {
+            "standard": 138,
+            "negotiated": 21,
+            "jfk": 2,
+            "newark": 1
+          },
+          "zero_total": {
+            "missing": 51,
+            "negotiated": 18,
+            "standard": 3
+          }
+        },
+        "trip_type": {
+          "column_present": true,
+          "counts": {
+            "street_hail": 40265,
+            "missing": 5844,
+            "dispatch": 2127
+          },
+          "negative_base_fare": {
+            "street_hail": 138,
+            "dispatch": 21
+          },
+          "negative_total": {
+            "street_hail": 141,
+            "dispatch": 21
+          },
+          "zero_total": {
+            "missing": 51,
+            "dispatch": 18,
+            "street_hail": 3
+          }
+        }
+      },
+      "absent_money_columns": [
+        "airport_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 48236,
+        "any_present_money_negative": 162,
+        "either_core_amount_high": 5
+      },
+      "source_file": "green_tripdata_2025-12.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 3475226,
+      "trip_rows_after": 3475226,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 144118,
+          "zero": 1398,
+          "high_review": 55,
+          "usable": 3329655,
+          "median_positive_usd": 12.8,
+          "median_usable_usd": 12.8
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 63037,
+          "zero": 559,
+          "high_review": 79,
+          "usable": 3411551,
+          "median_positive_usd": 20.18,
+          "median_usable_usd": 20.18
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 124,
+          "zero": 1118008
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4559,
+          "zero": 3259590
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 29596,
+          "zero": 1764424
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 57140,
+          "zero": 38170
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 59530,
+          "zero": 37694
+        },
+        "congestion_surcharge": {
+          "source_null": 540149,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 540149,
+          "negative": 48321,
+          "zero": 225938
+        },
+        "airport_fee": {
+          "source_null": 540149,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 540149,
+          "negative": 10411,
+          "zero": 2706446
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 6553,
+          "zero": 1222178
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2444393,
+            "flex_fare": 540149,
+            "cash": 390429,
+            "dispute": 76481,
+            "no_charge": 23773,
+            "unknown": 1
+          },
+          "negative_base_fare": {
+            "flex_fare": 84822,
+            "dispute": 37405,
+            "cash": 13802,
+            "no_charge": 8075,
+            "credit_card": 14
+          },
+          "negative_total": {
+            "dispute": 37410,
+            "cash": 14111,
+            "no_charge": 8080,
+            "flex_fare": 3421,
+            "credit_card": 15
+          },
+          "zero_total": {
+            "dispute": 238,
+            "no_charge": 155,
+            "credit_card": 78,
+            "flex_fare": 47,
+            "cash": 40,
+            "unknown": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2756472,
+            "missing": 540149,
+            "jfk": 94420,
+            "unknown": 41963,
+            "negotiated": 26501,
+            "newark": 8622,
+            "nassau_or_westchester": 7092,
+            "group_ride": 7
+          },
+          "negative_base_fare": {
+            "missing": 84822,
+            "standard": 52987,
+            "jfk": 3602,
+            "negotiated": 1550,
+            "newark": 699,
+            "nassau_or_westchester": 458
+          },
+          "negative_total": {
+            "standard": 53229,
+            "jfk": 3643,
+            "missing": 3421,
+            "negotiated": 1554,
+            "newark": 704,
+            "nassau_or_westchester": 458,
+            "unknown": 28
+          },
+          "zero_total": {
+            "standard": 393,
+            "unknown": 66,
+            "missing": 47,
+            "negotiated": 28,
+            "jfk": 18,
+            "newark": 6,
+            "nassau_or_westchester": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 540149,
+        "any_present_money_negative": 144833,
+        "either_core_amount_high": 79
+      },
+      "source_file": "yellow_tripdata_2025-01.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 3577543,
+      "trip_rows_after": 3577543,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 182655,
+          "zero": 1441,
+          "high_review": 45,
+          "usable": 3393402,
+          "median_positive_usd": 13.5,
+          "median_usable_usd": 13.5
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 55179,
+          "zero": 442,
+          "high_review": 67,
+          "usable": 3521855,
+          "median_positive_usd": 20.25,
+          "median_usable_usd": 20.25
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 105,
+          "zero": 1323122
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4138,
+          "zero": 3376463
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 27786,
+          "zero": 1933303
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 53034,
+          "zero": 33502
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 55016,
+          "zero": 35831
+        },
+        "congestion_surcharge": {
+          "source_null": 806937,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 806937,
+          "negative": 44893,
+          "zero": 207568
+        },
+        "airport_fee": {
+          "source_null": 806937,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 806937,
+          "negative": 9877,
+          "zero": 2558344
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 37238,
+          "zero": 940038
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2336175,
+            "flex_fare": 806937,
+            "cash": 339481,
+            "dispute": 73101,
+            "no_charge": 21849
+          },
+          "negative_base_fare": {
+            "flex_fare": 127878,
+            "dispute": 34857,
+            "cash": 12908,
+            "no_charge": 7004,
+            "credit_card": 8
+          },
+          "negative_total": {
+            "dispute": 34875,
+            "cash": 13272,
+            "no_charge": 7009,
+            "flex_fare": 14,
+            "credit_card": 9
+          },
+          "zero_total": {
+            "dispute": 202,
+            "no_charge": 103,
+            "cash": 62,
+            "credit_card": 42,
+            "flex_fare": 33
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2612715,
+            "missing": 806937,
+            "jfk": 81895,
+            "unknown": 39132,
+            "negotiated": 22523,
+            "newark": 7951,
+            "nassau_or_westchester": 6389,
+            "group_ride": 1
+          },
+          "negative_base_fare": {
+            "missing": 127878,
+            "standard": 49187,
+            "jfk": 3312,
+            "negotiated": 1241,
+            "newark": 618,
+            "nassau_or_westchester": 419
+          },
+          "negative_total": {
+            "standard": 49499,
+            "jfk": 3348,
+            "negotiated": 1252,
+            "newark": 619,
+            "nassau_or_westchester": 420,
+            "unknown": 27,
+            "missing": 14
+          },
+          "zero_total": {
+            "standard": 341,
+            "missing": 33,
+            "unknown": 33,
+            "negotiated": 24,
+            "jfk": 10,
+            "newark": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 806937,
+        "any_present_money_negative": 183140,
+        "either_core_amount_high": 67
+      },
+      "source_file": "yellow_tripdata_2025-02.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 4145257,
+      "trip_rows_after": 4145257,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 208724,
+          "zero": 1654,
+          "high_review": 46,
+          "usable": 3934833,
+          "median_positive_usd": 14.12,
+          "median_usable_usd": 14.12
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 68686,
+          "zero": 601,
+          "high_review": 73,
+          "usable": 4075897,
+          "median_positive_usd": 21.05,
+          "median_usable_usd": 21.05
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 131,
+          "zero": 1535036
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 5697,
+          "zero": 3873037
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 35526,
+          "zero": 2242420
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 65652,
+          "zero": 46774
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 68502,
+          "zero": 40554
+        },
+        "congestion_surcharge": {
+          "source_null": 916663,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 916663,
+          "negative": 55634,
+          "zero": 251116
+        },
+        "airport_fee": {
+          "source_null": 916663,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 916663,
+          "negative": 12645,
+          "zero": 2956124
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 47165,
+          "zero": 1086178
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2704166,
+            "flex_fare": 916663,
+            "cash": 405847,
+            "dispute": 91657,
+            "no_charge": 26924
+          },
+          "negative_base_fare": {
+            "flex_fare": 140460,
+            "dispute": 42879,
+            "cash": 16648,
+            "no_charge": 8712,
+            "credit_card": 25
+          },
+          "negative_total": {
+            "dispute": 42896,
+            "cash": 17032,
+            "no_charge": 8719,
+            "credit_card": 25,
+            "flex_fare": 14
+          },
+          "zero_total": {
+            "dispute": 244,
+            "no_charge": 169,
+            "cash": 73,
+            "credit_card": 64,
+            "flex_fare": 51
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 3021866,
+            "missing": 916663,
+            "jfk": 112287,
+            "unknown": 43988,
+            "negotiated": 32008,
+            "newark": 10605,
+            "nassau_or_westchester": 7837,
+            "group_ride": 3
+          },
+          "negative_base_fare": {
+            "missing": 140460,
+            "standard": 60640,
+            "jfk": 4448,
+            "negotiated": 1801,
+            "newark": 866,
+            "nassau_or_westchester": 509
+          },
+          "negative_total": {
+            "standard": 60968,
+            "jfk": 4489,
+            "negotiated": 1807,
+            "newark": 871,
+            "nassau_or_westchester": 510,
+            "unknown": 27,
+            "missing": 14
+          },
+          "zero_total": {
+            "standard": 431,
+            "unknown": 53,
+            "missing": 51,
+            "negotiated": 44,
+            "jfk": 17,
+            "newark": 4,
+            "nassau_or_westchester": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 916663,
+        "any_present_money_negative": 209261,
+        "either_core_amount_high": 73
+      },
+      "source_file": "yellow_tripdata_2025-03.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 3970553,
+      "trip_rows_after": 3970553,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 186720,
+          "zero": 1451,
+          "high_review": 60,
+          "usable": 3782322,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 72608,
+          "zero": 614,
+          "high_review": 90,
+          "usable": 3897241,
+          "median_positive_usd": 21.33,
+          "median_usable_usd": 21.33
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 149,
+          "zero": 1389971
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 6498,
+          "zero": 3700980
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 38275,
+          "zero": 2062888
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 69101,
+          "zero": 49809
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 72491,
+          "zero": 41769
+        },
+        "congestion_surcharge": {
+          "source_null": 745730,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 745730,
+          "negative": 59175,
+          "zero": 251937
+        },
+        "airport_fee": {
+          "source_null": 745730,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 745730,
+          "negative": 13636,
+          "zero": 2952613
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 50646,
+          "zero": 1050871
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2686812,
+            "flex_fare": 745730,
+            "cash": 412754,
+            "dispute": 97491,
+            "no_charge": 27766
+          },
+          "negative_base_fare": {
+            "flex_fare": 114421,
+            "dispute": 45700,
+            "cash": 17465,
+            "no_charge": 9107,
+            "credit_card": 27
+          },
+          "negative_total": {
+            "dispute": 45725,
+            "cash": 17731,
+            "no_charge": 9114,
+            "credit_card": 27,
+            "flex_fare": 11
+          },
+          "zero_total": {
+            "dispute": 223,
+            "no_charge": 181,
+            "cash": 90,
+            "flex_fare": 61,
+            "credit_card": 59
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 3013813,
+            "missing": 745730,
+            "jfk": 111623,
+            "unknown": 45293,
+            "negotiated": 34157,
+            "newark": 11394,
+            "nassau_or_westchester": 8537,
+            "group_ride": 6
+          },
+          "negative_base_fare": {
+            "missing": 114421,
+            "standard": 63791,
+            "jfk": 4761,
+            "negotiated": 2054,
+            "newark": 1140,
+            "nassau_or_westchester": 553
+          },
+          "negative_total": {
+            "standard": 64013,
+            "jfk": 4796,
+            "negotiated": 2056,
+            "newark": 1141,
+            "nassau_or_westchester": 553,
+            "unknown": 38,
+            "missing": 11
+          },
+          "zero_total": {
+            "standard": 449,
+            "missing": 61,
+            "unknown": 48,
+            "negotiated": 39,
+            "jfk": 16,
+            "newark": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 745730,
+        "any_present_money_negative": 187110,
+        "either_core_amount_high": 90
+      },
+      "source_file": "yellow_tripdata_2025-04.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 4591845,
+      "trip_rows_after": 4591845,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 325266,
+          "zero": 2109,
+          "high_review": 87,
+          "usable": 4264383,
+          "median_positive_usd": 14.9,
+          "median_usable_usd": 14.9
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 112544,
+          "zero": 520,
+          "high_review": 131,
+          "usable": 4478650,
+          "median_positive_usd": 21.75,
+          "median_usable_usd": 21.75
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 195,
+          "zero": 1848999
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 7379,
+          "zero": 4265974
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 40628,
+          "zero": 2597873
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 73747,
+          "zero": 60274
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 77950,
+          "zero": 44103
+        },
+        "congestion_surcharge": {
+          "source_null": 1196176,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1196176,
+          "negative": 61918,
+          "zero": 286800
+        },
+        "airport_fee": {
+          "source_null": 1196176,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1196176,
+          "negative": 16286,
+          "zero": 3072083
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 52624,
+          "zero": 1254714
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2842165,
+            "flex_fare": 1196176,
+            "cash": 418529,
+            "dispute": 105323,
+            "no_charge": 29652
+          },
+          "negative_base_fare": {
+            "flex_fare": 247658,
+            "dispute": 49306,
+            "cash": 18431,
+            "no_charge": 9840,
+            "credit_card": 31
+          },
+          "negative_total": {
+            "dispute": 49337,
+            "flex_fare": 34398,
+            "cash": 18929,
+            "no_charge": 9849,
+            "credit_card": 31
+          },
+          "zero_total": {
+            "dispute": 217,
+            "no_charge": 133,
+            "cash": 99,
+            "flex_fare": 36,
+            "credit_card": 35
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 3154399,
+            "missing": 1196176,
+            "jfk": 130689,
+            "unknown": 46056,
+            "negotiated": 40191,
+            "newark": 13369,
+            "nassau_or_westchester": 10960,
+            "group_ride": 5
+          },
+          "negative_base_fare": {
+            "missing": 247658,
+            "standard": 67720,
+            "jfk": 5236,
+            "negotiated": 2356,
+            "newark": 1581,
+            "nassau_or_westchester": 714,
+            "group_ride": 1
+          },
+          "negative_total": {
+            "standard": 68160,
+            "missing": 34398,
+            "jfk": 5265,
+            "negotiated": 2367,
+            "newark": 1585,
+            "nassau_or_westchester": 716,
+            "unknown": 52,
+            "group_ride": 1
+          },
+          "zero_total": {
+            "standard": 397,
+            "negotiated": 46,
+            "missing": 36,
+            "unknown": 33,
+            "jfk": 5,
+            "newark": 2,
+            "nassau_or_westchester": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 1196176,
+        "any_present_money_negative": 325994,
+        "either_core_amount_high": 131
+      },
+      "source_file": "yellow_tripdata_2025-05.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 4322960,
+      "trip_rows_after": 4322960,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 275565,
+          "zero": 1962,
+          "high_review": 88,
+          "usable": 4045345,
+          "median_positive_usd": 15.12,
+          "median_usable_usd": 15.12
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 74257,
+          "zero": 631,
+          "high_review": 114,
+          "usable": 4247958,
+          "median_positive_usd": 21.91,
+          "median_usable_usd": 21.91
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 367,
+          "zero": 1827443
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 6822,
+          "zero": 4016707
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 39154,
+          "zero": 2500801
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 69830,
+          "zero": 56883
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 73717,
+          "zero": 48193
+        },
+        "congestion_surcharge": {
+          "source_null": 1212946,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1212946,
+          "negative": 58031,
+          "zero": 280029
+        },
+        "airport_fee": {
+          "source_null": 1212946,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1212946,
+          "negative": 15425,
+          "zero": 2803889
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 49930,
+          "zero": 1149581
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2595374,
+            "flex_fare": 1212946,
+            "cash": 386552,
+            "dispute": 100163,
+            "no_charge": 27923,
+            "unknown": 2
+          },
+          "negative_base_fare": {
+            "flex_fare": 202113,
+            "dispute": 46818,
+            "cash": 17090,
+            "no_charge": 9298,
+            "credit_card": 246
+          },
+          "negative_total": {
+            "dispute": 46840,
+            "cash": 17554,
+            "no_charge": 9302,
+            "flex_fare": 314,
+            "credit_card": 247
+          },
+          "zero_total": {
+            "dispute": 238,
+            "no_charge": 167,
+            "cash": 103,
+            "flex_fare": 100,
+            "credit_card": 22,
+            "unknown": 1
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2881409,
+            "missing": 1212946,
+            "jfk": 119754,
+            "unknown": 47381,
+            "negotiated": 38456,
+            "newark": 12400,
+            "nassau_or_westchester": 10610,
+            "group_ride": 4
+          },
+          "negative_base_fare": {
+            "missing": 202113,
+            "standard": 64325,
+            "jfk": 4790,
+            "negotiated": 2153,
+            "newark": 1549,
+            "nassau_or_westchester": 635
+          },
+          "negative_total": {
+            "standard": 64739,
+            "jfk": 4820,
+            "negotiated": 2163,
+            "newark": 1554,
+            "nassau_or_westchester": 637,
+            "missing": 314,
+            "unknown": 30
+          },
+          "zero_total": {
+            "standard": 470,
+            "missing": 100,
+            "negotiated": 31,
+            "unknown": 15,
+            "jfk": 14,
+            "newark": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 1212946,
+        "any_present_money_negative": 276316,
+        "either_core_amount_high": 114
+      },
+      "source_file": "yellow_tripdata_2025-06.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 3898963,
+      "trip_rows_after": 3898963,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 247088,
+          "zero": 1370,
+          "high_review": 93,
+          "usable": 3650412,
+          "median_positive_usd": 14.9,
+          "median_usable_usd": 14.9
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 76455,
+          "zero": 583,
+          "high_review": 124,
+          "usable": 3821801,
+          "median_positive_usd": 21.65,
+          "median_usable_usd": 21.65
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 122,
+          "zero": 1681598
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 7173,
+          "zero": 3626797
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 40108,
+          "zero": 2259881
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 71936,
+          "zero": 55438
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 76299,
+          "zero": 56385
+        },
+        "congestion_surcharge": {
+          "source_null": 1038755,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1038755,
+          "negative": 58655,
+          "zero": 288005
+        },
+        "airport_fee": {
+          "source_null": 1038755,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1038755,
+          "negative": 17228,
+          "zero": 2571193
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 51043,
+          "zero": 1012271
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2343668,
+            "flex_fare": 1038755,
+            "cash": 383976,
+            "dispute": 105080,
+            "no_charge": 27484
+          },
+          "negative_base_fare": {
+            "flex_fare": 170943,
+            "dispute": 49357,
+            "cash": 17414,
+            "no_charge": 9352,
+            "credit_card": 22
+          },
+          "negative_total": {
+            "dispute": 49361,
+            "cash": 17697,
+            "no_charge": 9352,
+            "flex_fare": 23,
+            "credit_card": 22
+          },
+          "zero_total": {
+            "dispute": 225,
+            "no_charge": 156,
+            "flex_fare": 106,
+            "cash": 84,
+            "credit_card": 12
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2637013,
+            "missing": 1038755,
+            "jfk": 106210,
+            "unknown": 55307,
+            "negotiated": 37925,
+            "newark": 12305,
+            "nassau_or_westchester": 11447,
+            "group_ride": 1
+          },
+          "negative_base_fare": {
+            "missing": 170943,
+            "standard": 66524,
+            "jfk": 4734,
+            "negotiated": 2308,
+            "newark": 1748,
+            "nassau_or_westchester": 831
+          },
+          "negative_total": {
+            "standard": 66773,
+            "jfk": 4763,
+            "negotiated": 2311,
+            "newark": 1753,
+            "nassau_or_westchester": 831,
+            "missing": 23,
+            "unknown": 1
+          },
+          "zero_total": {
+            "standard": 423,
+            "missing": 106,
+            "negotiated": 34,
+            "jfk": 11,
+            "unknown": 6,
+            "newark": 2,
+            "nassau_or_westchester": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 1038755,
+        "any_present_money_negative": 247574,
+        "either_core_amount_high": 124
+      },
+      "source_file": "yellow_tripdata_2025-07.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 3574091,
+      "trip_rows_after": 3574091,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 261191,
+          "zero": 1444,
+          "high_review": 108,
+          "usable": 3311348,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 87940,
+          "zero": 518,
+          "high_review": 148,
+          "usable": 3485485,
+          "median_positive_usd": 21.06,
+          "median_usable_usd": 21.06
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 126,
+          "zero": 1543954
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 7499,
+          "zero": 3300297
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 39869,
+          "zero": 2058203
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 72442,
+          "zero": 62017
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 77462,
+          "zero": 71264
+        },
+        "congestion_surcharge": {
+          "source_null": 886234,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 886234,
+          "negative": 58210,
+          "zero": 316869
+        },
+        "airport_fee": {
+          "source_null": 886234,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 886234,
+          "negative": 18277,
+          "zero": 2396519
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 51506,
+          "zero": 951715
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2182738,
+            "flex_fare": 886234,
+            "cash": 370677,
+            "dispute": 106641,
+            "no_charge": 27801
+          },
+          "negative_base_fare": {
+            "flex_fare": 183880,
+            "dispute": 50121,
+            "cash": 17533,
+            "no_charge": 9629,
+            "credit_card": 28
+          },
+          "negative_total": {
+            "dispute": 50123,
+            "cash": 17777,
+            "flex_fare": 10383,
+            "no_charge": 9629,
+            "credit_card": 28
+          },
+          "zero_total": {
+            "dispute": 247,
+            "no_charge": 137,
+            "cash": 54,
+            "flex_fare": 54,
+            "credit_card": 26
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2446064,
+            "missing": 886234,
+            "jfk": 102947,
+            "unknown": 70383,
+            "negotiated": 43088,
+            "newark": 13569,
+            "nassau_or_westchester": 11802,
+            "group_ride": 4
+          },
+          "negative_base_fare": {
+            "missing": 183880,
+            "standard": 67122,
+            "jfk": 4656,
+            "negotiated": 2462,
+            "newark": 2267,
+            "nassau_or_westchester": 804
+          },
+          "negative_total": {
+            "standard": 67325,
+            "missing": 10383,
+            "jfk": 4685,
+            "negotiated": 2469,
+            "newark": 2273,
+            "nassau_or_westchester": 804,
+            "unknown": 1
+          },
+          "zero_total": {
+            "standard": 390,
+            "missing": 54,
+            "negotiated": 47,
+            "jfk": 11,
+            "unknown": 9,
+            "newark": 5,
+            "nassau_or_westchester": 2
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 886234,
+        "any_present_money_negative": 261612,
+        "either_core_amount_high": 148
+      },
+      "source_file": "yellow_tripdata_2025-08.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 4251015,
+      "trip_rows_after": 4251015,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 252718,
+          "zero": 1706,
+          "high_review": 73,
+          "usable": 3996518,
+          "median_positive_usd": 15.6,
+          "median_usable_usd": 15.6
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 78492,
+          "zero": 617,
+          "high_review": 105,
+          "usable": 4171801,
+          "median_positive_usd": 22.38,
+          "median_usable_usd": 22.38
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 133,
+          "zero": 1729698
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 7334,
+          "zero": 3945258
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 40931,
+          "zero": 2415157
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 73186,
+          "zero": 66938
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 78311,
+          "zero": 86937
+        },
+        "congestion_surcharge": {
+          "source_null": 1067195,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1067195,
+          "negative": 60358,
+          "zero": 322048
+        },
+        "airport_fee": {
+          "source_null": 1067195,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1067195,
+          "negative": 17441,
+          "zero": 2881474
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 52097,
+          "zero": 1118280
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2676305,
+            "flex_fare": 1067195,
+            "cash": 372069,
+            "dispute": 107514,
+            "no_charge": 27932
+          },
+          "negative_base_fare": {
+            "flex_fare": 174624,
+            "dispute": 50720,
+            "cash": 17841,
+            "no_charge": 9503,
+            "credit_card": 30
+          },
+          "negative_total": {
+            "dispute": 50722,
+            "cash": 18221,
+            "no_charge": 9503,
+            "credit_card": 30,
+            "flex_fare": 16
+          },
+          "zero_total": {
+            "dispute": 275,
+            "no_charge": 200,
+            "cash": 74,
+            "flex_fare": 60,
+            "credit_card": 8
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2912913,
+            "missing": 1067195,
+            "jfk": 113658,
+            "unknown": 85745,
+            "negotiated": 44993,
+            "newark": 15618,
+            "nassau_or_westchester": 10890,
+            "group_ride": 3
+          },
+          "negative_base_fare": {
+            "missing": 174624,
+            "standard": 67863,
+            "jfk": 4702,
+            "newark": 2465,
+            "negotiated": 2414,
+            "nassau_or_westchester": 650
+          },
+          "negative_total": {
+            "standard": 68182,
+            "jfk": 4755,
+            "newark": 2468,
+            "negotiated": 2420,
+            "nassau_or_westchester": 651,
+            "missing": 16
+          },
+          "zero_total": {
+            "standard": 477,
+            "missing": 60,
+            "negotiated": 36,
+            "jfk": 20,
+            "unknown": 15,
+            "newark": 9
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 1067195,
+        "any_present_money_negative": 253353,
+        "either_core_amount_high": 105
+      },
+      "source_file": "yellow_tripdata_2025-09.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 4428699,
+      "trip_rows_after": 4428699,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 321307,
+          "zero": 2076,
+          "high_review": 53,
+          "usable": 4105263,
+          "median_positive_usd": 14.9,
+          "median_usable_usd": 14.9
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 108735,
+          "zero": 577,
+          "high_review": 85,
+          "usable": 4319302,
+          "median_positive_usd": 21.9,
+          "median_usable_usd": 21.9
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 91,
+          "zero": 1683751
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 6507,
+          "zero": 4104436
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 34842,
+          "zero": 2462965
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 64544,
+          "zero": 67395
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 68261,
+          "zero": 104795
+        },
+        "congestion_surcharge": {
+          "source_null": 990887,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 990887,
+          "negative": 53672,
+          "zero": 341500
+        },
+        "airport_fee": {
+          "source_null": 990887,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 990887,
+          "negative": 14748,
+          "zero": 3126030
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 45667,
+          "zero": 1174853
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2918737,
+            "flex_fare": 990887,
+            "cash": 399080,
+            "dispute": 93891,
+            "no_charge": 26104
+          },
+          "negative_base_fare": {
+            "flex_fare": 253276,
+            "dispute": 43971,
+            "cash": 15630,
+            "no_charge": 8296,
+            "credit_card": 134
+          },
+          "negative_total": {
+            "dispute": 43972,
+            "flex_fare": 40295,
+            "cash": 16037,
+            "no_charge": 8296,
+            "credit_card": 135
+          },
+          "zero_total": {
+            "dispute": 256,
+            "no_charge": 160,
+            "cash": 87,
+            "flex_fare": 69,
+            "credit_card": 5
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 3140941,
+            "missing": 990887,
+            "jfk": 122079,
+            "unknown": 103459,
+            "negotiated": 45128,
+            "newark": 15336,
+            "nassau_or_westchester": 10863,
+            "group_ride": 6
+          },
+          "negative_base_fare": {
+            "missing": 253276,
+            "standard": 59388,
+            "jfk": 4598,
+            "negotiated": 1823,
+            "newark": 1650,
+            "nassau_or_westchester": 572
+          },
+          "negative_total": {
+            "standard": 59739,
+            "missing": 40295,
+            "jfk": 4641,
+            "negotiated": 1834,
+            "newark": 1654,
+            "nassau_or_westchester": 572
+          },
+          "zero_total": {
+            "standard": 434,
+            "missing": 69,
+            "negotiated": 41,
+            "jfk": 15,
+            "unknown": 13,
+            "newark": 4,
+            "nassau_or_westchester": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 990887,
+        "any_present_money_negative": 321981,
+        "either_core_amount_high": 85
+      },
+      "source_file": "yellow_tripdata_2025-10.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 4181444,
+      "trip_rows_after": 4181444,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 395093,
+          "zero": 2462,
+          "high_review": 74,
+          "usable": 3783815,
+          "median_positive_usd": 14.2,
+          "median_usable_usd": 14.2
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 126919,
+          "zero": 518,
+          "high_review": 106,
+          "usable": 4053901,
+          "median_positive_usd": 21.0,
+          "median_usable_usd": 21.0
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 72,
+          "zero": 1649031
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4592,
+          "zero": 3886137
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 22925,
+          "zero": 2483536
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 45872,
+          "zero": 60811
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 48388,
+          "zero": 109909
+        },
+        "congestion_surcharge": {
+          "source_null": 1014740,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1014740,
+          "negative": 38185,
+          "zero": 322595
+        },
+        "airport_fee": {
+          "source_null": 1014740,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1014740,
+          "negative": 10552,
+          "zero": 2892195
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 32144,
+          "zero": 1134377
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2704695,
+            "flex_fare": 1014740,
+            "cash": 373932,
+            "dispute": 67726,
+            "no_charge": 20351
+          },
+          "negative_base_fare": {
+            "flex_fare": 346979,
+            "dispute": 31224,
+            "cash": 10834,
+            "no_charge": 5787,
+            "credit_card": 269
+          },
+          "negative_total": {
+            "flex_fare": 78311,
+            "dispute": 31226,
+            "cash": 11321,
+            "no_charge": 5789,
+            "credit_card": 272
+          },
+          "zero_total": {
+            "dispute": 204,
+            "no_charge": 134,
+            "cash": 88,
+            "flex_fare": 85,
+            "credit_card": 7
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2891153,
+            "missing": 1014740,
+            "unknown": 108669,
+            "jfk": 102901,
+            "negotiated": 40413,
+            "newark": 13922,
+            "nassau_or_westchester": 9637,
+            "group_ride": 9
+          },
+          "negative_base_fare": {
+            "missing": 346979,
+            "standard": 42058,
+            "jfk": 3254,
+            "negotiated": 1320,
+            "newark": 1022,
+            "nassau_or_westchester": 458,
+            "group_ride": 2
+          },
+          "negative_total": {
+            "missing": 78311,
+            "standard": 42480,
+            "jfk": 3303,
+            "negotiated": 1333,
+            "newark": 1029,
+            "nassau_or_westchester": 460,
+            "group_ride": 2,
+            "unknown": 1
+          },
+          "zero_total": {
+            "standard": 385,
+            "missing": 85,
+            "negotiated": 31,
+            "jfk": 8,
+            "unknown": 6,
+            "newark": 2,
+            "nassau_or_westchester": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 1014740,
+        "any_present_money_negative": 395887,
+        "either_core_amount_high": 106
+      },
+      "source_file": "yellow_tripdata_2025-11.parquet"
+    },
+    {
+      "service": "yellow",
+      "trip_rows_before": 4305006,
+      "trip_rows_after": 4305006,
+      "high_threshold_usd_strictly_greater": {
+        "fare_amount": 500,
+        "total_amount": 500
+      },
+      "money_fields": {
+        "fare_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 48175,
+          "zero": 2541,
+          "high_review": 62,
+          "usable": 4254228,
+          "median_positive_usd": 17.0,
+          "median_usable_usd": 17.0
+        },
+        "total_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 48869,
+          "zero": 621,
+          "high_review": 88,
+          "usable": 4255428,
+          "median_positive_usd": 24.61,
+          "median_usable_usd": 24.61
+        },
+        "tip_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 78,
+          "zero": 1811870
+        },
+        "tolls_amount": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 4696,
+          "zero": 4007244
+        },
+        "extra": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 24576,
+          "zero": 2562749
+        },
+        "mta_tax": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 45897,
+          "zero": 66067
+        },
+        "improvement_surcharge": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 48516,
+          "zero": 118357
+        },
+        "congestion_surcharge": {
+          "source_null": 1195482,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1195482,
+          "negative": 38865,
+          "zero": 337088
+        },
+        "airport_fee": {
+          "source_null": 1195482,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 1195482,
+          "negative": 10259,
+          "zero": 2831768
+        },
+        "cbd_congestion_fee": {
+          "source_null": 0,
+          "invalid_numeric": 0,
+          "missing_after_conversion": 0,
+          "negative": 33050,
+          "zero": 1212745
+        }
+      },
+      "codes": {
+        "payment_type": {
+          "column_present": true,
+          "counts": {
+            "credit_card": 2618772,
+            "flex_fare": 1195482,
+            "cash": 401019,
+            "dispute": 69145,
+            "no_charge": 20588
+          },
+          "negative_base_fare": {
+            "dispute": 31669,
+            "cash": 10612,
+            "no_charge": 5563,
+            "credit_card": 296,
+            "flex_fare": 35
+          },
+          "negative_total": {
+            "dispute": 31669,
+            "cash": 11321,
+            "no_charge": 5563,
+            "credit_card": 298,
+            "flex_fare": 18
+          },
+          "zero_total": {
+            "no_charge": 217,
+            "dispute": 192,
+            "flex_fare": 120,
+            "cash": 86,
+            "credit_card": 6
+          }
+        },
+        "ratecodeid": {
+          "column_present": true,
+          "counts": {
+            "standard": 2824227,
+            "missing": 1195482,
+            "unknown": 117021,
+            "jfk": 99471,
+            "negotiated": 43038,
+            "newark": 15601,
+            "nassau_or_westchester": 10164,
+            "group_ride": 2
+          },
+          "negative_base_fare": {
+            "standard": 41922,
+            "jfk": 3341,
+            "negotiated": 1304,
+            "newark": 1114,
+            "nassau_or_westchester": 459,
+            "missing": 35
+          },
+          "negative_total": {
+            "standard": 42542,
+            "jfk": 3403,
+            "negotiated": 1317,
+            "newark": 1125,
+            "nassau_or_westchester": 464,
+            "missing": 18
+          },
+          "zero_total": {
+            "standard": 451,
+            "missing": 120,
+            "negotiated": 25,
+            "jfk": 12,
+            "unknown": 8,
+            "newark": 4,
+            "nassau_or_westchester": 1
+          }
+        }
+      },
+      "absent_money_columns": [
+        "ehail_fee"
+      ],
+      "trip_rows_with_flags": {
+        "any_present_money_missing": 1195482,
+        "any_present_money_negative": 49035,
+        "either_core_amount_high": 89
+      },
+      "source_file": "yellow_tripdata_2025-12.parquet"
+    }
+  ],
+  "weather_dimension": {
+    "file": "weather_zone_hour.parquet",
+    "file_bytes": 19791688,
+    "parquet_row_groups": 46,
+    "zone_hour_rows": 2294596,
+    "zones": 262,
+    "weather_grids": 8,
+    "local_hours_per_zone": 8758,
+    "local_hour_start": "2025-01-01 00:00:00",
+    "local_hour_end": "2025-12-31 23:00:00",
+    "utc_hour_start": "2025-01-01T05:00:00+00:00",
+    "utc_hour_end": "2026-01-01T04:00:00+00:00",
+    "zone_hour_duplicate_keys": 0,
+    "zone_hour_missing_weather": 0,
+    "missing_measurements": {
+      "temperature_2m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "wind_speed_10m": 0
+    },
+    "nonfinite_nonnull_measurements": {
+      "temperature_2m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "wind_speed_10m": 0
+    },
+    "measurement_units_from_project_source": {
+      "temperature_2m": "°C",
+      "precipitation": "mm",
+      "rain": "mm",
+      "snowfall": "cm",
+      "wind_speed_10m": "km/h"
+    },
+    "local_hours_per_zone_by_weekday": {
+      "Monday": 1248,
+      "Tuesday": 1248,
+      "Wednesday": 1272,
+      "Thursday": 1248,
+      "Friday": 1248,
+      "Saturday": 1248,
+      "Sunday": 1246
+    },
+    "spring_nonexistent_local_hour": "2025-03-09 02:00:00",
+    "fall_ambiguous_excluded_local_hour": "2025-11-02 01:00:00",
+    "fall_excluded_utc_hours": [
+      "2025-11-02T05:00:00+00:00",
+      "2025-11-02T06:00:00+00:00"
+    ],
+    "sha256": "9bc134dc0b01596d174081b647efc6c498f4ab12f253bc4f5a2828df0aecd6ff"
+  },
+  "weather_join": {
+    "window": "nyc_local_pickup_month_equals_source_file_month",
+    "keys": [
+      "PULocationID = zone_id",
+      "local pickup hour = pickup_hour"
+    ],
+    "row_count_definition": "all input rows retained",
+    "unmatched_reason_precedence": [
+      "invalid_pickup_timestamp",
+      "out_of_file_month",
+      "invalid_pickup_zone_in_month",
+      "dst_fall_back_ambiguous",
+      "spring_forward_nonexistent",
+      "other_unmatched"
+    ],
+    "totals_by_service": {
+      "yellow": {
+        "rows_before": 48722602,
+        "rows_after": 48722602,
+        "matched": 48601626,
+        "unmatched": 120976,
+        "match_rate": 0.9975170455797907,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 214,
+          "invalid_pickup_zone_in_month": 109099,
+          "dst_fall_back_ambiguous": 11663,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      "green": {
+        "rows_before": 591375,
+        "rows_after": 591375,
+        "matched": 589192,
+        "unmatched": 2183,
+        "match_rate": 0.9963086028323822,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 248,
+          "invalid_pickup_zone_in_month": 1880,
+          "dst_fall_back_ambiguous": 55,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      }
+    },
+    "files": [
+      {
+        "source_file": "yellow_tripdata_2025-01.parquet",
+        "service": "yellow",
+        "month": "2025-01",
+        "rows_before": 3475226,
+        "rows_after": 3475226,
+        "matched": 3465306,
+        "unmatched": 9920,
+        "match_rate": 0.9971455093855767,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 22,
+          "invalid_pickup_zone_in_month": 9898,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-01.parquet",
+        "service": "green",
+        "month": "2025-01",
+        "rows_before": 48326,
+        "rows_after": 48326,
+        "matched": 48160,
+        "unmatched": 166,
+        "match_rate": 0.996564996068369,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 43,
+          "invalid_pickup_zone_in_month": 123,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-02.parquet",
+        "service": "yellow",
+        "month": "2025-02",
+        "rows_before": 3577543,
+        "rows_after": 3577543,
+        "matched": 3568563,
+        "unmatched": 8980,
+        "match_rate": 0.9974898973960621,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 31,
+          "invalid_pickup_zone_in_month": 8949,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-02.parquet",
+        "service": "green",
+        "month": "2025-02",
+        "rows_before": 46621,
+        "rows_after": 46621,
+        "matched": 46448,
+        "unmatched": 173,
+        "match_rate": 0.9962892258853306,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 19,
+          "invalid_pickup_zone_in_month": 154,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-03.parquet",
+        "service": "yellow",
+        "month": "2025-03",
+        "rows_before": 4145257,
+        "rows_after": 4145257,
+        "matched": 4135624,
+        "unmatched": 9633,
+        "match_rate": 0.9976761392598819,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 33,
+          "invalid_pickup_zone_in_month": 9600,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-03.parquet",
+        "service": "green",
+        "month": "2025-03",
+        "rows_before": 51539,
+        "rows_after": 51539,
+        "matched": 51332,
+        "unmatched": 207,
+        "match_rate": 0.995983624051689,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 11,
+          "invalid_pickup_zone_in_month": 196,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-04.parquet",
+        "service": "yellow",
+        "month": "2025-04",
+        "rows_before": 3970553,
+        "rows_after": 3970553,
+        "matched": 3961082,
+        "unmatched": 9471,
+        "match_rate": 0.997614689943693,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 7,
+          "invalid_pickup_zone_in_month": 9464,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-04.parquet",
+        "service": "green",
+        "month": "2025-04",
+        "rows_before": 52132,
+        "rows_after": 52132,
+        "matched": 51967,
+        "unmatched": 165,
+        "match_rate": 0.9968349574157906,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 12,
+          "invalid_pickup_zone_in_month": 153,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-05.parquet",
+        "service": "yellow",
+        "month": "2025-05",
+        "rows_before": 4591845,
+        "rows_after": 4591845,
+        "matched": 4581602,
+        "unmatched": 10243,
+        "match_rate": 0.997769306237471,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 24,
+          "invalid_pickup_zone_in_month": 10219,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-05.parquet",
+        "service": "green",
+        "month": "2025-05",
+        "rows_before": 55399,
+        "rows_after": 55399,
+        "matched": 55222,
+        "unmatched": 177,
+        "match_rate": 0.9968049964800809,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 10,
+          "invalid_pickup_zone_in_month": 167,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-06.parquet",
+        "service": "yellow",
+        "month": "2025-06",
+        "rows_before": 4322960,
+        "rows_after": 4322960,
+        "matched": 4313859,
+        "unmatched": 9101,
+        "match_rate": 0.997894729537169,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 20,
+          "invalid_pickup_zone_in_month": 9081,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-06.parquet",
+        "service": "green",
+        "month": "2025-06",
+        "rows_before": 49390,
+        "rows_after": 49390,
+        "matched": 49215,
+        "unmatched": 175,
+        "match_rate": 0.9964567726260377,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 16,
+          "invalid_pickup_zone_in_month": 159,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-07.parquet",
+        "service": "yellow",
+        "month": "2025-07",
+        "rows_before": 3898963,
+        "rows_after": 3898963,
+        "matched": 3890093,
+        "unmatched": 8870,
+        "match_rate": 0.9977250361185782,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 7,
+          "invalid_pickup_zone_in_month": 8863,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-07.parquet",
+        "service": "green",
+        "month": "2025-07",
+        "rows_before": 48205,
+        "rows_after": 48205,
+        "matched": 48031,
+        "unmatched": 174,
+        "match_rate": 0.9963904159319573,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 13,
+          "invalid_pickup_zone_in_month": 161,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-08.parquet",
+        "service": "yellow",
+        "month": "2025-08",
+        "rows_before": 3574091,
+        "rows_after": 3574091,
+        "matched": 3565907,
+        "unmatched": 8184,
+        "match_rate": 0.997710187009788,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 17,
+          "invalid_pickup_zone_in_month": 8167,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-08.parquet",
+        "service": "green",
+        "month": "2025-08",
+        "rows_before": 46306,
+        "rows_after": 46306,
+        "matched": 46088,
+        "unmatched": 218,
+        "match_rate": 0.9952921867576556,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 23,
+          "invalid_pickup_zone_in_month": 195,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-09.parquet",
+        "service": "yellow",
+        "month": "2025-09",
+        "rows_before": 4251015,
+        "rows_after": 4251015,
+        "matched": 4242242,
+        "unmatched": 8773,
+        "match_rate": 0.9979362575761318,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 7,
+          "invalid_pickup_zone_in_month": 8766,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-09.parquet",
+        "service": "green",
+        "month": "2025-09",
+        "rows_before": 48893,
+        "rows_after": 48893,
+        "matched": 48714,
+        "unmatched": 179,
+        "match_rate": 0.9963389442251447,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 33,
+          "invalid_pickup_zone_in_month": 146,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-10.parquet",
+        "service": "yellow",
+        "month": "2025-10",
+        "rows_before": 4428699,
+        "rows_after": 4428699,
+        "matched": 4419548,
+        "unmatched": 9151,
+        "match_rate": 0.9979337046839264,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 13,
+          "invalid_pickup_zone_in_month": 9138,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-10.parquet",
+        "service": "green",
+        "month": "2025-10",
+        "rows_before": 49416,
+        "rows_after": 49416,
+        "matched": 49219,
+        "unmatched": 197,
+        "match_rate": 0.9960134369435001,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 21,
+          "invalid_pickup_zone_in_month": 176,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-11.parquet",
+        "service": "yellow",
+        "month": "2025-11",
+        "rows_before": 4181444,
+        "rows_after": 4181444,
+        "matched": 4161129,
+        "unmatched": 20315,
+        "match_rate": 0.9951416304989377,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 24,
+          "invalid_pickup_zone_in_month": 8628,
+          "dst_fall_back_ambiguous": 11663,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-11.parquet",
+        "service": "green",
+        "month": "2025-11",
+        "rows_before": 46912,
+        "rows_after": 46912,
+        "matched": 46719,
+        "unmatched": 193,
+        "match_rate": 0.9958859140518418,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 21,
+          "invalid_pickup_zone_in_month": 117,
+          "dst_fall_back_ambiguous": 55,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "yellow_tripdata_2025-12.parquet",
+        "service": "yellow",
+        "month": "2025-12",
+        "rows_before": 4305006,
+        "rows_after": 4305006,
+        "matched": 4296671,
+        "unmatched": 8335,
+        "match_rate": 0.9980638819086431,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 9,
+          "invalid_pickup_zone_in_month": 8326,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      },
+      {
+        "source_file": "green_tripdata_2025-12.parquet",
+        "service": "green",
+        "month": "2025-12",
+        "rows_before": 48236,
+        "rows_after": 48236,
+        "matched": 48077,
+        "unmatched": 159,
+        "match_rate": 0.9967037067750228,
+        "unmatched_by_reason": {
+          "invalid_pickup_timestamp": 0,
+          "out_of_file_month": 26,
+          "invalid_pickup_zone_in_month": 133,
+          "dst_fall_back_ambiguous": 0,
+          "spring_forward_nonexistent": 0,
+          "other_unmatched": 0
+        }
+      }
+    ]
+  },
+  "team_reconciliation": {
+    "policy": "Filter raw rows by local pickup date only. Preserve signed values for all-recorded sums. Round displayed sums to cents.",
+    "reference_day": [
+      {
+        "pickup_local_date": "2025-01-15",
+        "service": "green",
+        "trip_rows": 1886,
+        "fare_amount": {
+          "all_recorded_sum_usd": 31014.02,
+          "positive_at_most_500_rows": 1873,
+          "positive_at_most_500_sum_usd": 31063.92
+        },
+        "total_amount": {
+          "all_recorded_sum_usd": 42300.48,
+          "positive_at_most_500_rows": 1873,
+          "positive_at_most_500_sum_usd": 42374.18
+        }
+      },
+      {
+        "pickup_local_date": "2025-01-15",
+        "service": "yellow",
+        "trip_rows": 125359,
+        "fare_amount": {
+          "all_recorded_sum_usd": 2081682.64,
+          "positive_at_most_500_rows": 120906,
+          "positive_at_most_500_sum_usd": 2132555.18
+        },
+        "total_amount": {
+          "all_recorded_sum_usd": 3187032.51,
+          "positive_at_most_500_rows": 123403,
+          "positive_at_most_500_sum_usd": 3238499.41
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "retrieved_at_utc": "2026-11-12T15:58:12.394369+00:00",
+  "source": "Open-Meteo Historical Weather API, ERA5",
+  "model_resolution": "0.25 degrees (~25 km)",
+  "source_zone_url": "https://data.cityofnewyork.us/resource/8meu-9t5y.geojson?$limit=300",
+  "borough_zone_counts": {
+    "Queens": 69,
+    "Bronx": 43,
+    "Manhattan": 69,
+    "Staten Island": 20,
+    "Brooklyn": 61
+  },
+  "zone_count": 262,
+  "weather_grid_count": 8,
+  "grid_to_zone_counts": {
+    "era5_40.50_-73.75": 5,
+    "era5_40.75_-73.75": 61,
+    "era5_40.75_-74.00": 152,
+    "era5_40.50_-74.25": 10,
+    "era5_40.50_-74.00": 23,
+    "era5_41.00_-73.75": 3,
+    "era5_41.00_-74.00": 6,
+    "era5_40.75_-74.25": 2
+  },
+  "grid_to_boroughs": {
+    "era5_40.50_-73.75": [
+      "Queens"
+    ],
+    "era5_40.75_-73.75": [
+      "Bronx",
+      "Queens"
+    ],
+    "era5_40.75_-74.00": [
+      "Bronx",
+      "Brooklyn",
+      "Manhattan",
+      "Queens",
+      "Staten Island"
+    ],
+    "era5_40.50_-74.25": [
+      "Staten Island"
+    ],
+    "era5_40.50_-74.00": [
+      "Brooklyn",
+      "Queens",
+      "Staten Island"
+    ],
+    "era5_41.00_-73.75": [
+      "Bronx"
+    ],
+    "era5_41.00_-74.00": [
+      "Bronx",
+      "Manhattan"
+    ],
+    "era5_40.75_-74.25": [
+      "Staten Island"
+    ]
+  },
+  "years": {
+    "2025": {
+      "local_start_inclusive": "2025-01-01T00:00:00-05:00",
+      "local_end_exclusive": "2026-01-01T00:00:00-05:00",
+      "expected_hours_per_grid": 8760,
+      "rows": 70080,
+      "missing_required_values": 0,
+      "duplicate_grid_utc_keys": 0,
+      "utc_gaps": 0,
+      "dst_ambiguous_rows": 16,
+      "local_join_safe_rows": 70064,
+      "file": "NYC_Hourly_Weather_2025_ERA5.csv",
+      "sha256": "900ac7449445f6c3daa52c5667a14cefe0cf8643a7fb2cd0e205973208345c68"
+    },
+    "2026": {
+      "local_start_inclusive": "2026-01-01T00:00:00-05:00",
+      "local_end_exclusive": "2026-10-01T00:00:00-04:00",
+      "expected_hours_per_grid": 6551,
+      "rows": 52408,
+      "missing_required_values": 0,
+      "duplicate_grid_utc_keys": 0,
+      "utc_gaps": 0,
+      "dst_ambiguous_rows": 0,
+      "local_join_safe_rows": 52408,
+      "file": "NYC_Hourly_Weather_2026_ERA5.csv",
+      "sha256": "c256aafbb9ce9f41113f706b49576f51e32c2c33087815bd0782fe577cc4b68f"
+    }
+  },
+  "requests": [
+    {
+      "weather_grid_id": "era5_40.50_-73.75",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-73.75&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.50_-73.75_2025_raw.json",
+      "returned_latitude": 40.5,
+      "returned_longitude": -73.75,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "47ec970f93af3fdb8a614cd11c77cf91f86ee59ffb8338f0841e690cc73edd2f"
+    },
+    {
+      "weather_grid_id": "era5_40.50_-74.00",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-74.0&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.50_-74.00_2025_raw.json",
+      "returned_latitude": 40.5,
+      "returned_longitude": -74.0,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "7c15c617fbdd9eb27eb0b1d88754bf12a7fa654ceda1542546647d6328c469e3"
+    },
+    {
+      "weather_grid_id": "era5_40.50_-74.25",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-74.25&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.50_-74.25_2025_raw.json",
+      "returned_latitude": 40.5,
+      "returned_longitude": -74.25,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "3d785e92ebd7f9c5da13447441355aa6dd6c0a8b740fadc1047b183968497320"
+    },
+    {
+      "weather_grid_id": "era5_40.75_-73.75",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-73.75&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.75_-73.75_2025_raw.json",
+      "returned_latitude": 40.75,
+      "returned_longitude": -73.75,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "96fee12c075b7eda99b626a48df2fc2e34e923de0c2fe0086150fcca19870470"
+    },
+    {
+      "weather_grid_id": "era5_40.75_-74.00",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-74.0&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.75_-74.00_2025_raw.json",
+      "returned_latitude": 40.75,
+      "returned_longitude": -74.0,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "51309cef4e346195c65a4685830f32f2fee1274d6df8df20fb45337b992fc053"
+    },
+    {
+      "weather_grid_id": "era5_40.75_-74.25",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-74.25&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.75_-74.25_2025_raw.json",
+      "returned_latitude": 40.75,
+      "returned_longitude": -74.25,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "20a67627336257a735ebbd54ba6baeb442b4c70fffe2ccab84a365f2a405628a"
+    },
+    {
+      "weather_grid_id": "era5_41.00_-73.75",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.0&longitude=-73.75&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_41.00_-73.75_2025_raw.json",
+      "returned_latitude": 41.0,
+      "returned_longitude": -73.75,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "8eeca4459daeb86a530b25dde8244ba78af60cc60bcc7f8809cb4a60bf0e4776"
+    },
+    {
+      "weather_grid_id": "era5_41.00_-74.00",
+      "year": 2025,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.0&longitude=-74.0&start_date=2025-01-01&end_date=2026-01-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_41.00_-74.00_2025_raw.json",
+      "returned_latitude": 41.0,
+      "returned_longitude": -74.0,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 8784,
+      "sha256": "5b87f8239981bd0dd5afbfbc114aec9d9726fca74a65c0badadb0bf92879f4e6"
+    },
+    {
+      "weather_grid_id": "era5_40.50_-73.75",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-73.75&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.50_-73.75_2026_raw.json",
+      "returned_latitude": 40.5,
+      "returned_longitude": -73.75,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "347adb460fed7af13f4e042c112d368e04e8a067f33b27fe6a484e81d141dbd8"
+    },
+    {
+      "weather_grid_id": "era5_40.50_-74.00",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-74.0&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.50_-74.00_2026_raw.json",
+      "returned_latitude": 40.5,
+      "returned_longitude": -74.0,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "00bb296fc835514cedcd55eecdb05e4c0b807938cb1e1358ff47e2db0ad8c77d"
+    },
+    {
+      "weather_grid_id": "era5_40.50_-74.25",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-74.25&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.50_-74.25_2026_raw.json",
+      "returned_latitude": 40.5,
+      "returned_longitude": -74.25,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "7c63206e61f2915ccbf99f5da81f81944dd0521403816679b34a5d8b688459c5"
+    },
+    {
+      "weather_grid_id": "era5_40.75_-73.75",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-73.75&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.75_-73.75_2026_raw.json",
+      "returned_latitude": 40.75,
+      "returned_longitude": -73.75,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "7cefba9109dfafee21ecad1bafe05b1559b9b841f04bcf55f12fa327a33b6517"
+    },
+    {
+      "weather_grid_id": "era5_40.75_-74.00",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-74.0&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.75_-74.00_2026_raw.json",
+      "returned_latitude": 40.75,
+      "returned_longitude": -74.0,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "9899308b9f07d21784b5519ae1125fb31e3e970c89d8d61293c43386964f650c"
+    },
+    {
+      "weather_grid_id": "era5_40.75_-74.25",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-74.25&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_40.75_-74.25_2026_raw.json",
+      "returned_latitude": 40.75,
+      "returned_longitude": -74.25,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "7c51631cc41ed59ad7c163ecdfaf5e2e728381644c696f7b37215f606a430ba5"
+    },
+    {
+      "weather_grid_id": "era5_41.00_-73.75",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.0&longitude=-73.75&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_41.00_-73.75_2026_raw.json",
+      "returned_latitude": 41.0,
+      "returned_longitude": -73.75,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "7651ace1c52ef0a9cde4e799051693c3a1027d8accedfa3dab6887a1ab1d1b13"
+    },
+    {
+      "weather_grid_id": "era5_41.00_-74.00",
+      "year": 2026,
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.0&longitude=-74.0&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "local_file": "raw\\era5_41.00_-74.00_2026_raw.json",
+      "returned_latitude": 41.0,
+      "returned_longitude": -74.0,
+      "units": {
+        "time": "unixtime",
+        "temperature_2m": "°C",
+        "precipitation": "mm",
+        "rain": "mm",
+        "snowfall": "cm",
+        "wind_speed_10m": "km/h"
+      },
+      "raw_rows": 6576,
+      "sha256": "a5893014a25bc5e7b941b5d4f3d139efaff8a2ca4139baac8b4dfef2901ed6af"
+    }
+  ],
+  "zone_id_corrections": [
+    {
+      "geojson_id": 56,
+      "correct_TLC_id": 57,
+      "zone": "Corona"
+    },
+    {
+      "geojson_id": 103,
+      "correct_TLC_id": 104,
+      "zone": "Governor's Island/Ellis Island/Liberty Island"
+    },
+    {
+      "geojson_id": 103,
+      "correct_TLC_id": 105,
+      "zone": "Governor's Island/Ellis Island/Liberty Island"
+    }
+  ],
+  "official_TLC_zone_source": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip",
+  "official_TLC_zone_sha256": "f6d711917bb4340f8f644d5366c51665489eb2d426dd1a4a55677721ae5adf17",
+  "independent_file_validation": {
+    "official_IDs_exactly_2_through_263": true,
+    "timezone_roundtrip_all_rows": true,
+    "precipitation_windows_all_one_hour": true,
+    "years": {
+      "2025": {
+        "rows": 70080,
+        "safe_local_keys_unique": true,
+        "all_262_zones_have_start_and_end_hour": true
+      },
+      "2026": {
+        "rows": 52408,
+        "safe_local_keys_unique": true,
+        "all_262_zones_have_start_and_end_hour": true
+      }
+    }
+  },
+  "zone_geometry_sha256": "8e7c20c6abc39723aa6d69fc6ece21d446edb5c5886a11e67263fb50bd970ad1"
+}

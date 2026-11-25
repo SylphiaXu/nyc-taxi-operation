@@ -1,0 +1,266 @@
+LocationID,Borough,Zone,service_zone,location_status,is_nyc,has_geometry
+1,EWR,Newark Airport,EWR,newark_airport,False,True
+2,Queens,Jamaica Bay,Boro Zone,nyc,True,True
+3,Bronx,Allerton/Pelham Gardens,Boro Zone,nyc,True,True
+4,Manhattan,Alphabet City,Yellow Zone,nyc,True,True
+5,Staten Island,Arden Heights,Boro Zone,nyc,True,True
+6,Staten Island,Arrochar/Fort Wadsworth,Boro Zone,nyc,True,True
+7,Queens,Astoria,Boro Zone,nyc,True,True
+8,Queens,Astoria Park,Boro Zone,nyc,True,True
+9,Queens,Auburndale,Boro Zone,nyc,True,True
+10,Queens,Baisley Park,Boro Zone,nyc,True,True
+11,Brooklyn,Bath Beach,Boro Zone,nyc,True,True
+12,Manhattan,Battery Park,Yellow Zone,nyc,True,True
+13,Manhattan,Battery Park City,Yellow Zone,nyc,True,True
+14,Brooklyn,Bay Ridge,Boro Zone,nyc,True,True
+15,Queens,Bay Terrace/Fort Totten,Boro Zone,nyc,True,True
+16,Queens,Bayside,Boro Zone,nyc,True,True
+17,Brooklyn,Bedford,Boro Zone,nyc,True,True
+18,Bronx,Bedford Park,Boro Zone,nyc,True,True
+19,Queens,Bellerose,Boro Zone,nyc,True,True
+20,Bronx,Belmont,Boro Zone,nyc,True,True
+21,Brooklyn,Bensonhurst East,Boro Zone,nyc,True,True
+22,Brooklyn,Bensonhurst West,Boro Zone,nyc,True,True
+23,Staten Island,Bloomfield/Emerson Hill,Boro Zone,nyc,True,True
+24,Manhattan,Bloomingdale,Yellow Zone,nyc,True,True
+25,Brooklyn,Boerum Hill,Boro Zone,nyc,True,True
+26,Brooklyn,Borough Park,Boro Zone,nyc,True,True
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,Boro Zone,nyc,True,True
+28,Queens,Briarwood/Jamaica Hills,Boro Zone,nyc,True,True
+29,Brooklyn,Brighton Beach,Boro Zone,nyc,True,True
+30,Queens,Broad Channel,Boro Zone,nyc,True,True
+31,Bronx,Bronx Park,Boro Zone,nyc,True,True
+32,Bronx,Bronxdale,Boro Zone,nyc,True,True
+33,Brooklyn,Brooklyn Heights,Boro Zone,nyc,True,True
+34,Brooklyn,Brooklyn Navy Yard,Boro Zone,nyc,True,True
+35,Brooklyn,Brownsville,Boro Zone,nyc,True,True
+36,Brooklyn,Bushwick North,Boro Zone,nyc,True,True
+37,Brooklyn,Bushwick South,Boro Zone,nyc,True,True
+38,Queens,Cambria Heights,Boro Zone,nyc,True,True
+39,Brooklyn,Canarsie,Boro Zone,nyc,True,True
+40,Brooklyn,Carroll Gardens,Boro Zone,nyc,True,True
+41,Manhattan,Central Harlem,Boro Zone,nyc,True,True
+42,Manhattan,Central Harlem North,Boro Zone,nyc,True,True
+43,Manhattan,Central Park,Yellow Zone,nyc,True,True
+44,Staten Island,Charleston/Tottenville,Boro Zone,nyc,True,True
+45,Manhattan,Chinatown,Yellow Zone,nyc,True,True
+46,Bronx,City Island,Boro Zone,nyc,True,True
+47,Bronx,Claremont/Bathgate,Boro Zone,nyc,True,True
+48,Manhattan,Clinton East,Yellow Zone,nyc,True,True
+49,Brooklyn,Clinton Hill,Boro Zone,nyc,True,True
+50,Manhattan,Clinton West,Yellow Zone,nyc,True,True
+51,Bronx,Co-Op City,Boro Zone,nyc,True,True
+52,Brooklyn,Cobble Hill,Boro Zone,nyc,True,True
+53,Queens,College Point,Boro Zone,nyc,True,True
+54,Brooklyn,Columbia Street,Boro Zone,nyc,True,True
+55,Brooklyn,Coney Island,Boro Zone,nyc,True,True
+56,Queens,Corona,Boro Zone,nyc,True,True
+57,Queens,Corona,Boro Zone,nyc,True,True
+58,Bronx,Country Club,Boro Zone,nyc,True,True
+59,Bronx,Crotona Park,Boro Zone,nyc,True,True
+60,Bronx,Crotona Park East,Boro Zone,nyc,True,True
+61,Brooklyn,Crown Heights North,Boro Zone,nyc,True,True
+62,Brooklyn,Crown Heights South,Boro Zone,nyc,True,True
+63,Brooklyn,Cypress Hills,Boro Zone,nyc,True,True
+64,Queens,Douglaston,Boro Zone,nyc,True,True
+65,Brooklyn,Downtown Brooklyn/MetroTech,Boro Zone,nyc,True,True
+66,Brooklyn,DUMBO/Vinegar Hill,Boro Zone,nyc,True,True
+67,Brooklyn,Dyker Heights,Boro Zone,nyc,True,True
+68,Manhattan,East Chelsea,Yellow Zone,nyc,True,True
+69,Bronx,East Concourse/Concourse Village,Boro Zone,nyc,True,True
+70,Queens,East Elmhurst,Boro Zone,nyc,True,True
+71,Brooklyn,East Flatbush/Farragut,Boro Zone,nyc,True,True
+72,Brooklyn,East Flatbush/Remsen Village,Boro Zone,nyc,True,True
+73,Queens,East Flushing,Boro Zone,nyc,True,True
+74,Manhattan,East Harlem North,Boro Zone,nyc,True,True
+75,Manhattan,East Harlem South,Boro Zone,nyc,True,True
+76,Brooklyn,East New York,Boro Zone,nyc,True,True
+77,Brooklyn,East New York/Pennsylvania Avenue,Boro Zone,nyc,True,True
+78,Bronx,East Tremont,Boro Zone,nyc,True,True
+79,Manhattan,East Village,Yellow Zone,nyc,True,True
+80,Brooklyn,East Williamsburg,Boro Zone,nyc,True,True
+81,Bronx,Eastchester,Boro Zone,nyc,True,True
+82,Queens,Elmhurst,Boro Zone,nyc,True,True
+83,Queens,Elmhurst/Maspeth,Boro Zone,nyc,True,True
+84,Staten Island,Eltingville/Annadale/Prince's Bay,Boro Zone,nyc,True,True
+85,Brooklyn,Erasmus,Boro Zone,nyc,True,True
+86,Queens,Far Rockaway,Boro Zone,nyc,True,True
+87,Manhattan,Financial District North,Yellow Zone,nyc,True,True
+88,Manhattan,Financial District South,Yellow Zone,nyc,True,True
+89,Brooklyn,Flatbush/Ditmas Park,Boro Zone,nyc,True,True
+90,Manhattan,Flatiron,Yellow Zone,nyc,True,True
+91,Brooklyn,Flatlands,Boro Zone,nyc,True,True
+92,Queens,Flushing,Boro Zone,nyc,True,True
+93,Queens,Flushing Meadows-Corona Park,Boro Zone,nyc,True,True
+94,Bronx,Fordham South,Boro Zone,nyc,True,True
+95,Queens,Forest Hills,Boro Zone,nyc,True,True
+96,Queens,Forest Park/Highland Park,Boro Zone,nyc,True,True
+97,Brooklyn,Fort Greene,Boro Zone,nyc,True,True
+98,Queens,Fresh Meadows,Boro Zone,nyc,True,True
+99,Staten Island,Freshkills Park,Boro Zone,nyc,True,True
+100,Manhattan,Garment District,Yellow Zone,nyc,True,True
+101,Queens,Glen Oaks,Boro Zone,nyc,True,True
+102,Queens,Glendale,Boro Zone,nyc,True,True
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,nyc,True,True
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,nyc,True,True
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,Yellow Zone,nyc,True,True
+106,Brooklyn,Gowanus,Boro Zone,nyc,True,True
+107,Manhattan,Gramercy,Yellow Zone,nyc,True,True
+108,Brooklyn,Gravesend,Boro Zone,nyc,True,True
+109,Staten Island,Great Kills,Boro Zone,nyc,True,True
+110,Staten Island,Great Kills Park,Boro Zone,nyc,True,True
+111,Brooklyn,Green-Wood Cemetery,Boro Zone,nyc,True,True
+112,Brooklyn,Greenpoint,Boro Zone,nyc,True,True
+113,Manhattan,Greenwich Village North,Yellow Zone,nyc,True,True
+114,Manhattan,Greenwich Village South,Yellow Zone,nyc,True,True
+115,Staten Island,Grymes Hill/Clifton,Boro Zone,nyc,True,True
+116,Manhattan,Hamilton Heights,Boro Zone,nyc,True,True
+117,Queens,Hammels/Arverne,Boro Zone,nyc,True,True
+118,Staten Island,Heartland Village/Todt Hill,Boro Zone,nyc,True,True
+119,Bronx,Highbridge,Boro Zone,nyc,True,True
+120,Manhattan,Highbridge Park,Boro Zone,nyc,True,True
+121,Queens,Hillcrest/Pomonok,Boro Zone,nyc,True,True
+122,Queens,Hollis,Boro Zone,nyc,True,True
+123,Brooklyn,Homecrest,Boro Zone,nyc,True,True
+124,Queens,Howard Beach,Boro Zone,nyc,True,True
+125,Manhattan,Hudson Sq,Yellow Zone,nyc,True,True
+126,Bronx,Hunts Point,Boro Zone,nyc,True,True
+127,Manhattan,Inwood,Boro Zone,nyc,True,True
+128,Manhattan,Inwood Hill Park,Boro Zone,nyc,True,True
+129,Queens,Jackson Heights,Boro Zone,nyc,True,True
+130,Queens,Jamaica,Boro Zone,nyc,True,True
+131,Queens,Jamaica Estates,Boro Zone,nyc,True,True
+132,Queens,JFK Airport,Airports,nyc,True,True
+133,Brooklyn,Kensington,Boro Zone,nyc,True,True
+134,Queens,Kew Gardens,Boro Zone,nyc,True,True
+135,Queens,Kew Gardens Hills,Boro Zone,nyc,True,True
+136,Bronx,Kingsbridge Heights,Boro Zone,nyc,True,True
+137,Manhattan,Kips Bay,Yellow Zone,nyc,True,True
+138,Queens,LaGuardia Airport,Airports,nyc,True,True
+139,Queens,Laurelton,Boro Zone,nyc,True,True
+140,Manhattan,Lenox Hill East,Yellow Zone,nyc,True,True
+141,Manhattan,Lenox Hill West,Yellow Zone,nyc,True,True
+142,Manhattan,Lincoln Square East,Yellow Zone,nyc,True,True
+143,Manhattan,Lincoln Square West,Yellow Zone,nyc,True,True
+144,Manhattan,Little Italy/NoLiTa,Yellow Zone,nyc,True,True
+145,Queens,Long Island City/Hunters Point,Boro Zone,nyc,True,True
+146,Queens,Long Island City/Queens Plaza,Boro Zone,nyc,True,True
+147,Bronx,Longwood,Boro Zone,nyc,True,True
+148,Manhattan,Lower East Side,Yellow Zone,nyc,True,True
+149,Brooklyn,Madison,Boro Zone,nyc,True,True
+150,Brooklyn,Manhattan Beach,Boro Zone,nyc,True,True
+151,Manhattan,Manhattan Valley,Yellow Zone,nyc,True,True
+152,Manhattan,Manhattanville,Boro Zone,nyc,True,True
+153,Manhattan,Marble Hill,Boro Zone,nyc,True,True
+154,Brooklyn,Marine Park/Floyd Bennett Field,Boro Zone,nyc,True,True
+155,Brooklyn,Marine Park/Mill Basin,Boro Zone,nyc,True,True
+156,Staten Island,Mariners Harbor,Boro Zone,nyc,True,True
+157,Queens,Maspeth,Boro Zone,nyc,True,True
+158,Manhattan,Meatpacking/West Village West,Yellow Zone,nyc,True,True
+159,Bronx,Melrose South,Boro Zone,nyc,True,True
+160,Queens,Middle Village,Boro Zone,nyc,True,True
+161,Manhattan,Midtown Center,Yellow Zone,nyc,True,True
+162,Manhattan,Midtown East,Yellow Zone,nyc,True,True
+163,Manhattan,Midtown North,Yellow Zone,nyc,True,True
+164,Manhattan,Midtown South,Yellow Zone,nyc,True,True
+165,Brooklyn,Midwood,Boro Zone,nyc,True,True
+166,Manhattan,Morningside Heights,Boro Zone,nyc,True,True
+167,Bronx,Morrisania/Melrose,Boro Zone,nyc,True,True
+168,Bronx,Mott Haven/Port Morris,Boro Zone,nyc,True,True
+169,Bronx,Mount Hope,Boro Zone,nyc,True,True
+170,Manhattan,Murray Hill,Yellow Zone,nyc,True,True
+171,Queens,Murray Hill-Queens,Boro Zone,nyc,True,True
+172,Staten Island,New Dorp/Midland Beach,Boro Zone,nyc,True,True
+173,Queens,North Corona,Boro Zone,nyc,True,True
+174,Bronx,Norwood,Boro Zone,nyc,True,True
+175,Queens,Oakland Gardens,Boro Zone,nyc,True,True
+176,Staten Island,Oakwood,Boro Zone,nyc,True,True
+177,Brooklyn,Ocean Hill,Boro Zone,nyc,True,True
+178,Brooklyn,Ocean Parkway South,Boro Zone,nyc,True,True
+179,Queens,Old Astoria,Boro Zone,nyc,True,True
+180,Queens,Ozone Park,Boro Zone,nyc,True,True
+181,Brooklyn,Park Slope,Boro Zone,nyc,True,True
+182,Bronx,Parkchester,Boro Zone,nyc,True,True
+183,Bronx,Pelham Bay,Boro Zone,nyc,True,True
+184,Bronx,Pelham Bay Park,Boro Zone,nyc,True,True
+185,Bronx,Pelham Parkway,Boro Zone,nyc,True,True
+186,Manhattan,Penn Station/Madison Sq West,Yellow Zone,nyc,True,True
+187,Staten Island,Port Richmond,Boro Zone,nyc,True,True
+188,Brooklyn,Prospect-Lefferts Gardens,Boro Zone,nyc,True,True
+189,Brooklyn,Prospect Heights,Boro Zone,nyc,True,True
+190,Brooklyn,Prospect Park,Boro Zone,nyc,True,True
+191,Queens,Queens Village,Boro Zone,nyc,True,True
+192,Queens,Queensboro Hill,Boro Zone,nyc,True,True
+193,Queens,Queensbridge/Ravenswood,Boro Zone,nyc,True,True
+194,Manhattan,Randalls Island,Yellow Zone,nyc,True,True
+195,Brooklyn,Red Hook,Boro Zone,nyc,True,True
+196,Queens,Rego Park,Boro Zone,nyc,True,True
+197,Queens,Richmond Hill,Boro Zone,nyc,True,True
+198,Queens,Ridgewood,Boro Zone,nyc,True,True
+199,Bronx,Rikers Island,Boro Zone,nyc,True,True
+200,Bronx,Riverdale/North Riverdale/Fieldston,Boro Zone,nyc,True,True
+201,Queens,Rockaway Park,Boro Zone,nyc,True,True
+202,Manhattan,Roosevelt Island,Boro Zone,nyc,True,True
+203,Queens,Rosedale,Boro Zone,nyc,True,True
+204,Staten Island,Rossville/Woodrow,Boro Zone,nyc,True,True
+205,Queens,Saint Albans,Boro Zone,nyc,True,True
+206,Staten Island,Saint George/New Brighton,Boro Zone,nyc,True,True
+207,Queens,Saint Michaels Cemetery/Woodside,Boro Zone,nyc,True,True
+208,Bronx,Schuylerville/Edgewater Park,Boro Zone,nyc,True,True
+209,Manhattan,Seaport,Yellow Zone,nyc,True,True
+210,Brooklyn,Sheepshead Bay,Boro Zone,nyc,True,True
+211,Manhattan,SoHo,Yellow Zone,nyc,True,True
+212,Bronx,Soundview/Bruckner,Boro Zone,nyc,True,True
+213,Bronx,Soundview/Castle Hill,Boro Zone,nyc,True,True
+214,Staten Island,South Beach/Dongan Hills,Boro Zone,nyc,True,True
+215,Queens,South Jamaica,Boro Zone,nyc,True,True
+216,Queens,South Ozone Park,Boro Zone,nyc,True,True
+217,Brooklyn,South Williamsburg,Boro Zone,nyc,True,True
+218,Queens,Springfield Gardens North,Boro Zone,nyc,True,True
+219,Queens,Springfield Gardens South,Boro Zone,nyc,True,True
+220,Bronx,Spuyten Duyvil/Kingsbridge,Boro Zone,nyc,True,True
+221,Staten Island,Stapleton,Boro Zone,nyc,True,True
+222,Brooklyn,Starrett City,Boro Zone,nyc,True,True
+223,Queens,Steinway,Boro Zone,nyc,True,True
+224,Manhattan,Stuy Town/Peter Cooper Village,Yellow Zone,nyc,True,True
+225,Brooklyn,Stuyvesant Heights,Boro Zone,nyc,True,True
+226,Queens,Sunnyside,Boro Zone,nyc,True,True
+227,Brooklyn,Sunset Park East,Boro Zone,nyc,True,True
+228,Brooklyn,Sunset Park West,Boro Zone,nyc,True,True
+229,Manhattan,Sutton Place/Turtle Bay North,Yellow Zone,nyc,True,True
+230,Manhattan,Times Sq/Theatre District,Yellow Zone,nyc,True,True
+231,Manhattan,TriBeCa/Civic Center,Yellow Zone,nyc,True,True
+232,Manhattan,Two Bridges/Seward Park,Yellow Zone,nyc,True,True
+233,Manhattan,UN/Turtle Bay South,Yellow Zone,nyc,True,True
+234,Manhattan,Union Sq,Yellow Zone,nyc,True,True
+235,Bronx,University Heights/Morris Heights,Boro Zone,nyc,True,True
+236,Manhattan,Upper East Side North,Yellow Zone,nyc,True,True
+237,Manhattan,Upper East Side South,Yellow Zone,nyc,True,True
+238,Manhattan,Upper West Side North,Yellow Zone,nyc,True,True
+239,Manhattan,Upper West Side South,Yellow Zone,nyc,True,True
+240,Bronx,Van Cortlandt Park,Boro Zone,nyc,True,True
+241,Bronx,Van Cortlandt Village,Boro Zone,nyc,True,True
+242,Bronx,Van Nest/Morris Park,Boro Zone,nyc,True,True
+243,Manhattan,Washington Heights North,Boro Zone,nyc,True,True
+244,Manhattan,Washington Heights South,Boro Zone,nyc,True,True
+245,Staten Island,West Brighton,Boro Zone,nyc,True,True
+246,Manhattan,West Chelsea/Hudson Yards,Yellow Zone,nyc,True,True
+247,Bronx,West Concourse,Boro Zone,nyc,True,True
+248,Bronx,West Farms/Bronx River,Boro Zone,nyc,True,True
+249,Manhattan,West Village,Yellow Zone,nyc,True,True
+250,Bronx,Westchester Village/Unionport,Boro Zone,nyc,True,True
+251,Staten Island,Westerleigh,Boro Zone,nyc,True,True
+252,Queens,Whitestone,Boro Zone,nyc,True,True
+253,Queens,Willets Point,Boro Zone,nyc,True,True
+254,Bronx,Williamsbridge/Olinville,Boro Zone,nyc,True,True
+255,Brooklyn,Williamsburg (North Side),Boro Zone,nyc,True,True
+256,Brooklyn,Williamsburg (South Side),Boro Zone,nyc,True,True
+257,Brooklyn,Windsor Terrace,Boro Zone,nyc,True,True
+258,Queens,Woodhaven,Boro Zone,nyc,True,True
+259,Bronx,Woodlawn/Wakefield,Boro Zone,nyc,True,True
+260,Queens,Woodside,Boro Zone,nyc,True,True
+261,Manhattan,World Trade Center,Yellow Zone,nyc,True,True
+262,Manhattan,Yorkville East,Yellow Zone,nyc,True,True
+263,Manhattan,Yorkville West,Yellow Zone,nyc,True,True
+264,Unknown,N/A,N/A,unknown,False,False
+265,N/A,Outside of NYC,N/A,outside_nyc,False,False

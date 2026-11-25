@@ -1,0 +1,263 @@
+﻿LocationID,borough,zone,zone_reference_latitude,zone_reference_longitude,weather_grid_id,weather_grid_latitude,weather_grid_longitude,reference_distance_km,assignment_method
+2,Queens,Jamaica Bay,40.616745,-73.831299,era5_40.50_-73.75,40.5,-73.75,14.686,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+3,Bronx,Allerton/Pelham Gardens,40.864474,-73.847422,era5_40.75_-73.75,40.75,-73.75,15.141,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+4,Manhattan,Alphabet City,40.723752,-73.976968,era5_40.75_-74.00,40.75,-74.0,3.505,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+5,Staten Island,Arden Heights,40.552659,-74.188484,era5_40.50_-74.25,40.5,-74.25,7.831,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+6,Staten Island,Arrochar/Fort Wadsworth,40.600324,-74.071771,era5_40.50_-74.00,40.5,-74.0,12.697,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+7,Queens,Astoria,40.761493,-73.919694,era5_40.75_-74.00,40.75,-74.0,6.884,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+8,Queens,Astoria Park,40.778559,-73.923086,era5_40.75_-74.00,40.75,-74.0,7.214,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+9,Queens,Auburndale,40.751035,-73.787949,era5_40.75_-73.75,40.75,-73.75,3.199,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+10,Queens,Baisley Park,40.678953,-73.790986,era5_40.75_-73.75,40.75,-73.75,8.622,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+11,Brooklyn,Bath Beach,40.604273,-74.007488,era5_40.50_-74.00,40.5,-74.0,11.612,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+12,Manhattan,Battery Park,40.702946,-74.015564,era5_40.75_-74.00,40.75,-74.0,5.394,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+13,Manhattan,Battery Park City,40.712038,-74.016079,era5_40.75_-74.00,40.75,-74.0,4.433,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+14,Brooklyn,Bay Ridge,40.624835,-74.029892,era5_40.50_-74.00,40.5,-74.0,14.109,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+15,Queens,Bay Terrace/Fort Totten,40.783333,-73.785972,era5_40.75_-73.75,40.75,-73.75,4.787,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+16,Queens,Bayside,40.762738,-73.773422,era5_40.75_-73.75,40.75,-73.75,2.429,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+17,Brooklyn,Bedford,40.691507,-73.949905,era5_40.75_-74.00,40.75,-74.0,7.754,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+18,Bronx,Bedford Park,40.867682,-73.890183,era5_40.75_-74.00,40.75,-74.0,16.021,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+19,Queens,Bellerose,40.735487,-73.726655,era5_40.75_-73.75,40.75,-73.75,2.544,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+20,Bronx,Belmont,40.85778,-73.885867,era5_40.75_-74.00,40.75,-74.0,15.359,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+21,Brooklyn,Bensonhurst East,40.601429,-73.983537,era5_40.50_-74.00,40.5,-74.0,11.364,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+22,Brooklyn,Bensonhurst West,40.612218,-73.995259,era5_40.50_-74.00,40.5,-74.0,12.485,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+23,Staten Island,Bloomfield/Emerson Hill,40.606448,-74.170887,era5_40.50_-74.25,40.5,-74.25,13.593,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+24,Manhattan,Bloomingdale,40.80197,-73.96548,era5_40.75_-74.00,40.75,-74.0,6.469,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+25,Brooklyn,Boerum Hill,40.685634,-73.986114,era5_40.75_-74.00,40.75,-74.0,7.252,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+26,Brooklyn,Borough Park,40.63095,-73.988661,era5_40.75_-74.00,40.75,-74.0,13.272,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,40.559133,-73.906908,era5_40.50_-74.00,40.5,-74.0,10.254,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+28,Queens,Briarwood/Jamaica Hills,40.711596,-73.808729,era5_40.75_-73.75,40.75,-73.75,6.536,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+29,Brooklyn,Brighton Beach,40.580922,-73.961217,era5_40.50_-74.00,40.5,-74.0,9.576,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+30,Queens,Broad Channel,40.603687,-73.821927,era5_40.50_-73.75,40.5,-73.75,13.033,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+31,Bronx,Bronx Park,40.857747,-73.875476,era5_40.75_-74.00,40.75,-74.0,15.918,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+32,Bronx,Bronxdale,40.864002,-73.864901,era5_40.75_-73.75,40.75,-73.75,15.944,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+33,Brooklyn,Brooklyn Heights,40.695798,-73.99525,era5_40.75_-74.00,40.75,-74.0,6.04,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+34,Brooklyn,Brooklyn Navy Yard,40.700856,-73.971189,era5_40.75_-74.00,40.75,-74.0,5.98,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+35,Brooklyn,Brownsville,40.664003,-73.910258,era5_40.75_-74.00,40.75,-74.0,12.193,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+36,Brooklyn,Bushwick North,40.700522,-73.917711,era5_40.75_-74.00,40.75,-74.0,8.852,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+37,Brooklyn,Bushwick South,40.694994,-73.92224,era5_40.75_-74.00,40.75,-74.0,8.964,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+38,Queens,Cambria Heights,40.694341,-73.735554,era5_40.75_-73.75,40.75,-73.75,6.308,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+39,Brooklyn,Canarsie,40.638037,-73.899735,era5_40.75_-74.00,40.75,-74.0,15.048,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+40,Brooklyn,Carroll Gardens,40.679199,-73.995956,era5_40.75_-74.00,40.75,-74.0,7.88,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+41,Manhattan,Central Harlem,40.804334,-73.951292,era5_40.75_-74.00,40.75,-74.0,7.302,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+42,Manhattan,Central Harlem North,40.818258,-73.940772,era5_40.75_-74.00,40.75,-74.0,9.082,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+43,Manhattan,Central Park,40.782478,-73.965554,era5_40.75_-74.00,40.75,-74.0,4.632,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+44,Staten Island,Charleston/Tottenville,40.525495,-74.233534,era5_40.50_-74.25,40.5,-74.25,3.158,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+45,Manhattan,Chinatown,40.712459,-73.998151,era5_40.75_-74.00,40.75,-74.0,4.177,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+46,Bronx,City Island,40.849086,-73.781987,era5_40.75_-73.75,40.75,-73.75,11.342,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+47,Bronx,Claremont/Bathgate,40.842749,-73.900316,era5_40.75_-74.00,40.75,-74.0,13.296,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+48,Manhattan,Clinton East,40.762253,-73.989845,era5_40.75_-74.00,40.75,-74.0,1.609,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+49,Brooklyn,Clinton Hill,40.687967,-73.962364,era5_40.75_-74.00,40.75,-74.0,7.592,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+50,Manhattan,Clinton West,40.766238,-73.995135,era5_40.75_-74.00,40.75,-74.0,1.851,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+51,Bronx,Co-Op City,40.873973,-73.828264,era5_40.75_-73.75,40.75,-73.75,15.278,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+52,Brooklyn,Cobble Hill,40.686651,-73.996724,era5_40.75_-74.00,40.75,-74.0,7.049,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+53,Queens,College Point,40.780912,-73.842813,era5_40.75_-73.75,40.75,-73.75,8.539,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+54,Brooklyn,Columbia Street,40.687201,-74.002911,era5_40.75_-74.00,40.75,-74.0,6.987,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+55,Brooklyn,Coney Island,40.576961,-73.987943,era5_40.50_-74.00,40.5,-74.0,8.618,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+56,Queens,Corona,40.741407,-73.858845,era5_40.75_-73.75,40.75,-73.75,9.219,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+57,Queens,Corona,40.751819,-73.853582,era5_40.75_-73.75,40.75,-73.75,8.728,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+58,Bronx,Country Club,40.841452,-73.820393,era5_40.75_-73.75,40.75,-73.75,11.77,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+59,Bronx,Crotona Park,40.83855,-73.894986,era5_40.75_-74.00,40.75,-74.0,13.233,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+60,Bronx,Crotona Park East,40.83399,-73.8859,era5_40.75_-74.00,40.75,-74.0,13.397,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+61,Brooklyn,Crown Heights North,40.674469,-73.939287,era5_40.75_-74.00,40.75,-74.0,9.835,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+62,Brooklyn,Crown Heights South,40.66654,-73.948789,era5_40.75_-74.00,40.75,-74.0,10.235,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+63,Brooklyn,Cypress Hills,40.68384,-73.878173,era5_40.75_-74.00,40.75,-74.0,12.631,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+64,Queens,Douglaston,40.760616,-73.739337,era5_40.75_-73.75,40.75,-73.75,1.483,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+65,Brooklyn,Downtown Brooklyn/MetroTech,40.695338,-73.986086,era5_40.75_-74.00,40.75,-74.0,6.19,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+66,Brooklyn,DUMBO/Vinegar Hill,40.702259,-73.985702,era5_40.75_-74.00,40.75,-74.0,5.444,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+67,Brooklyn,Dyker Heights,40.619619,-74.013801,era5_40.50_-74.00,40.5,-74.0,13.352,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+68,Manhattan,East Chelsea,40.748428,-73.999917,era5_40.75_-74.00,40.75,-74.0,0.175,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+69,Bronx,East Concourse/Concourse Village,40.831417,-73.915029,era5_40.75_-74.00,40.75,-74.0,11.538,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+70,Queens,East Elmhurst,40.763352,-73.868396,era5_40.75_-73.75,40.75,-73.75,10.082,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+71,Brooklyn,East Flatbush/Farragut,40.644288,-73.937966,era5_40.75_-74.00,40.75,-74.0,12.865,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+72,Brooklyn,East Flatbush/Remsen Village,40.652365,-73.922251,era5_40.75_-74.00,40.75,-74.0,12.682,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+73,Queens,East Flushing,40.754109,-73.807294,era5_40.75_-73.75,40.75,-73.75,4.848,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+74,Manhattan,East Harlem North,40.801169,-73.937346,era5_40.75_-74.00,40.75,-74.0,7.759,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+75,Manhattan,East Harlem South,40.790011,-73.94575,era5_40.75_-74.00,40.75,-74.0,6.377,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+76,Brooklyn,East New York,40.660935,-73.876821,era5_40.75_-74.00,40.75,-74.0,14.349,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+77,Brooklyn,East New York/Pennsylvania Avenue,40.666559,-73.895364,era5_40.75_-74.00,40.75,-74.0,12.801,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+78,Bronx,East Tremont,40.84496,-73.885522,era5_40.75_-74.00,40.75,-74.0,14.295,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+79,Manhattan,East Village,40.72762,-73.985937,era5_40.75_-74.00,40.75,-74.0,2.756,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+80,Brooklyn,East Williamsburg,40.71537,-73.936793,era5_40.75_-74.00,40.75,-74.0,6.572,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+81,Bronx,Eastchester,40.880935,-73.836643,era5_41.00_-73.75,41.0,-73.75,15.108,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+82,Queens,Elmhurst,40.739496,-73.877118,era5_40.75_-74.00,40.75,-74.0,10.418,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+83,Queens,Elmhurst/Maspeth,40.738324,-73.892173,era5_40.75_-74.00,40.75,-74.0,9.176,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+84,Staten Island,Eltingville/Annadale/Prince's Bay,40.528686,-74.187674,era5_40.50_-74.25,40.5,-74.25,6.159,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+85,Brooklyn,Erasmus,40.646116,-73.951623,era5_40.75_-74.00,40.75,-74.0,12.25,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+86,Queens,Far Rockaway,40.602433,-73.755244,era5_40.50_-73.75,40.5,-73.75,11.399,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+87,Manhattan,Financial District North,40.706808,-74.007496,era5_40.75_-74.00,40.75,-74.0,4.844,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+88,Manhattan,Financial District South,40.703358,-74.011515,era5_40.75_-74.00,40.75,-74.0,5.276,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+89,Brooklyn,Flatbush/Ditmas Park,40.6379,-73.960968,era5_40.75_-74.00,40.75,-74.0,12.892,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+90,Manhattan,Flatiron,40.742279,-73.996971,era5_40.75_-74.00,40.75,-74.0,0.896,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+91,Brooklyn,Flatlands,40.626273,-73.930097,era5_40.75_-74.00,40.75,-74.0,14.967,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+92,Queens,Flushing,40.761102,-73.828859,era5_40.75_-73.75,40.75,-73.75,6.756,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+93,Queens,Flushing Meadows-Corona Park,40.740676,-73.840867,era5_40.75_-73.75,40.75,-73.75,7.725,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+94,Bronx,Fordham South,40.858155,-73.899536,era5_40.75_-74.00,40.75,-74.0,14.702,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+95,Queens,Forest Hills,40.721432,-73.847669,era5_40.75_-73.75,40.75,-73.75,8.821,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+96,Queens,Forest Park/Highland Park,40.697001,-73.871558,era5_40.75_-73.75,40.75,-73.75,11.818,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+97,Brooklyn,Fort Greene,40.690787,-73.974882,era5_40.75_-74.00,40.75,-74.0,6.916,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+98,Queens,Fresh Meadows,40.734463,-73.777253,era5_40.75_-73.75,40.75,-73.75,2.873,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+99,Staten Island,Freshkills Park,40.576774,-74.186419,era5_40.50_-74.25,40.5,-74.25,10.087,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+100,Manhattan,Garment District,40.753513,-73.988787,era5_40.75_-74.00,40.75,-74.0,1.022,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+101,Queens,Glen Oaks,40.745994,-73.711026,era5_40.75_-73.75,40.75,-73.75,3.313,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+102,Queens,Glendale,40.703546,-73.875736,era5_40.75_-74.00,40.75,-74.0,11.676,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,40.68986,-74.045288,era5_40.75_-74.00,40.75,-74.0,7.7,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,40.698769,-74.040771,era5_40.75_-74.00,40.75,-74.0,6.653,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,40.688784,-74.019073,era5_40.75_-74.00,40.75,-74.0,6.994,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+106,Brooklyn,Gowanus,40.673513,-73.990647,era5_40.75_-74.00,40.75,-74.0,8.541,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+107,Manhattan,Gramercy,40.736824,-73.984052,era5_40.75_-74.00,40.75,-74.0,1.988,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+108,Brooklyn,Gravesend,40.588403,-73.981431,era5_40.50_-74.00,40.5,-74.0,9.954,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+109,Staten Island,Great Kills,40.551863,-74.15089,era5_40.50_-74.25,40.5,-74.25,10.17,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+110,Staten Island,Great Kills Park,40.54578,-74.128342,era5_40.50_-74.25,40.5,-74.25,11.474,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+111,Brooklyn,Green-Wood Cemetery,40.652137,-73.990235,era5_40.75_-74.00,40.75,-74.0,10.913,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+112,Brooklyn,Greenpoint,40.729506,-73.94954,era5_40.75_-74.00,40.75,-74.0,4.823,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+113,Manhattan,Greenwich Village North,40.732579,-73.994305,era5_40.75_-74.00,40.75,-74.0,1.996,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+114,Manhattan,Greenwich Village South,40.72834,-73.99738,era5_40.75_-74.00,40.75,-74.0,2.419,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+115,Staten Island,Grymes Hill/Clifton,40.617971,-74.087839,era5_40.50_-74.00,40.5,-74.0,15.071,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+116,Manhattan,Hamilton Heights,40.827013,-73.948522,era5_40.75_-74.00,40.75,-74.0,9.598,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+117,Queens,Hammels/Arverne,40.594059,-73.789622,era5_40.50_-73.75,40.5,-73.75,10.982,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+118,Staten Island,Heartland Village/Todt Hill,40.586555,-74.132979,era5_40.50_-74.25,40.5,-74.25,13.799,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+119,Bronx,Highbridge,40.837827,-73.926157,era5_40.75_-74.00,40.75,-74.0,11.576,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+120,Manhattan,Highbridge Park,40.846668,-73.930182,era5_40.75_-74.00,40.75,-74.0,12.251,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+121,Queens,Hillcrest/Pomonok,40.728333,-73.802444,era5_40.75_-73.75,40.75,-73.75,5.033,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+122,Queens,Hollis,40.710639,-73.761137,era5_40.75_-73.75,40.75,-73.75,4.476,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+123,Brooklyn,Homecrest,40.599954,-73.964334,era5_40.50_-74.00,40.5,-74.0,11.516,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+124,Queens,Howard Beach,40.658248,-73.844919,era5_40.75_-73.75,40.75,-73.75,12.966,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+125,Manhattan,Hudson Sq,40.72629,-74.007486,era5_40.75_-74.00,40.75,-74.0,2.711,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+126,Bronx,Hunts Point,40.812074,-73.885538,era5_40.75_-74.00,40.75,-74.0,11.854,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+127,Manhattan,Inwood,40.866075,-73.919308,era5_40.75_-74.00,40.75,-74.0,14.585,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+128,Manhattan,Inwood Hill Park,40.872379,-73.92437,era5_40.75_-74.00,40.75,-74.0,15.023,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+129,Queens,Jackson Heights,40.757312,-73.885317,era5_40.75_-74.00,40.75,-74.0,9.694,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+130,Queens,Jamaica,40.704369,-73.79398,era5_40.75_-73.75,40.75,-73.75,6.283,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+131,Queens,Jamaica Estates,40.720655,-73.776101,era5_40.75_-73.75,40.75,-73.75,3.935,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+132,Queens,JFK Airport,40.646985,-73.786533,era5_40.75_-73.75,40.75,-73.75,11.862,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+133,Brooklyn,Kensington,40.64059,-73.976199,era5_40.75_-74.00,40.75,-74.0,12.33,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+134,Queens,Kew Gardens,40.708051,-73.828712,era5_40.75_-73.75,40.75,-73.75,8.109,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+135,Queens,Kew Gardens Hills,40.728378,-73.821196,era5_40.75_-73.75,40.75,-73.75,6.462,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+136,Bronx,Kingsbridge Heights,40.865264,-73.905911,era5_40.75_-74.00,40.75,-74.0,15.066,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+137,Manhattan,Kips Bay,40.740439,-73.976495,era5_40.75_-74.00,40.75,-74.0,2.248,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+138,Queens,LaGuardia Airport,40.774376,-73.873629,era5_40.75_-73.75,40.75,-73.75,10.759,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+139,Queens,Laurelton,40.677098,-73.744234,era5_40.75_-73.75,40.75,-73.75,8.121,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+140,Manhattan,Lenox Hill East,40.765484,-73.954739,era5_40.75_-74.00,40.75,-74.0,4.183,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+141,Manhattan,Lenox Hill West,40.766948,-73.959635,era5_40.75_-74.00,40.75,-74.0,3.887,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+142,Manhattan,Lincoln Square East,40.773633,-73.981532,era5_40.75_-74.00,40.75,-74.0,3.054,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+143,Manhattan,Lincoln Square West,40.775965,-73.987646,era5_40.75_-74.00,40.75,-74.0,3.069,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+144,Manhattan,Little Italy/NoLiTa,40.720889,-73.996919,era5_40.75_-74.00,40.75,-74.0,3.247,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+145,Queens,Long Island City/Hunters Point,40.745379,-73.948891,era5_40.75_-74.00,40.75,-74.0,4.336,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+146,Queens,Long Island City/Queens Plaza,40.754243,-73.934829,era5_40.75_-74.00,40.75,-74.0,5.51,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+147,Bronx,Longwood,40.819676,-73.898956,era5_40.75_-74.00,40.75,-74.0,11.506,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+148,Manhattan,Lower East Side,40.718938,-73.990896,era5_40.75_-74.00,40.75,-74.0,3.538,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+149,Brooklyn,Madison,40.604914,-73.948136,era5_40.50_-74.00,40.5,-74.0,12.462,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+150,Brooklyn,Manhattan Beach,40.580473,-73.943629,era5_40.50_-74.00,40.5,-74.0,10.137,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+151,Manhattan,Manhattan Valley,40.797962,-73.968168,era5_40.75_-74.00,40.75,-74.0,5.969,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+152,Manhattan,Manhattanville,40.817975,-73.953782,era5_40.75_-74.00,40.75,-74.0,8.501,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+153,Manhattan,Marble Hill,40.875968,-73.910379,era5_41.00_-74.00,41.0,-74.0,15.713,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+154,Brooklyn,Marine Park/Floyd Bennett Field,40.593571,-73.902597,era5_40.50_-74.00,40.5,-74.0,13.266,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+155,Brooklyn,Marine Park/Mill Basin,40.614591,-73.915277,era5_40.50_-74.00,40.5,-74.0,14.615,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+156,Staten Island,Mariners Harbor,40.631308,-74.167235,era5_40.75_-74.25,40.75,-74.25,14.929,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+157,Queens,Maspeth,40.723995,-73.90233,era5_40.75_-74.00,40.75,-74.0,8.722,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+158,Manhattan,Meatpacking/West Village West,40.735035,-74.008984,era5_40.75_-74.00,40.75,-74.0,1.828,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+159,Bronx,Melrose South,40.81826,-73.912849,era5_40.75_-74.00,40.75,-74.0,10.557,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+160,Queens,Middle Village,40.718337,-73.880051,era5_40.75_-74.00,40.75,-74.0,10.702,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+161,Manhattan,Midtown Center,40.758028,-73.977698,era5_40.75_-74.00,40.75,-74.0,2.08,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+162,Manhattan,Midtown East,40.756688,-73.972356,era5_40.75_-74.00,40.75,-74.0,2.444,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+163,Manhattan,Midtown North,40.764421,-73.977569,era5_40.75_-74.00,40.75,-74.0,2.478,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+164,Manhattan,Midtown South,40.748575,-73.985156,era5_40.75_-74.00,40.75,-74.0,1.26,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+165,Brooklyn,Midwood,40.620924,-73.956825,era5_40.50_-74.00,40.5,-74.0,13.932,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+166,Manhattan,Morningside Heights,40.809457,-73.961764,era5_40.75_-74.00,40.75,-74.0,7.354,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+167,Bronx,Morrisania/Melrose,40.827513,-73.902352,era5_40.75_-74.00,40.75,-74.0,11.911,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+168,Bronx,Mott Haven/Port Morris,40.807347,-73.916822,era5_40.75_-74.00,40.75,-74.0,9.472,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+169,Bronx,Mount Hope,40.849058,-73.905122,era5_40.75_-74.00,40.75,-74.0,13.605,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+170,Manhattan,Murray Hill,40.747746,-73.978492,era5_40.75_-74.00,40.75,-74.0,1.829,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+171,Queens,Murray Hill-Queens,40.768352,-73.809546,era5_40.75_-73.75,40.75,-73.75,5.415,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+172,Staten Island,New Dorp/Midland Beach,40.571769,-74.105019,era5_40.50_-74.00,40.5,-74.0,11.935,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+173,Queens,North Corona,40.752579,-73.863038,era5_40.75_-73.75,40.75,-73.75,9.526,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+174,Bronx,Norwood,40.877138,-73.879022,era5_41.00_-74.00,41.0,-74.0,17.027,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+175,Queens,Oakland Gardens,40.742672,-73.754622,era5_40.75_-73.75,40.75,-73.75,0.903,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+176,Staten Island,Oakwood,40.561994,-74.122584,era5_40.50_-74.00,40.5,-74.0,12.444,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+177,Brooklyn,Ocean Hill,40.676644,-73.913632,era5_40.75_-74.00,40.75,-74.0,10.933,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+178,Brooklyn,Ocean Parkway South,40.617315,-73.970326,era5_40.50_-74.00,40.5,-74.0,13.284,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+179,Queens,Old Astoria,40.77157,-73.928333,era5_40.75_-74.00,40.75,-74.0,6.495,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+180,Queens,Ozone Park,40.675595,-73.847043,era5_40.75_-73.75,40.75,-73.75,11.634,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+181,Brooklyn,Park Slope,40.670374,-73.981414,era5_40.75_-74.00,40.75,-74.0,8.991,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+182,Bronx,Parkchester,40.837749,-73.857987,era5_40.75_-73.75,40.75,-73.75,13.336,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+183,Bronx,Pelham Bay,40.849173,-73.831582,era5_40.75_-73.75,40.75,-73.75,12.991,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+184,Bronx,Pelham Bay Park,40.868276,-73.807857,era5_40.75_-73.75,40.75,-73.75,14.024,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+185,Bronx,Pelham Parkway,40.854405,-73.854394,era5_40.75_-73.75,40.75,-73.75,14.56,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+186,Manhattan,Penn Station/Madison Sq West,40.748497,-73.992438,era5_40.75_-74.00,40.75,-74.0,0.659,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+187,Staten Island,Port Richmond,40.628167,-74.140788,era5_40.75_-74.25,40.75,-74.25,16.38,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+188,Brooklyn,Prospect-Lefferts Gardens,40.658744,-73.947442,era5_40.75_-74.00,40.75,-74.0,11.072,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+189,Brooklyn,Prospect Heights,40.677635,-73.967587,era5_40.75_-74.00,40.75,-74.0,8.498,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+190,Brooklyn,Prospect Park,40.661622,-73.968914,era5_40.75_-74.00,40.75,-74.0,10.171,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+191,Queens,Queens Village,40.715455,-73.741532,era5_40.75_-73.75,40.75,-73.75,3.907,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+192,Queens,Queensboro Hill,40.743751,-73.815229,era5_40.75_-73.75,40.75,-73.75,5.539,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+193,Queens,Queensbridge/Ravenswood,40.760314,-73.941997,era5_40.75_-74.00,40.75,-74.0,5.018,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+194,Manhattan,Randalls Island,40.791001,-73.924596,era5_40.75_-74.00,40.75,-74.0,7.817,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+195,Brooklyn,Red Hook,40.675549,-74.009178,era5_40.75_-74.00,40.75,-74.0,8.315,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+196,Queens,Rego Park,40.726156,-73.863339,era5_40.75_-73.75,40.75,-73.75,9.91,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+197,Queens,Richmond Hill,40.694542,-73.830924,era5_40.75_-73.75,40.75,-73.75,9.194,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+198,Queens,Ridgewood,40.706527,-73.901709,era5_40.75_-74.00,40.75,-74.0,9.59,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+199,Bronx,Rikers Island,40.791133,-73.882658,era5_40.75_-74.00,40.75,-74.0,10.889,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+200,Bronx,Riverdale/North Riverdale/Fieldston,40.899529,-73.906987,era5_41.00_-74.00,41.0,-74.0,13.632,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+201,Queens,Rockaway Park,40.577982,-73.843453,era5_40.50_-73.75,40.5,-73.75,11.728,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+202,Manhattan,Roosevelt Island,40.7619,-73.949952,era5_40.75_-74.00,40.75,-74.0,4.418,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+203,Queens,Rosedale,40.657853,-73.739473,era5_40.75_-73.75,40.75,-73.75,10.285,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+204,Staten Island,Rossville/Woodrow,40.540334,-74.207826,era5_40.50_-74.25,40.5,-74.25,5.729,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+205,Queens,Saint Albans,40.691201,-73.763146,era5_40.75_-73.75,40.75,-73.75,6.631,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+206,Staten Island,Saint George/New Brighton,40.638972,-74.102313,era5_40.75_-74.00,40.75,-74.0,15.061,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+207,Queens,Saint Michaels Cemetery/Woodside,40.763986,-73.899353,era5_40.75_-74.00,40.75,-74.0,8.619,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+208,Bronx,Schuylerville/Edgewater Park,40.823319,-73.82354,era5_40.75_-73.75,40.75,-73.75,10.237,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+209,Manhattan,Seaport,40.709073,-74.003665,era5_40.75_-74.00,40.75,-74.0,4.561,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+210,Brooklyn,Sheepshead Bay,40.592023,-73.940507,era5_40.50_-74.00,40.5,-74.0,11.401,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+211,Manhattan,SoHo,40.723888,-74.001538,era5_40.75_-74.00,40.75,-74.0,2.906,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+212,Bronx,Soundview/Bruckner,40.827902,-73.86968,era5_40.75_-73.75,40.75,-73.75,13.287,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+213,Bronx,Soundview/Castle Hill,40.817859,-73.858135,era5_40.75_-73.75,40.75,-73.75,11.825,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+214,Staten Island,South Beach/Dongan Hills,40.586787,-74.085512,era5_40.50_-74.00,40.5,-74.0,12.056,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+215,Queens,South Jamaica,40.694428,-73.790964,era5_40.75_-73.75,40.75,-73.75,7.078,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+216,Queens,South Ozone Park,40.676154,-73.81946,era5_40.75_-73.75,40.75,-73.75,10.085,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+217,Brooklyn,South Williamsburg,40.703916,-73.958597,era5_40.75_-74.00,40.75,-74.0,6.199,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+218,Queens,Springfield Gardens North,40.67209,-73.773036,era5_40.75_-73.75,40.75,-73.75,8.878,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+219,Queens,Springfield Gardens South,40.662185,-73.764506,era5_40.75_-73.75,40.75,-73.75,9.841,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+220,Bronx,Spuyten Duyvil/Kingsbridge,40.882403,-73.910665,era5_41.00_-74.00,41.0,-74.0,15.076,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+221,Staten Island,Stapleton,40.618769,-74.073704,era5_40.50_-74.00,40.5,-74.0,14.601,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+222,Brooklyn,Starrett City,40.647527,-73.882413,era5_40.75_-74.00,40.75,-74.0,15.103,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+223,Queens,Steinway,40.777427,-73.905408,era5_40.75_-74.00,40.75,-74.0,8.53,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+224,Manhattan,Stuy Town/Peter Cooper Village,40.731821,-73.976598,era5_40.75_-74.00,40.75,-74.0,2.824,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+225,Brooklyn,Stuyvesant Heights,40.688168,-73.931888,era5_40.75_-74.00,40.75,-74.0,8.957,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+226,Queens,Sunnyside,40.737699,-73.924673,era5_40.75_-74.00,40.75,-74.0,6.492,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+227,Brooklyn,Sunset Park East,40.641886,-74.004652,era5_40.75_-74.00,40.75,-74.0,12.028,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+228,Brooklyn,Sunset Park West,40.652355,-74.011271,era5_40.75_-74.00,40.75,-74.0,10.899,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+229,Manhattan,Sutton Place/Turtle Bay North,40.756729,-73.965146,era5_40.75_-74.00,40.75,-74.0,3.03,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+230,Manhattan,Times Sq/Theatre District,40.759818,-73.984196,era5_40.75_-74.00,40.75,-74.0,1.722,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+231,Manhattan,TriBeCa/Civic Center,40.717773,-74.00788,era5_40.75_-74.00,40.75,-74.0,3.644,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+232,Manhattan,Two Bridges/Seward Park,40.714733,-73.983025,era5_40.75_-74.00,40.75,-74.0,4.174,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+233,Manhattan,UN/Turtle Bay South,40.749914,-73.970443,era5_40.75_-74.00,40.75,-74.0,2.49,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+234,Manhattan,Union Sq,40.740337,-73.990458,era5_40.75_-74.00,40.75,-74.0,1.342,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+235,Bronx,University Heights/Morris Heights,40.852521,-73.915975,era5_40.75_-74.00,40.75,-74.0,13.416,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+236,Manhattan,Upper East Side North,40.780436,-73.957012,era5_40.75_-74.00,40.75,-74.0,4.956,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+237,Manhattan,Upper East Side South,40.768615,-73.965635,era5_40.75_-74.00,40.75,-74.0,3.558,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+238,Manhattan,Upper West Side North,40.791705,-73.973049,era5_40.75_-74.00,40.75,-74.0,5.163,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+239,Manhattan,Upper West Side South,40.783961,-73.978632,era5_40.75_-74.00,40.75,-74.0,4.183,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+240,Bronx,Van Cortlandt Park,40.894599,-73.881978,era5_41.00_-74.00,41.0,-74.0,15.35,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+241,Bronx,Van Cortlandt Village,40.876512,-73.89562,era5_41.00_-74.00,41.0,-74.0,16.292,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+242,Bronx,Van Nest/Morris Park,40.846783,-73.850671,era5_40.75_-73.75,40.75,-73.75,13.698,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+243,Manhattan,Washington Heights North,40.857108,-73.932831,era5_40.75_-74.00,40.75,-74.0,13.184,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+244,Manhattan,Washington Heights South,40.841709,-73.941399,era5_40.75_-74.00,40.75,-74.0,11.328,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+245,Staten Island,West Brighton,40.630049,-74.10286,era5_40.75_-74.00,40.75,-74.0,15.909,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+246,Manhattan,West Chelsea/Hudson Yards,40.753309,-74.004015,era5_40.75_-74.00,40.75,-74.0,0.5,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+247,Bronx,West Concourse,40.828988,-73.924409,era5_40.75_-74.00,40.75,-74.0,10.846,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+248,Bronx,West Farms/Bronx River,40.834165,-73.872289,era5_40.75_-73.75,40.75,-73.75,13.913,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+249,Manhattan,West Village,40.734576,-74.002875,era5_40.75_-74.00,40.75,-74.0,1.732,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+250,Bronx,Westchester Village/Unionport,40.832102,-73.848641,era5_40.75_-73.75,40.75,-73.75,12.341,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+251,Staten Island,Westerleigh,40.61688,-74.125348,era5_40.50_-74.25,40.5,-74.25,16.727,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+252,Queens,Whitestone,40.788193,-73.815657,era5_40.75_-73.75,40.75,-73.75,6.972,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+253,Queens,Willets Point,40.760631,-73.841244,era5_40.75_-73.75,40.75,-73.75,7.776,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+254,Bronx,Williamsbridge/Olinville,40.882157,-73.858948,era5_41.00_-73.75,41.0,-73.75,15.983,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+255,Brooklyn,Williamsburg (North Side),40.718804,-73.957418,era5_40.75_-74.00,40.75,-74.0,4.991,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+256,Brooklyn,Williamsburg (South Side),40.71088,-73.959905,era5_40.75_-74.00,40.75,-74.0,5.508,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+257,Brooklyn,Windsor Terrace,40.653612,-73.977982,era5_40.75_-74.00,40.75,-74.0,10.877,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+258,Queens,Woodhaven,40.688721,-73.855767,era5_40.75_-73.75,40.75,-73.75,11.22,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+259,Bronx,Woodlawn/Wakefield,40.897932,-73.852215,era5_41.00_-73.75,41.0,-73.75,14.23,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+260,Queens,Woodside,40.744235,-73.906306,era5_40.75_-74.00,40.75,-74.0,7.919,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+261,Manhattan,World Trade Center,40.709139,-74.013023,era5_40.75_-74.00,40.75,-74.0,4.674,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+262,Manhattan,Yorkville East,40.775932,-73.94651,era5_40.75_-74.00,40.75,-74.0,5.349,zone_centroid_to_regular_0.25deg_ERA5_reference_grid
+263,Manhattan,Yorkville West,40.778766,-73.95101,era5_40.75_-74.00,40.75,-74.0,5.221,zone_centroid_to_regular_0.25deg_ERA5_reference_grid

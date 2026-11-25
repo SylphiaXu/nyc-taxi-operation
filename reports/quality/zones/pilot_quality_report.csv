@@ -1,0 +1,3 @@
+file,taxi_type,month,input_rows,output_rows,max_positive_miles,pu_nyc,pu_newark_airport,pu_outside_nyc,pu_unknown,pu_missing,pu_unmapped,do_nyc,do_newark_airport,do_outside_nyc,do_unknown,do_missing,do_unmapped,distance_positive,distance_zero,distance_negative,distance_missing,distance_nonfinite
+green_tripdata_2025-01.parquet,green,2025-01,48326,48326,84731.57,48203,0,18,105,0,0,47703,24,127,472,0,0,45655,2671,0,0,0
+yellow_tripdata_2025-01.parquet,yellow,2025-01,3475226,3475226,276423.57,3465328,377,1380,8141,0,0,3444291,6873,12086,11976,0,0,3384333,90893,0,0,0

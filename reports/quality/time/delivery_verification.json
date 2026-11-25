@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "detail_shards": 29,
+  "max_shard_bytes": 94409873,
+  "total_rows": 83277166,
+  "valid_pickup_rows": 83264670,
+  "valid_duration_rows": 82268857,
+  "duration_sum_reconciled": true,
+  "all_shards_below_100MiB": true
+}

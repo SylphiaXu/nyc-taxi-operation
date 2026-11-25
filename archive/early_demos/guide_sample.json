@@ -1,0 +1,58 @@
+{
+  "scope": "Yellow Taxi, September 2025, weekdays, 17:00\u201320:00, all weather, Manhattan pickups",
+  "matched_hours": 66,
+  "retained_trips": 485524,
+  "excluded_trips": 85887,
+  "zones": [
+    {
+      "id": 161,
+      "zone": "Midtown Center",
+      "trips": 32036,
+      "trips_per_hour": 485.3939393939394,
+      "median_fare": 14.2,
+      "mean_minutes": 17.20273234278104,
+      "outside_manhattan_pct": 4.719902411560477,
+      "valid_destination_trips": 31971,
+      "busiest_hour": 18,
+      "top_destinations": [
+        {
+          "zone": "Upper East Side South",
+          "trips": 2417
+        },
+        {
+          "zone": "Upper East Side North",
+          "trips": 2272
+        },
+        {
+          "zone": "Union Sq",
+          "trips": 1487
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "zone": "Upper East Side South",
+      "trips": 29670,
+      "trips_per_hour": 449.54545454545456,
+      "median_fare": 10.7,
+      "mean_minutes": 13.028014829794406,
+      "outside_manhattan_pct": 3.3387347241914793,
+      "valid_destination_trips": 29622,
+      "busiest_hour": 18,
+      "top_destinations": [
+        {
+          "zone": "Upper East Side North",
+          "trips": 4891
+        },
+        {
+          "zone": "Upper East Side South",
+          "trips": 3182
+        },
+        {
+          "zone": "Yorkville West",
+          "trips": 1558
+        }
+      ]
+    }
+  ]
+}

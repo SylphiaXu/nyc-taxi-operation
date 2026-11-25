@@ -1,0 +1,6 @@
+﻿source_id,url,reviewed_on,scope
+OPM,https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/,2026-11-23,2025-2026 standard federal holidays
+NYCPS_2024_25,https://pwsblobprd.schools.nyc/prd-pws/docs/default-source/default-document-library/school-year-2024-25-calendar-updated.pdf,2026-11-23,NYC public-school scheduled calendar
+NYCPS_2025_26,https://www.schools.nyc.gov/calendar/2025-2026-school-year-calendar,2026-11-23,NYC public-school scheduled calendar
+NYCPS_2026_27,https://www.schools.nyc.gov/calendar/2026-2027-school-year-calendar,2026-11-23,NYC public-school scheduled calendar
+NIST_DST,https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst,2026-11-23,DST rules; timezone calculations use IANA America/New_York
