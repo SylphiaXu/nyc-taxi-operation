@@ -28,14 +28,24 @@ git clone --branch feature/a-postgresql-warehouse https://github.com/SylphiaXu/n
 cd nyc-taxi-operation
 ```
 
-以下命令均在包含 `README.md`、`requirements.txt` 的项目根目录执行。先安装 Python 3.12，然后：
+以下命令均在包含 `README.md`、`requirements.txt` 的项目根目录执行。Windows 已有 Anaconda 的话，打开 Anaconda Prompt，先运行：
+
+```bat
+conda create -n nyc-taxi python=3.12 -y
+conda activate nyc-taxi
+python -m pip install -r requirements.txt
+```
+
+在 Anaconda Prompt 中，下面所有 `.\.venv\Scripts\python.exe` 都直接写成 `python`，不需要另外建立 `.venv`。以后每次打开窗口先执行 `conda activate nyc-taxi`，再进入项目目录。
+
+没有 Anaconda 而使用普通 Python 的话，使用另一种办法（两种任选其一）：
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-把 `A_PostgreSQL_Data_Bundle.zip` 解压到 `data/prepared`，确认该目录下直接有 `manifest.json`、`sources`、`reference`。这个包是由全部 42 个清洗月度文件生成的数据库输入，不是完整原始行程的替代品。
+下载 [A_PostgreSQL_Data_Bundle.zip](https://drive.google.com/file/d/1R7n0HY-jiEFLloUDt-8NxrceHo6O19JF/view)，解压到 `data/prepared`，确认该目录下直接有 `manifest.json`、`sources`、`reference`。这个包是由全部 42 个清洗月度文件生成的数据库输入，不是完整原始行程的替代品。
 
 ## 第 2 步：启动一个数据库
 

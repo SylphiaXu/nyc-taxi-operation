@@ -16,8 +16,8 @@ sys.path.insert(0,str(ROOT))
 import pandas as pd
 import pyarrow.parquet as pq
 from src.database.connection import connect
-from src.database.loaders import (initialize,load_references,load_time_source,load_normalized_weather,
-                                  refresh_city_summary,sha256)
+from src.database.loaders import (initialize,load_references,prepare_time_source,store_source_aggregate,
+                                  load_normalized_weather,refresh_city_summary,sha256)
 from src.database.queries import warehouse_check,zone_summary,city_time_profile
 from src.etl.time import transform,to_arrow,CONTEXT
 
@@ -60,8 +60,9 @@ def main():
             quality=work/(source+'.json')
             # The per-source QA is the reviewed record, not a fabricated count derived from this new output.
             quality.write_text(json.dumps(row),encoding='utf-8')
-            report=load_time_source(connection,cleaned,quality)
-            rerun=load_time_source(connection,cleaned,quality)
+            aggregate,contract=prepare_time_source(cleaned,quality)
+            report=store_source_aggregate(connection,aggregate,contract)
+            rerun=store_source_aggregate(connection,aggregate,contract)
             if rerun['status']!='unchanged':raise ValueError('Rerun appended data')
             reports.append(report)
             print(json.dumps(report),flush=True)

@@ -14,6 +14,18 @@ demand, total passenger charges as profit, or historical rankings as optimal dis
 [中文开始说明](docs/GETTING_STARTED_CN.md) · [Team workflow](CONTRIBUTING.md) ·
 [Data access](docs/DATA_ACCESS.md) · [Migration record](docs/MIGRATION.md)
 
+## A: PostgreSQL database and time analysis
+
+Start with the [step-by-step Chinese database walkthrough](docs/A_DATABASE_WALKTHROUGH_CN.md).
+It covers Anaconda on Windows, isolated PostgreSQL setup, loading the 42-source
+aggregate bundle, reconciliation, time queries and the B/C query interface.
+
+The `taxi` warehouse has been tested against real PostgreSQL: 19 checks passed and
+the official January 2025 Green source (48,326 input rows) completed loading,
+querying and unchanged-input rerun verification. Full-scope database verification
+is a separate Actions job; see its report before claiming all sources are loaded.
+The Actions database is temporary and is not a continuously hosted team database.
+
 ## Current scope and status
 
 This repository imports the team's existing Drive work and adds a shared integration
@@ -26,7 +38,7 @@ and live application are finished.
 | B — space | Zone/distance transformation, reference boundaries, per-file quality report | Same 42 source files; develop spatial and OD analysis |
 | C — weather / fares | Weather preparation, fare cleaning, joined workflow and supplied QA | Reviewed joined workflow supports **2025 only**; 2026 integration remains to be extended |
 | Shared integration | Batch entry point combining A/B/C transformations | Seven synthetic/reference checks and an actual Jan 2025 Green pilot; full-scope integrated rerun still required |
-| Warehouse | Time-schema SQL and example queries | Design draft; PostgreSQL is not deployed or loaded by this migration |
+| Warehouse | Versioned `taxi` schema, source loading, audit and query modules | Actual PostgreSQL pilot verified; load the bundle on the team's machine for continued use |
 | Application | Reserved `app/` folder and agreed intended behavior | Working Streamlit/API demo still to implement |
 
 The inspected time delivery contains **83,277,166 records**, from 42 monthly source
@@ -174,3 +186,4 @@ Access to the private team Drive is separate from repository visibility. Before
 hand-in, give the instructor the required data access, or verify official-download
 reproduction. Check the dataset and weather API terms before redistribution or use
 beyond this educational project.
+
