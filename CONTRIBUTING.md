@@ -14,6 +14,16 @@ Each owner is responsible for understanding their data, producing an executable
 notebook, checking results and explaining findings. Database/application work is
 shared during integration; it does not replace the analytical responsibility above.
 
+## Holiday handoff before the December 5 presentation
+
+Follow the [current staged delivery plan](docs/SCHEDULE_2026-12-05_CN.md).
+While A is available before November 29, A prioritizes the shared ETL, an initial
+working PostgreSQL database and basic Python/SQL queries. B then takes over ongoing
+database work and spatial queries; C connects the frontend and validates the
+weather/fare behavior. Each member still develops and explains their own analytical
+perspective. This sequence replaces the earlier plan that left the initial database
+until B returned.
+
 ## Small, reviewable changes
 
 1. Pull the latest `main` before starting.
