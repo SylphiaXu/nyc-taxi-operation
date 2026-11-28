@@ -16,7 +16,7 @@ shared during integration; it does not replace the analytical responsibility abo
 
 ## Holiday handoff before the December 5 presentation
 
-Follow the [current staged delivery plan](docs/SCHEDULE_2026-12-05_CN.md).
+Follow the [current staged delivery plan](docs/handoff/TEAM_EXECUTION_CN.md).
 While A is available before November 29, A prioritizes the shared ETL, an initial
 working PostgreSQL database and basic Python/SQL queries. A owns the initial
 warehouse and handoff; B extends analytical queries and spatial/OD outputs, while
@@ -56,4 +56,13 @@ one snapshot; later genuine commits and reviews document the collaboration.
 The notebook runs from a clean kernel, names its data version and scope, reports
 sample sizes and missingness, uses a fair denominator, and includes a finding
 supported by the executed output. A teammate can explain the result and reproduce it.
+
+
+## A → B acceptance
+
+Use [B’s starting checklist](docs/handoff/START_HERE_B_CN.md) and record both the code
+version and actual filters with each sample. `check_B_handoff.py` checks files by default;
+`--database` checks the receiver’s local database. The default PASS is not database proof.
+Use the v2 module at `src/insights/catalog.py`; copied screenshots and the old standalone
+adapter are not substitutes for matching the query’s true scope.
 

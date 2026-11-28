@@ -3,9 +3,8 @@
 **A data engineering and analytics project for understanding when and where recorded taxi activity changes across New York City.**
 
 We combine Yellow/Green trip records, a reviewed calendar and hourly weather to study
-pickup activity, fares, trip duration and destination patterns. The intended user is
-a taxi operations planner comparing historical scenarios before choosing areas and
-time windows to investigate.
+pickup activity, fares, trip duration and destination patterns. The intended users are taxi drivers learning NYC's activity patterns by comparing
+historical dates, time windows, weather and pickup zones.
 
 The data describes completed, reported trips. It does not contain all ride requests,
 idle vehicles or full operating costs. We will not label recorded pickups as unmet
@@ -13,6 +12,25 @@ demand, total passenger charges as profit, or historical rankings as optimal dis
 
 [中文开始说明](docs/GETTING_STARTED_CN.md) · [Team workflow](CONTRIBUTING.md) ·
 [Data access](docs/DATA_ACCESS.md) · [Migration record](docs/MIGRATION.md)
+
+## A → B handoff: start here
+
+**B: open [the step-by-step handoff](docs/handoff/START_HERE_B_CN.md).** It includes
+the team Drive loading bundle, a saved real PostgreSQL query with acceptance checks,
+the startup notebook, and the reviewed historical insight registry.
+
+```text
+python scripts/check_B_handoff.py
+```
+
+The default command checks files only. After configuring and loading your own database,
+run `python scripts/check_B_handoff.py --database` to reconcile it and compare the saved
+query. [B's next tasks](docs/handoff/B_TASKS_AND_INTERFACE_CN.md) distinguish the available
+query foundation from the dashboard service and frontend that remain to be built.
+
+If PR #1 has not been merged, use `feature/a-postgresql-warehouse`, not the older main.
+The [52-card directory](reports/insights/README.md) is scoped historical evidence;
+weather candidates remain unpublished and the app has not yet been connected.
 
 ## A: PostgreSQL database and time analysis
 
@@ -186,4 +204,5 @@ Access to the private team Drive is separate from repository visibility. Before
 hand-in, give the instructor the required data access, or verify official-download
 reproduction. Check the dataset and weather API terms before redistribution or use
 beyond this educational project.
+
 
