@@ -25,12 +25,10 @@ python scripts/check_B_handoff.py
 
 The default command checks files only. After configuring and loading your own database,
 run `python scripts/check_B_handoff.py --database` to reconcile it and compare the saved
-query. [B's next tasks](docs/handoff/B_TASKS_AND_INTERFACE_CN.md) distinguish the available
-query foundation from the dashboard service and frontend that remain to be built.
+query. These checks prepare the shared data for B's spatial queries.
 
-If PR #1 has not been merged, use `feature/a-postgresql-warehouse`, not the older main.
-The [52-card directory](reports/insights/README.md) is scoped historical evidence;
-weather candidates remain unpublished and the app has not yet been connected.
+The [52-card directory](reports/insights/README.md) provides scope-checked historical
+evidence. Weather candidates remain unpublished for C's review.
 
 ## A: PostgreSQL database and time analysis
 
@@ -44,6 +42,16 @@ loading, reconciliation and unchanged-input rerun verification. See the
 [actual verification and time baseline](reports/database/README.md).
 The Actions database is temporary and is not a continuously hosted team database.
 
+## B: Spatial analysis and dashboard handoff
+
+- [Spatial analysis and presentation findings](docs/SPATIAL_ANALYSIS_CN.md)
+- [Dashboard API and integration guide for C](docs/handoff/B_TO_C_DASHBOARD_CN.md)
+- [B's PostgreSQL acceptance and measured examples](reports/handoff/B_README.md)
+
+The dashboard service returns a consistent zone table, summary, hourly profile, comparison
+and historical hints for one filter selection. The WGS84 boundaries join the zone table
+by integer `zone_id`. The Streamlit page is C’s interface work.
+
 ## Current scope and status
 
 This repository imports the team's existing Drive work and adds a shared integration
@@ -53,11 +61,11 @@ and live application are finished.
 | Component | Available work | Scope / remaining work |
 |---|---|---|
 | A — time | Time ETL, daily calendar, hourly summary, quality reports, notebook | 2025 full year + Jan–Sep 2026; execute and develop the analysis |
-| B — space | Zone/distance transformation, reference boundaries, per-file quality report | Same 42 source files; develop spatial and OD analysis |
+| B — space | Zone ETL, spatial/OD notebook, GeoJSON, dashboard filters and verified database examples | Offline OD uses trip-level data; dashboard uses warehouse pickup-zone hours |
 | C — weather / fares | Weather preparation, fare cleaning, joined workflow and supplied QA | Reviewed joined workflow supports **2025 only**; 2026 integration remains to be extended |
 | Shared integration | Batch entry point combining A/B/C transformations | Seven synthetic/reference checks and an actual Jan 2025 Green pilot; full-scope integrated rerun still required |
 | Warehouse | Versioned `taxi` schema, source loading, audit and query modules | All 42 sources verified in PostgreSQL; load the bundle on the team's machine for continued use |
-| Application | Reserved `app/` folder and agreed intended behavior | Working Streamlit/API demo still to implement |
+| Application | Dashboard data service and interface contract | C connects the Streamlit page |
 
 The inspected time delivery contains **83,277,166 records**, from 42 monthly source
 files, about **1.43 GB of original inputs**. All source areas are retained. Use legal
@@ -81,7 +89,7 @@ filters, denominators, missingness and sample size. Weather associations are not
 |---|---|
 | `src/etl/` | Time, zones, fares, weather, and the shared integration entry point |
 | `src/analysis/` | Reusable analytical transformations |
-| `notebooks/` | Time analysis and locations for the other members' notebooks |
+| `notebooks/` | Time, spatial and handoff notebooks |
 | `data/reference/` | Small calendar, zone and weather-mapping tables |
 | `data/manifests/` | Source inventory, URLs and shard manifest |
 | `data/sample/` | Actual 1,000-row time-field preview; not a representative analysis dataset |
@@ -204,5 +212,3 @@ Access to the private team Drive is separate from repository visibility. Before
 hand-in, give the instructor the required data access, or verify official-download
 reproduction. Check the dataset and weather API terms before redistribution or use
 beyond this educational project.
-
-

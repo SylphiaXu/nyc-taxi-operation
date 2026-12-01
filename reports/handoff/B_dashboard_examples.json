@@ -1,0 +1,1969 @@
+{
+  "status": "pass",
+  "mode": "configured_postgresql",
+  "executed_at_utc": "2026-12-01T00:09:09.229615+00:00",
+  "cases": [
+    {
+      "case": "green_jan2025_evening_nyc",
+      "filters": {
+        "date_start": "2025-01-01",
+        "date_end": "2025-01-31",
+        "service": "green",
+        "hours": [
+          17,
+          18,
+          19
+        ],
+        "nyc_only": true
+      },
+      "elapsed_ms": 485.675,
+      "checks": "pass",
+      "errors": [],
+      "zone_table_total_rows": 262,
+      "data": {
+        "meta": {
+          "status": "ok",
+          "error": null,
+          "sample_threshold": 30,
+          "filters": {
+            "date_start": "2025-01-01",
+            "date_end": "2025-01-31",
+            "service": [
+              "green"
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "weekday_numbers": null,
+            "day_types": null,
+            "borough": null,
+            "zone_ids": null,
+            "weather_class": "all",
+            "nyc_only": true,
+            "view": "general"
+          },
+          "coverage": {
+            "source_months": {
+              "green": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ],
+              "yellow": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ]
+            },
+            "weather_start_utc": "2025-01-01T05:00:00+00:00",
+            "weather_end_utc": "2026-01-01T04:00:00+00:00",
+            "weather_classes": [
+              "dry",
+              "other_precipitation",
+              "rain"
+            ]
+          },
+          "insight_context": {
+            "service_type": "green",
+            "zone_id": null,
+            "location_scope": "nyc_only",
+            "start_date": "2025-01-01",
+            "end_date": "2025-01-31",
+            "year": 2025,
+            "months": [
+              1
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "nonholiday": false,
+            "weather_class": "all",
+            "view": "general",
+            "extra_filters": false
+          }
+        },
+        "summary": {
+          "requested_hours": 93,
+          "weather_observed_hours": 93,
+          "eligible_hours": 93,
+          "trip_count": 10943,
+          "duration_trip_count": 10908,
+          "duration_minutes_sum": 140056.8500000001,
+          "fare_trip_count": 10914,
+          "fare_amount_sum": 165931.3900000002,
+          "total_amount_trip_count": 10915,
+          "total_amount_sum": 242989.65000000026,
+          "avg_trips_per_hour": 117.666666666667,
+          "avg_trip_duration_minutes": 12.83982856619,
+          "avg_base_fare": 15.203535825545,
+          "weather_coverage_fraction": 1.0,
+          "weather_zone_hours_complete": true,
+          "sample_status": "ok"
+        },
+        "zone_table": [
+          {
+            "zone_id": 75,
+            "zone_name": "East Harlem South",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 93,
+            "trip_count": 2347,
+            "duration_trip_count": 2345,
+            "duration_minutes_sum": 26188.733333333334,
+            "fare_trip_count": 2344,
+            "fare_amount_sum": 30784.980000000007,
+            "total_amount_trip_count": 2345,
+            "total_amount_sum": 49626.70999999999,
+            "avg_trips_per_hour": 25.236559139785,
+            "avg_trip_duration_minutes": 11.167903340441,
+            "avg_base_fare": 13.133523890785,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 74,
+            "zone_name": "East Harlem North",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 93,
+            "trip_count": 2120,
+            "duration_trip_count": 2112,
+            "duration_minutes_sum": 26704.75,
+            "fare_trip_count": 2113,
+            "fare_amount_sum": 30184.58,
+            "total_amount_trip_count": 2113,
+            "total_amount_sum": 46039.32999999999,
+            "avg_trips_per_hour": 22.795698924731,
+            "avg_trip_duration_minutes": 12.644294507576,
+            "avg_base_fare": 14.285177472788,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 43,
+            "zone_name": "Central Park",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 93,
+            "trip_count": 797,
+            "duration_trip_count": 795,
+            "duration_minutes_sum": 9261.866666666667,
+            "fare_trip_count": 796,
+            "fare_amount_sum": 10968.84,
+            "total_amount_trip_count": 796,
+            "total_amount_sum": 18357.579999999994,
+            "avg_trips_per_hour": 8.569892473118,
+            "avg_trip_duration_minutes": 11.650146750524,
+            "avg_base_fare": 13.779949748744,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 95,
+            "zone_name": "Forest Hills",
+            "borough": "Queens",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 93,
+            "trip_count": 597,
+            "duration_trip_count": 597,
+            "duration_minutes_sum": 7039.499999999999,
+            "fare_trip_count": 597,
+            "fare_amount_sum": 8233.990000000002,
+            "total_amount_trip_count": 597,
+            "total_amount_sum": 11523.480000000003,
+            "avg_trips_per_hour": 6.41935483871,
+            "avg_trip_duration_minutes": 11.791457286432,
+            "avg_base_fare": 13.792278056951,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 97,
+            "zone_name": "Fort Greene",
+            "borough": "Brooklyn",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 93,
+            "trip_count": 585,
+            "duration_trip_count": 582,
+            "duration_minutes_sum": 8586.833333333334,
+            "fare_trip_count": 582,
+            "fare_amount_sum": 9055.069999999998,
+            "total_amount_trip_count": 582,
+            "total_amount_sum": 12627.459999999997,
+            "avg_trips_per_hour": 6.290322580645,
+            "avg_trip_duration_minutes": 14.754009163803,
+            "avg_base_fare": 15.5585395189,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "hourly_profile": [
+          {
+            "pickup_hour": 17,
+            "requested_hours": 31,
+            "weather_observed_hours": 31,
+            "eligible_hours": 31,
+            "trip_count": 4105,
+            "duration_trip_count": 4095,
+            "duration_minutes_sum": 54862.266666666714,
+            "fare_trip_count": 4094,
+            "fare_amount_sum": 63270.26999999998,
+            "total_amount_trip_count": 4094,
+            "total_amount_sum": 92676.95000000001,
+            "avg_trips_per_hour": 132.41935483871,
+            "avg_trip_duration_minutes": 13.397378917379,
+            "avg_base_fare": 15.454389350269,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 18,
+            "requested_hours": 31,
+            "weather_observed_hours": 31,
+            "eligible_hours": 31,
+            "trip_count": 3810,
+            "duration_trip_count": 3796,
+            "duration_minutes_sum": 48863.59999999998,
+            "fare_trip_count": 3802,
+            "fare_amount_sum": 57972.130000000056,
+            "total_amount_trip_count": 3803,
+            "total_amount_sum": 85068.09,
+            "avg_trips_per_hour": 122.903225806452,
+            "avg_trip_duration_minutes": 12.87239199157,
+            "avg_base_fare": 15.247798527091,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 19,
+            "requested_hours": 31,
+            "weather_observed_hours": 31,
+            "eligible_hours": 31,
+            "trip_count": 3028,
+            "duration_trip_count": 3017,
+            "duration_minutes_sum": 36330.9833333333,
+            "fare_trip_count": 3018,
+            "fare_amount_sum": 44688.98999999999,
+            "total_amount_trip_count": 3018,
+            "total_amount_sum": 65244.60999999996,
+            "avg_trips_per_hour": 97.677419354839,
+            "avg_trip_duration_minutes": 12.042089271904,
+            "avg_base_fare": 14.807485089463,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "comparisons": {
+          "status": "not_requested"
+        },
+        "insights": []
+      }
+    },
+    {
+      "case": "yellow_jan2025_fridays_midtown",
+      "filters": {
+        "date_start": "2025-01-01",
+        "date_end": "2025-01-31",
+        "service": "yellow",
+        "hours": [
+          17,
+          18,
+          19
+        ],
+        "nyc_only": true,
+        "weekday_numbers": [
+          5
+        ],
+        "borough": "Manhattan",
+        "zone_ids": [
+          161
+        ],
+        "view": "hourly_profile"
+      },
+      "elapsed_ms": 147.471,
+      "checks": "pass",
+      "errors": [],
+      "zone_table_total_rows": 1,
+      "data": {
+        "meta": {
+          "status": "ok",
+          "error": null,
+          "sample_threshold": 30,
+          "filters": {
+            "date_start": "2025-01-01",
+            "date_end": "2025-01-31",
+            "service": [
+              "yellow"
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "weekday_numbers": [
+              5
+            ],
+            "day_types": null,
+            "borough": [
+              "Manhattan"
+            ],
+            "zone_ids": [
+              161
+            ],
+            "weather_class": "all",
+            "nyc_only": true,
+            "view": "hourly_profile"
+          },
+          "coverage": {
+            "source_months": {
+              "green": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ],
+              "yellow": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ]
+            },
+            "weather_start_utc": "2025-01-01T05:00:00+00:00",
+            "weather_end_utc": "2026-01-01T04:00:00+00:00",
+            "weather_classes": [
+              "dry",
+              "other_precipitation",
+              "rain"
+            ]
+          },
+          "insight_context": {
+            "service_type": "yellow",
+            "zone_id": 161,
+            "location_scope": "single_zone",
+            "start_date": "2025-01-01",
+            "end_date": "2025-01-31",
+            "year": 2025,
+            "months": [
+              1
+            ],
+            "weekdays": [
+              5
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "nonholiday": false,
+            "weather_class": "all",
+            "view": "hourly_profile",
+            "extra_filters": false
+          }
+        },
+        "summary": {
+          "requested_hours": 15,
+          "weather_observed_hours": 15,
+          "eligible_hours": 15,
+          "trip_count": 7405,
+          "duration_trip_count": 7393,
+          "duration_minutes_sum": 101270.26666666666,
+          "fare_trip_count": 7130,
+          "fare_amount_sum": 102202.45999999999,
+          "total_amount_trip_count": 7277,
+          "total_amount_sum": 174369.81000000003,
+          "avg_trips_per_hour": 493.666666666667,
+          "avg_trip_duration_minutes": 13.698128860634,
+          "avg_base_fare": 14.334145862553,
+          "weather_coverage_fraction": 1.0,
+          "weather_zone_hours_complete": true,
+          "sample_status": "ok"
+        },
+        "zone_table": [
+          {
+            "zone_id": 161,
+            "zone_name": "Midtown Center",
+            "borough": "Manhattan",
+            "requested_hours": 15,
+            "weather_observed_hours": 15,
+            "eligible_hours": 15,
+            "trip_count": 7405,
+            "duration_trip_count": 7393,
+            "duration_minutes_sum": 101270.26666666666,
+            "fare_trip_count": 7130,
+            "fare_amount_sum": 102202.45999999999,
+            "total_amount_trip_count": 7277,
+            "total_amount_sum": 174369.81000000003,
+            "avg_trips_per_hour": 493.666666666667,
+            "avg_trip_duration_minutes": 13.698128860634,
+            "avg_base_fare": 14.334145862553,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "hourly_profile": [
+          {
+            "pickup_hour": 17,
+            "requested_hours": 5,
+            "weather_observed_hours": 5,
+            "eligible_hours": 5,
+            "trip_count": 2843,
+            "duration_trip_count": 2840,
+            "duration_minutes_sum": 41472.36666666667,
+            "fare_trip_count": 2761,
+            "fare_amount_sum": 41420.11,
+            "total_amount_trip_count": 2803,
+            "total_amount_sum": 70207.7,
+            "avg_trips_per_hour": 568.6,
+            "avg_trip_duration_minutes": 14.60294600939,
+            "avg_base_fare": 15.001850778703,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 18,
+            "requested_hours": 5,
+            "weather_observed_hours": 5,
+            "eligible_hours": 5,
+            "trip_count": 2614,
+            "duration_trip_count": 2611,
+            "duration_minutes_sum": 35155.58333333333,
+            "fare_trip_count": 2505,
+            "fare_amount_sum": 35302.229999999996,
+            "total_amount_trip_count": 2572,
+            "total_amount_sum": 60330.009999999995,
+            "avg_trips_per_hour": 522.8,
+            "avg_trip_duration_minutes": 13.464413379293,
+            "avg_base_fare": 14.092706586826,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 19,
+            "requested_hours": 5,
+            "weather_observed_hours": 5,
+            "eligible_hours": 5,
+            "trip_count": 1948,
+            "duration_trip_count": 1942,
+            "duration_minutes_sum": 24642.316666666666,
+            "fare_trip_count": 1864,
+            "fare_amount_sum": 25480.12,
+            "total_amount_trip_count": 1902,
+            "total_amount_sum": 43832.1,
+            "avg_trips_per_hour": 389.6,
+            "avg_trip_duration_minutes": 12.689143494679,
+            "avg_base_fare": 13.669592274678,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "comparisons": {
+          "status": "not_requested"
+        },
+        "insights": []
+      }
+    },
+    {
+      "case": "yellow_jan2025_rain",
+      "filters": {
+        "date_start": "2025-01-01",
+        "date_end": "2025-01-31",
+        "service": "yellow",
+        "hours": [
+          17,
+          18,
+          19
+        ],
+        "nyc_only": true,
+        "weather_class": "rain"
+      },
+      "elapsed_ms": 305.68,
+      "checks": "pass",
+      "errors": [],
+      "zone_table_total_rows": 262,
+      "data": {
+        "meta": {
+          "status": "ok",
+          "error": null,
+          "sample_threshold": 30,
+          "filters": {
+            "date_start": "2025-01-01",
+            "date_end": "2025-01-31",
+            "service": [
+              "yellow"
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "weekday_numbers": null,
+            "day_types": null,
+            "borough": null,
+            "zone_ids": null,
+            "weather_class": "rain",
+            "nyc_only": true,
+            "view": "general"
+          },
+          "coverage": {
+            "source_months": {
+              "green": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ],
+              "yellow": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ]
+            },
+            "weather_start_utc": "2025-01-01T05:00:00+00:00",
+            "weather_end_utc": "2026-01-01T04:00:00+00:00",
+            "weather_classes": [
+              "dry",
+              "other_precipitation",
+              "rain"
+            ]
+          },
+          "insight_context": {
+            "service_type": "yellow",
+            "zone_id": null,
+            "location_scope": "nyc_only",
+            "start_date": "2025-01-01",
+            "end_date": "2025-01-31",
+            "year": 2025,
+            "months": [
+              1
+            ],
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "nonholiday": false,
+            "weather_class": "rain",
+            "view": "general",
+            "extra_filters": false
+          }
+        },
+        "summary": {
+          "requested_hours": 93,
+          "weather_observed_hours": 93,
+          "eligible_hours": 8,
+          "trip_count": 40895,
+          "duration_trip_count": 40825,
+          "duration_minutes_sum": 632400.5666666664,
+          "fare_trip_count": 38186,
+          "fare_amount_sum": 666471.8299999998,
+          "total_amount_trip_count": 40312,
+          "total_amount_sum": 1021497.3000000013,
+          "avg_trips_per_hour": 5111.875,
+          "avg_trip_duration_minutes": 15.490522147377,
+          "avg_base_fare": 17.453303043,
+          "weather_coverage_fraction": 1.0,
+          "weather_zone_hours_complete": true,
+          "sample_status": "ok"
+        },
+        "zone_table": [
+          {
+            "zone_id": 161,
+            "zone_name": "Midtown Center",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 4,
+            "trip_count": 2137,
+            "duration_trip_count": 2131,
+            "duration_minutes_sum": 29154.449999999997,
+            "fare_trip_count": 2042,
+            "fare_amount_sum": 28700.129999999997,
+            "total_amount_trip_count": 2100,
+            "total_amount_sum": 48194.369999999995,
+            "avg_trips_per_hour": 534.25,
+            "avg_trip_duration_minutes": 13.681112153918,
+            "avg_base_fare": 14.054911851126,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 237,
+            "zone_name": "Upper East Side South",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 4,
+            "trip_count": 1824,
+            "duration_trip_count": 1813,
+            "duration_minutes_sum": 20998.066666666666,
+            "fare_trip_count": 1730,
+            "fare_amount_sum": 21891.4,
+            "total_amount_trip_count": 1800,
+            "total_amount_sum": 37368.71,
+            "avg_trips_per_hour": 456.0,
+            "avg_trip_duration_minutes": 11.581945210517,
+            "avg_base_fare": 12.653988439306,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 236,
+            "zone_name": "Upper East Side North",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 4,
+            "trip_count": 1804,
+            "duration_trip_count": 1802,
+            "duration_minutes_sum": 22162.0,
+            "fare_trip_count": 1692,
+            "fare_amount_sum": 22750.920000000002,
+            "total_amount_trip_count": 1785,
+            "total_amount_sum": 37321.25,
+            "avg_trips_per_hour": 451.0,
+            "avg_trip_duration_minutes": 12.298557158713,
+            "avg_base_fare": 13.446170212766,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 162,
+            "zone_name": "Midtown East",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 4,
+            "trip_count": 1514,
+            "duration_trip_count": 1512,
+            "duration_minutes_sum": 21131.316666666666,
+            "fare_trip_count": 1450,
+            "fare_amount_sum": 21277.489999999998,
+            "total_amount_trip_count": 1490,
+            "total_amount_sum": 35378.26,
+            "avg_trips_per_hour": 378.5,
+            "avg_trip_duration_minutes": 13.975738536155,
+            "avg_base_fare": 14.674131034483,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 132,
+            "zone_name": "JFK Airport",
+            "borough": "Queens",
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 5,
+            "trip_count": 1463,
+            "duration_trip_count": 1461,
+            "duration_minutes_sum": 68765.96666666666,
+            "fare_trip_count": 1375,
+            "fare_amount_sum": 89676.92,
+            "total_amount_trip_count": 1375,
+            "total_amount_sum": 118316.34999999999,
+            "avg_trips_per_hour": 292.6,
+            "avg_trip_duration_minutes": 47.067738991558,
+            "avg_base_fare": 65.219578181818,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "hourly_profile": [
+          {
+            "pickup_hour": 17,
+            "requested_hours": 31,
+            "weather_observed_hours": 31,
+            "eligible_hours": 4,
+            "trip_count": 18852,
+            "duration_trip_count": 18823,
+            "duration_minutes_sum": 309917.45000000007,
+            "fare_trip_count": 17811,
+            "fare_amount_sum": 325398.7900000001,
+            "total_amount_trip_count": 18534,
+            "total_amount_sum": 491769.33999999997,
+            "avg_trips_per_hour": 4713.0,
+            "avg_trip_duration_minutes": 16.464827604526,
+            "avg_base_fare": 18.269540733255,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 18,
+            "requested_hours": 31,
+            "weather_observed_hours": 31,
+            "eligible_hours": 3,
+            "trip_count": 11868,
+            "duration_trip_count": 11843,
+            "duration_minutes_sum": 175471.44999999992,
+            "fare_trip_count": 10946,
+            "fare_amount_sum": 182753.89,
+            "total_amount_trip_count": 11728,
+            "total_amount_sum": 284414.6299999999,
+            "avg_trips_per_hour": 3956.0,
+            "avg_trip_duration_minutes": 14.816469644516,
+            "avg_base_fare": 16.695951945916,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 19,
+            "requested_hours": 31,
+            "weather_observed_hours": 31,
+            "eligible_hours": 1,
+            "trip_count": 10175,
+            "duration_trip_count": 10159,
+            "duration_minutes_sum": 147011.66666666666,
+            "fare_trip_count": 9429,
+            "fare_amount_sum": 158319.14999999997,
+            "total_amount_trip_count": 10050,
+            "total_amount_sum": 245313.33000000005,
+            "avg_trips_per_hour": 10175.0,
+            "avg_trip_duration_minutes": 14.471076549529,
+            "avg_base_fare": 16.790661788101,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "comparisons": {
+          "status": "not_requested"
+        },
+        "insights": []
+      }
+    },
+    {
+      "case": "yellow_jan2026_rain_uncovered",
+      "filters": {
+        "date_start": "2026-01-01",
+        "date_end": "2026-01-31",
+        "service": "yellow",
+        "hours": [
+          17,
+          18,
+          19
+        ],
+        "nyc_only": true,
+        "weather_class": "rain"
+      },
+      "elapsed_ms": 327.384,
+      "checks": "pass",
+      "errors": [],
+      "zone_table_total_rows": 0,
+      "data": {
+        "meta": {
+          "status": "error",
+          "error": {
+            "code": "weather_coverage",
+            "message": "Weather is missing for one or more selected zone-hours. Choose all weather or a covered window."
+          },
+          "sample_threshold": 30,
+          "filters": {
+            "date_start": "2026-01-01",
+            "date_end": "2026-01-31",
+            "service": [
+              "yellow"
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "weekday_numbers": null,
+            "day_types": null,
+            "borough": null,
+            "zone_ids": null,
+            "weather_class": "rain",
+            "nyc_only": true,
+            "view": "general"
+          },
+          "coverage": {
+            "source_months": {
+              "green": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ],
+              "yellow": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ]
+            },
+            "weather_start_utc": "2025-01-01T05:00:00+00:00",
+            "weather_end_utc": "2026-01-01T04:00:00+00:00",
+            "weather_classes": [
+              "dry",
+              "other_precipitation",
+              "rain"
+            ]
+          }
+        },
+        "summary": {},
+        "zone_table": [],
+        "hourly_profile": [],
+        "comparisons": {
+          "status": "not_requested"
+        },
+        "insights": []
+      }
+    },
+    {
+      "case": "mixed_jan2026_vs_jan2025",
+      "filters": {
+        "date_start": "2026-01-01",
+        "date_end": "2026-01-31",
+        "service": [
+          "green",
+          "yellow"
+        ],
+        "hours": [
+          17,
+          18,
+          19
+        ],
+        "nyc_only": true,
+        "view": "period_comparison",
+        "compare_to": {
+          "date_start": "2025-01-01",
+          "date_end": "2025-01-31"
+        }
+      },
+      "elapsed_ms": 934.087,
+      "checks": "pass",
+      "errors": [],
+      "zone_table_total_rows": 262,
+      "data": {
+        "meta": {
+          "status": "ok",
+          "error": null,
+          "sample_threshold": 30,
+          "filters": {
+            "date_start": "2026-01-01",
+            "date_end": "2026-01-31",
+            "service": [
+              "green",
+              "yellow"
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "weekday_numbers": null,
+            "day_types": null,
+            "borough": null,
+            "zone_ids": null,
+            "weather_class": "all",
+            "nyc_only": true,
+            "view": "period_comparison"
+          },
+          "coverage": {
+            "source_months": {
+              "green": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ],
+              "yellow": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ]
+            },
+            "weather_start_utc": "2025-01-01T05:00:00+00:00",
+            "weather_end_utc": "2026-01-01T04:00:00+00:00",
+            "weather_classes": [
+              "dry",
+              "other_precipitation",
+              "rain"
+            ]
+          },
+          "insight_context": null
+        },
+        "summary": {
+          "requested_hours": 93,
+          "weather_observed_hours": 0,
+          "eligible_hours": 93,
+          "trip_count": 759608,
+          "duration_trip_count": 750321,
+          "duration_minutes_sum": 12651251.383333376,
+          "fare_trip_count": 751326,
+          "fare_amount_sum": 15427890.729999907,
+          "total_amount_trip_count": 751530,
+          "total_amount_sum": 22558736.720000252,
+          "avg_trips_per_hour": 8167.827956989247,
+          "avg_trip_duration_minutes": 16.861118619009,
+          "avg_base_fare": 20.534216478599,
+          "weather_coverage_fraction": 0.0,
+          "weather_zone_hours_complete": false,
+          "sample_status": "ok"
+        },
+        "zone_table": [
+          {
+            "zone_id": 161,
+            "zone_name": "Midtown Center",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 0,
+            "eligible_hours": 93,
+            "trip_count": 38218,
+            "duration_trip_count": 37519,
+            "duration_minutes_sum": 577496.8666666667,
+            "fare_trip_count": 37773,
+            "fare_amount_sum": 639426.1,
+            "total_amount_trip_count": 37780,
+            "total_amount_sum": 1016828.1299999998,
+            "avg_trips_per_hour": 410.94623655914,
+            "avg_trip_duration_minutes": 15.39211777144,
+            "avg_base_fare": 16.928125910042,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 237,
+            "zone_name": "Upper East Side South",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 0,
+            "eligible_hours": 93,
+            "trip_count": 34777,
+            "duration_trip_count": 34057,
+            "duration_minutes_sum": 419830.1333333335,
+            "fare_trip_count": 34460,
+            "fare_amount_sum": 488321.41,
+            "total_amount_trip_count": 34465,
+            "total_amount_sum": 797897.5400000003,
+            "avg_trips_per_hour": 373.94623655914,
+            "avg_trip_duration_minutes": 12.327278777735,
+            "avg_base_fare": 14.170673534533,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 236,
+            "zone_name": "Upper East Side North",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 0,
+            "eligible_hours": 93,
+            "trip_count": 32774,
+            "duration_trip_count": 32111,
+            "duration_minutes_sum": 408530.9833333334,
+            "fare_trip_count": 32531,
+            "fare_amount_sum": 484286.1600000001,
+            "total_amount_trip_count": 32542,
+            "total_amount_sum": 766935.9600000001,
+            "avg_trips_per_hour": 352.408602150538,
+            "avg_trip_duration_minutes": 12.72246218845,
+            "avg_base_fare": 14.886912790876,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 132,
+            "zone_name": "JFK Airport",
+            "borough": "Queens",
+            "requested_hours": 93,
+            "weather_observed_hours": 0,
+            "eligible_hours": 93,
+            "trip_count": 28814,
+            "duration_trip_count": 28628,
+            "duration_minutes_sum": 1147115.1333333335,
+            "fare_trip_count": 27578,
+            "fare_amount_sum": 1772460.3099999998,
+            "total_amount_trip_count": 27585,
+            "total_amount_sum": 2346026.3199999994,
+            "avg_trips_per_hour": 309.827956989247,
+            "avg_trip_duration_minutes": 40.069691677146,
+            "avg_base_fare": 64.270806802524,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          },
+          {
+            "zone_id": 162,
+            "zone_name": "Midtown East",
+            "borough": "Manhattan",
+            "requested_hours": 93,
+            "weather_observed_hours": 0,
+            "eligible_hours": 93,
+            "trip_count": 28440,
+            "duration_trip_count": 28036,
+            "duration_minutes_sum": 420952.3666666668,
+            "fare_trip_count": 28172,
+            "fare_amount_sum": 460514.24000000005,
+            "total_amount_trip_count": 28175,
+            "total_amount_sum": 745777.4599999997,
+            "avg_trips_per_hour": 305.806451612903,
+            "avg_trip_duration_minutes": 15.014708470062,
+            "avg_base_fare": 16.346522788584,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          }
+        ],
+        "hourly_profile": [
+          {
+            "pickup_hour": 17,
+            "requested_hours": 31,
+            "weather_observed_hours": 0,
+            "eligible_hours": 31,
+            "trip_count": 254925,
+            "duration_trip_count": 251748,
+            "duration_minutes_sum": 4573046.200000016,
+            "fare_trip_count": 252088,
+            "fare_amount_sum": 5281280.969999998,
+            "total_amount_trip_count": 252195,
+            "total_amount_sum": 7719098.220000011,
+            "avg_trips_per_hour": 8223.387096774193,
+            "avg_trip_duration_minutes": 18.165173904063,
+            "avg_base_fare": 20.950148241884,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 18,
+            "requested_hours": 31,
+            "weather_observed_hours": 0,
+            "eligible_hours": 31,
+            "trip_count": 268195,
+            "duration_trip_count": 264866,
+            "duration_minutes_sum": 4383094.233333325,
+            "fare_trip_count": 265328,
+            "fare_amount_sum": 5413745.479999982,
+            "total_amount_trip_count": 265385,
+            "total_amount_sum": 7915575.879999995,
+            "avg_trips_per_hour": 8651.451612903225,
+            "avg_trip_duration_minutes": 16.548346081918,
+            "avg_base_fare": 20.403973496955,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 19,
+            "requested_hours": 31,
+            "weather_observed_hours": 0,
+            "eligible_hours": 31,
+            "trip_count": 236488,
+            "duration_trip_count": 233707,
+            "duration_minutes_sum": 3695110.95,
+            "fare_trip_count": 233910,
+            "fare_amount_sum": 4732864.280000021,
+            "total_amount_trip_count": 233950,
+            "total_amount_sum": 6924062.62000001,
+            "avg_trips_per_hour": 7628.645161290323,
+            "avg_trip_duration_minutes": 15.810869807066,
+            "avg_base_fare": 20.233697918003,
+            "weather_coverage_fraction": 0.0,
+            "weather_zone_hours_complete": false,
+            "sample_status": "ok"
+          }
+        ],
+        "comparisons": {
+          "status": "ok",
+          "filters": {
+            "date_start": "2025-01-01",
+            "date_end": "2025-01-31",
+            "service": [
+              "green",
+              "yellow"
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "weekday_numbers": null,
+            "day_types": null,
+            "borough": null,
+            "zone_ids": null,
+            "weather_class": "all",
+            "nyc_only": true,
+            "view": "period_comparison"
+          },
+          "summary": {
+            "requested_hours": 93,
+            "weather_observed_hours": 93,
+            "eligible_hours": 93,
+            "trip_count": 751585,
+            "duration_trip_count": 750853,
+            "duration_minutes_sum": 10823875.433333304,
+            "fare_trip_count": 715948,
+            "fare_amount_sum": 12228453.559999958,
+            "total_amount_trip_count": 739011,
+            "total_amount_sum": 19206931.239999946,
+            "avg_trips_per_hour": 8081.559139784947,
+            "avg_trip_duration_minutes": 14.415438752104,
+            "avg_base_fare": 17.080086207378,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          "difference": {
+            "avg_trips_per_hour": 86.26881720429992
+          }
+        },
+        "insights": []
+      }
+    },
+    {
+      "case": "thursday_date_with_friday_filter",
+      "filters": {
+        "date_start": "2025-01-02",
+        "date_end": "2025-01-02",
+        "service": "yellow",
+        "hours": [
+          17,
+          18,
+          19
+        ],
+        "nyc_only": true,
+        "weekday_numbers": [
+          5
+        ]
+      },
+      "elapsed_ms": 133.418,
+      "checks": "pass",
+      "errors": [],
+      "zone_table_total_rows": 0,
+      "data": {
+        "meta": {
+          "status": "no_matching_hours",
+          "error": null,
+          "sample_threshold": 30,
+          "filters": {
+            "date_start": "2025-01-02",
+            "date_end": "2025-01-02",
+            "service": [
+              "yellow"
+            ],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "weekday_numbers": [
+              5
+            ],
+            "day_types": null,
+            "borough": null,
+            "zone_ids": null,
+            "weather_class": "all",
+            "nyc_only": true,
+            "view": "general"
+          },
+          "coverage": {
+            "source_months": {
+              "green": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ],
+              "yellow": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ]
+            },
+            "weather_start_utc": "2025-01-01T05:00:00+00:00",
+            "weather_end_utc": "2026-01-01T04:00:00+00:00",
+            "weather_classes": [
+              "dry",
+              "other_precipitation",
+              "rain"
+            ]
+          },
+          "insight_context": {
+            "service_type": "yellow",
+            "zone_id": null,
+            "location_scope": "nyc_only",
+            "start_date": "2025-01-02",
+            "end_date": "2025-01-02",
+            "year": 2025,
+            "months": [
+              1
+            ],
+            "weekdays": [],
+            "hours": [
+              17,
+              18,
+              19
+            ],
+            "nonholiday": false,
+            "weather_class": "all",
+            "view": "general",
+            "extra_filters": false,
+            "date": "2025-01-02"
+          }
+        },
+        "summary": {
+          "requested_hours": 0,
+          "weather_observed_hours": 0,
+          "eligible_hours": 0,
+          "trip_count": 0,
+          "duration_trip_count": 0,
+          "duration_minutes_sum": 0.0,
+          "fare_trip_count": 0,
+          "fare_amount_sum": 0.0,
+          "total_amount_trip_count": 0,
+          "total_amount_sum": 0.0,
+          "avg_trips_per_hour": null,
+          "avg_trip_duration_minutes": null,
+          "avg_base_fare": null,
+          "weather_coverage_fraction": null,
+          "weather_zone_hours_complete": null,
+          "sample_status": "no_matching_hours"
+        },
+        "zone_table": [],
+        "hourly_profile": [],
+        "comparisons": {
+          "status": "not_requested"
+        },
+        "insights": []
+      }
+    },
+    {
+      "case": "green_2025_weekend_east_harlem_hint",
+      "filters": {
+        "date_start": "2025-01-01",
+        "date_end": "2025-12-31",
+        "service": "green",
+        "hours": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "nyc_only": true,
+        "day_types": [
+          "Weekend"
+        ],
+        "zone_ids": [
+          74
+        ],
+        "borough": "Manhattan"
+      },
+      "elapsed_ms": 151.486,
+      "checks": "pass",
+      "errors": [],
+      "zone_table_total_rows": 1,
+      "data": {
+        "meta": {
+          "status": "ok",
+          "error": null,
+          "sample_threshold": 30,
+          "filters": {
+            "date_start": "2025-01-01",
+            "date_end": "2025-12-31",
+            "service": [
+              "green"
+            ],
+            "hours": [
+              20,
+              21,
+              22,
+              23
+            ],
+            "weekday_numbers": null,
+            "day_types": [
+              "Weekend"
+            ],
+            "borough": [
+              "Manhattan"
+            ],
+            "zone_ids": [
+              74
+            ],
+            "weather_class": "all",
+            "nyc_only": true,
+            "view": "general"
+          },
+          "coverage": {
+            "source_months": {
+              "green": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ],
+              "yellow": [
+                "2025-01",
+                "2025-02",
+                "2025-03",
+                "2025-04",
+                "2025-05",
+                "2025-06",
+                "2025-07",
+                "2025-08",
+                "2025-09",
+                "2025-10",
+                "2025-11",
+                "2025-12",
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06",
+                "2026-07",
+                "2026-08",
+                "2026-09"
+              ]
+            },
+            "weather_start_utc": "2025-01-01T05:00:00+00:00",
+            "weather_end_utc": "2026-01-01T04:00:00+00:00",
+            "weather_classes": [
+              "dry",
+              "other_precipitation",
+              "rain"
+            ]
+          },
+          "insight_context": {
+            "service_type": "green",
+            "zone_id": 74,
+            "location_scope": "single_zone",
+            "start_date": "2025-01-01",
+            "end_date": "2025-12-31",
+            "year": 2025,
+            "months": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "weekdays": [
+              6,
+              7
+            ],
+            "hours": [
+              20,
+              21,
+              22,
+              23
+            ],
+            "nonholiday": true,
+            "weather_class": "all",
+            "view": "general",
+            "extra_filters": false
+          }
+        },
+        "summary": {
+          "requested_hours": 416,
+          "weather_observed_hours": 416,
+          "eligible_hours": 416,
+          "trip_count": 6455,
+          "duration_trip_count": 6449,
+          "duration_minutes_sum": 76090.79999999999,
+          "fare_trip_count": 6437,
+          "fare_amount_sum": 92050.61000000006,
+          "total_amount_trip_count": 6437,
+          "total_amount_sum": 134719.14000000004,
+          "avg_trips_per_hour": 15.516826923077,
+          "avg_trip_duration_minutes": 11.798852535277,
+          "avg_base_fare": 14.300234581327,
+          "weather_coverage_fraction": 1.0,
+          "weather_zone_hours_complete": true,
+          "sample_status": "ok"
+        },
+        "zone_table": [
+          {
+            "zone_id": 74,
+            "zone_name": "East Harlem North",
+            "borough": "Manhattan",
+            "requested_hours": 416,
+            "weather_observed_hours": 416,
+            "eligible_hours": 416,
+            "trip_count": 6455,
+            "duration_trip_count": 6449,
+            "duration_minutes_sum": 76090.79999999999,
+            "fare_trip_count": 6437,
+            "fare_amount_sum": 92050.61000000006,
+            "total_amount_trip_count": 6437,
+            "total_amount_sum": 134719.14000000004,
+            "avg_trips_per_hour": 15.516826923077,
+            "avg_trip_duration_minutes": 11.798852535277,
+            "avg_base_fare": 14.300234581327,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "hourly_profile": [
+          {
+            "pickup_hour": 20,
+            "requested_hours": 104,
+            "weather_observed_hours": 104,
+            "eligible_hours": 104,
+            "trip_count": 2322,
+            "duration_trip_count": 2321,
+            "duration_minutes_sum": 29043.183333333334,
+            "fare_trip_count": 2317,
+            "fare_amount_sum": 33510.909999999996,
+            "total_amount_trip_count": 2317,
+            "total_amount_sum": 49342.84000000002,
+            "avg_trips_per_hour": 22.326923076923,
+            "avg_trip_duration_minutes": 12.51321987649,
+            "avg_base_fare": 14.463059991368,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 21,
+            "requested_hours": 104,
+            "weather_observed_hours": 104,
+            "eligible_hours": 104,
+            "trip_count": 1912,
+            "duration_trip_count": 1910,
+            "duration_minutes_sum": 22442.133333333335,
+            "fare_trip_count": 1905,
+            "fare_amount_sum": 27192.450000000004,
+            "total_amount_trip_count": 1905,
+            "total_amount_sum": 39700.43000000001,
+            "avg_trips_per_hour": 18.384615384615,
+            "avg_trip_duration_minutes": 11.749808027923,
+            "avg_base_fare": 14.274251968504,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 22,
+            "requested_hours": 104,
+            "weather_observed_hours": 104,
+            "eligible_hours": 104,
+            "trip_count": 1297,
+            "duration_trip_count": 1295,
+            "duration_minutes_sum": 14766.849999999999,
+            "fare_trip_count": 1295,
+            "fare_amount_sum": 18638.74,
+            "total_amount_trip_count": 1295,
+            "total_amount_sum": 27327.970000000012,
+            "avg_trips_per_hour": 12.471153846154,
+            "avg_trip_duration_minutes": 11.402972972973,
+            "avg_base_fare": 14.392849420849,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          },
+          {
+            "pickup_hour": 23,
+            "requested_hours": 104,
+            "weather_observed_hours": 104,
+            "eligible_hours": 104,
+            "trip_count": 924,
+            "duration_trip_count": 923,
+            "duration_minutes_sum": 9838.633333333331,
+            "fare_trip_count": 920,
+            "fare_amount_sum": 12708.51,
+            "total_amount_trip_count": 920,
+            "total_amount_sum": 18347.899999999998,
+            "avg_trips_per_hour": 8.884615384615,
+            "avg_trip_duration_minutes": 10.659407728422,
+            "avg_base_fare": 13.813597826087,
+            "weather_coverage_fraction": 1.0,
+            "weather_zone_hours_complete": true,
+            "sample_status": "ok"
+          }
+        ],
+        "comparisons": {
+          "status": "not_requested"
+        },
+        "insights": [
+          {
+            "category": "车型与区域节奏",
+            "family": "weekend_vs_weekday_late",
+            "metric": "pickup_rate",
+            "title_cn": "East Harlem North｜Green 在这里的周末晚间更多",
+            "text_cn": "2025 年 Green East Harlem North，非节假日周末 20:00–24:00 平均 15.5 次/小时；非节假日工作日 20:00–24:00 为 8.4，相差 +83.7%。",
+            "status": "historical_pattern",
+            "scope_label": "2025全年｜green｜East Harlem North｜非节假日｜全天气",
+            "trigger": {
+              "service_type": "green",
+              "zone_id": 74,
+              "location_scope": "single_zone",
+              "year": 2025,
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "weekday_options": [
+                [
+                  6,
+                  7
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "hour_options": [
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ],
+                [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              ],
+              "nonholiday": true,
+              "weather_classes": [
+                "all"
+              ]
+            },
+            "evidence": {
+              "service_type": "green",
+              "zone_id": 74,
+              "family": "weekend_vs_weekday_late",
+              "metric": "pickup_rate",
+              "target_days": [
+                6,
+                7
+              ],
+              "baseline_days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "target_hours": [
+                20,
+                21,
+                22,
+                23
+              ],
+              "baseline_hours": [
+                20,
+                21,
+                22,
+                23
+              ],
+              "effect_pct": 83.71805497367895,
+              "months_same_direction": 12,
+              "months_evaluated": 12,
+              "target": {
+                "hours": 416,
+                "days": 104,
+                "trip_count": 6455,
+                "duration_trip_count": 6449,
+                "duration_minutes_sum": 76090.8,
+                "pickup_rate": 15.516826923076923,
+                "duration_mean": 11.798852535276788
+              },
+              "baseline": {
+                "hours": 1000,
+                "days": 250,
+                "trip_count": 8446,
+                "duration_trip_count": 8436,
+                "duration_minutes_sum": 94862.68333333333,
+                "pickup_rate": 8.446,
+                "duration_mean": 11.244983799589063
+              },
+              "replication_2025_jan_sep_effect": 87.3749056565286,
+              "replication_2026_jan_sep_effect": 101.2937557492013,
+              "month_effects": [
+                {
+                  "month": 1,
+                  "effect_pct": 33.539,
+                  "target": 10.9375,
+                  "baseline": 8.19047619047619
+                },
+                {
+                  "month": 2,
+                  "effect_pct": 33.87,
+                  "target": 12.3125,
+                  "baseline": 9.197368421052632
+                },
+                {
+                  "month": 3,
+                  "effect_pct": 63.043,
+                  "target": 12.5,
+                  "baseline": 7.666666666666667
+                },
+                {
+                  "month": 4,
+                  "effect_pct": 96.86,
+                  "target": 18.34375,
+                  "baseline": 9.318181818181818
+                },
+                {
+                  "month": 5,
+                  "effect_pct": 88.235,
+                  "target": 16,
+                  "baseline": 8.5
+                },
+                {
+                  "month": 6,
+                  "effect_pct": 110.716,
+                  "target": 16.27777777777778,
+                  "baseline": 7.725
+                },
+                {
+                  "month": 7,
+                  "effect_pct": 152.874,
+                  "target": 20,
+                  "baseline": 7.909090909090909
+                },
+                {
+                  "month": 8,
+                  "effect_pct": 110,
+                  "target": 17.125,
+                  "baseline": 8.154761904761905
+                },
+                {
+                  "month": 9,
+                  "effect_pct": 106.796,
+                  "target": 17.75,
+                  "baseline": 8.583333333333334
+                },
+                {
+                  "month": 10,
+                  "effect_pct": 86.108,
+                  "target": 17.46875,
+                  "baseline": 9.386363636363637
+                },
+                {
+                  "month": 11,
+                  "effect_pct": 80.619,
+                  "target": 14.6,
+                  "baseline": 8.083333333333334
+                },
+                {
+                  "month": 12,
+                  "effect_pct": 55.578,
+                  "target": 13.3125,
+                  "baseline": 8.556818181818182
+                }
+              ]
+            },
+            "sample_badge": "两组 104/250 天，416/1000 个时钟小时，6455/8446 条有效样本",
+            "validation_cn": "2025年 12/12 个月同向；2025/2026年1–9月差异 87.4%/101.3%。",
+            "action_cn": "查看对应历史曲线与对照；结合当前情况判断，不据此保证接客或收入。",
+            "reproducibility": {
+              "file": "additional_zone_evidence.json",
+              "selector": {
+                "service_type": "green",
+                "zone_id": 74,
+                "family": "weekend_vs_weekday_late"
+              }
+            },
+            "id": "N08",
+            "published": true,
+            "priority": 75,
+            "suppress_cn": "车型、区域、年份、天气或新增筛选不符时不显示；比证据范围更窄时只可明确标注历史背景。",
+            "match_type": "exact",
+            "display_badge": "同口径的历史描述（范围见证据标签）"
+          }
+        ]
+      }
+    }
+  ]
+}

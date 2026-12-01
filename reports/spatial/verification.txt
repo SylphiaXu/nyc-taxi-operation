@@ -1,0 +1,3 @@
+All 36 source-file pickup and OD counts match independent DuckDB SQL.
+70,217,453 source rows, 10,234,185 eligible NYC pickups, 10,175,258 complete NYC OD
+Notebook: 5 executed code cells, three valid embedded and exported PNGs
