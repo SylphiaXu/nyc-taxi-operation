@@ -1,0 +1,8 @@
+Running code cell 1: setup
+Running code cell 2: window
+2025: 18 source files, 36,254,264 source rows
+2026: 18 source files, 33,963,189 source rows
+Running code cell 3: overview
+Running code cell 4: destinations
+Running code cell 5: findings
+Executed notebook saved with results.

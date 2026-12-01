@@ -1,0 +1,59 @@
+{
+  "version": "A-to-B-2026-11-28",
+  "code_base_before_handoff": "a6a2bdd8194f04f36f73c990cc9cc906f5a620d6",
+  "data_bundle": {
+    "name": "A_PostgreSQL_Data_Bundle.zip",
+    "download_url": "https://drive.google.com/file/d/1R7n0HY-jiEFLloUDt-8NxrceHo6O19JF/view",
+    "drive_folder_url": "https://drive.google.com/drive/folders/1kzb-nbzbUSzyz2GZCkcsUULkD6NnKiVj",
+    "bytes": 45114560,
+    "sha256": "86da1cd0dfd5d1b471a4f991a30bbb04e87026885b925cdbab7780cb9dd1c995",
+    "access_note": "The file's existence and size were checked. B must test access using B's own Google account; no teammate permission was changed."
+  },
+  "expected_warehouse": {
+    "source_files": 42,
+    "input_rows": 83277166,
+    "raw_source_bytes": 1432696813,
+    "valid_pickup_rows": 83264670,
+    "valid_duration_rows": 82268857,
+    "fact_rows": 2742484,
+    "calendar_rows": 730,
+    "weather_grid_hours": 70064,
+    "city_time_rows": 30622
+  },
+  "trip_coverage": {
+    "start": "2025-01-01",
+    "end": "2026-09-30",
+    "services": [
+      "yellow",
+      "green"
+    ]
+  },
+  "weather_coverage": {
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "classes": [
+      "dry",
+      "rain",
+      "other_precipitation"
+    ],
+    "shared_grids": 8
+  },
+  "zone_scope": {
+    "nyc_zones": 262,
+    "all_reference_rows_including_missing_bucket": 266,
+    "city_time_profile": "source_all_pickups including unknown/special locations and EWR",
+    "default_zone_summary": "nyc_only=True"
+  },
+  "insights": {
+    "path": "data/reference/insight_catalog.json",
+    "count": 52,
+    "weather_candidates_unpublished": 3,
+    "primary_scope": "Each card retains its own evidence scope; not all cards apply to all filters.",
+    "python_module": "src.insights.catalog"
+  },
+  "verification_source": {
+    "date": "2026-11-25",
+    "run_url": "https://github.com/SylphiaXu/nyc-taxi-operation/actions/runs/45674896489",
+    "note": "Existing actual PostgreSQL verification. The new handoff does not claim a fresh run against the user's local database."
+  }
+}

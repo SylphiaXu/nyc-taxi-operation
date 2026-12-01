@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "mode": "local_database",
+  "database_checked": true,
+  "catalog_cards": 52,
+  "weather_candidates_unpublished": 3,
+  "verified_sample_zones": 262,
+  "monthly_profile_rows": 1008,
+  "bundle_download_url": "https://drive.google.com/file/d/1R7n0HY-jiEFLloUDt-8NxrceHo6O19JF/view",
+  "note": "PASS validates the handoff files. Use --database after configuring your own PostgreSQL.",
+  "warehouse_status": "PASS",
+  "sample_query": {
+    "status": "PASS",
+    "zones": 262
+  },
+  "weather_classes": [
+    "dry",
+    "other_precipitation",
+    "rain"
+  ]
+}

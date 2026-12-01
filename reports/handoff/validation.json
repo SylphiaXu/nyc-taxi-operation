@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "new_unit_tests": 42,
+  "errors": 0,
+  "failures": 0,
+  "database_connected_this_run": false,
+  "credentials_read": false,
+  "network_calls_allowed": false,
+  "notebook_code_syntax": "PASS",
+  "note": "New Python scope/asset tests and offline CLI executed. PostgreSQL evidence under reports/database is from the existing 2026-11-25 verification; no new private-database run was attempted."
+}

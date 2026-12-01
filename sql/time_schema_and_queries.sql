@@ -94,3 +94,5 @@ GROUP BY service_type,pickup_hour;
 
 -- Source-row handoff to B/C: join on BOTH source_file AND source_row_number.
 -- Context fare/distance/zone fields retain source values; apply B's agreed rules before analyzing them.
+-- Historical design examples. For the implemented, namespaced warehouse use
+-- sql/warehouse.sql through python -m src.database init instead of this draft.

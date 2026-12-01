@@ -3,9 +3,8 @@
 **A data engineering and analytics project for understanding when and where recorded taxi activity changes across New York City.**
 
 We combine Yellow/Green trip records, a reviewed calendar and hourly weather to study
-pickup activity, fares, trip duration and destination patterns. The intended user is
-a taxi operations planner comparing historical scenarios before choosing areas and
-time windows to investigate.
+pickup activity, fares, trip duration and destination patterns. The intended users are taxi drivers learning NYC's activity patterns by comparing
+historical dates, time windows, weather and pickup zones.
 
 The data describes completed, reported trips. It does not contain all ride requests,
 idle vehicles or full operating costs. We will not label recorded pickups as unmet
@@ -13,6 +12,45 @@ demand, total passenger charges as profit, or historical rankings as optimal dis
 
 [中文开始说明](docs/GETTING_STARTED_CN.md) · [Team workflow](CONTRIBUTING.md) ·
 [Data access](docs/DATA_ACCESS.md) · [Migration record](docs/MIGRATION.md)
+
+## A → B handoff: start here
+
+**B: open [the step-by-step handoff](docs/handoff/START_HERE_B_CN.md).** It includes
+the team Drive loading bundle, a saved real PostgreSQL query with acceptance checks,
+the startup notebook, and the reviewed historical insight registry.
+
+```text
+python scripts/check_B_handoff.py
+```
+
+The default command checks files only. After configuring and loading your own database,
+run `python scripts/check_B_handoff.py --database` to reconcile it and compare the saved
+query. These checks prepare the shared data for B's spatial queries.
+
+The [52-card directory](reports/insights/README.md) provides scope-checked historical
+evidence. Weather candidates remain unpublished for C's review.
+
+## A: PostgreSQL database and time analysis
+
+Start with the [step-by-step Chinese database walkthrough](docs/A_DATABASE_WALKTHROUGH_CN.md).
+It covers Anaconda on Windows, isolated PostgreSQL setup, loading the 42-source
+aggregate bundle, reconciliation, time queries and the B/C query interface.
+
+The `taxi` warehouse has been tested against real PostgreSQL: 20 checks passed,
+and all 42 reviewed sources (83,277,166 input records) completed aggregation,
+loading, reconciliation and unchanged-input rerun verification. See the
+[actual verification and time baseline](reports/database/README.md).
+The Actions database is temporary and is not a continuously hosted team database.
+
+## B: Spatial analysis and dashboard handoff
+
+- [Spatial analysis and presentation findings](docs/SPATIAL_ANALYSIS_CN.md)
+- [Dashboard API and integration guide for C](docs/handoff/B_TO_C_DASHBOARD_CN.md)
+- [B's PostgreSQL acceptance and measured examples](reports/handoff/B_README.md)
+
+The dashboard service returns a consistent zone table, summary, hourly profile, comparison
+and historical hints for one filter selection. The WGS84 boundaries join the zone table
+by integer `zone_id`. The Streamlit page is C’s interface work.
 
 ## Current scope and status
 
@@ -23,11 +61,11 @@ and live application are finished.
 | Component | Available work | Scope / remaining work |
 |---|---|---|
 | A — time | Time ETL, daily calendar, hourly summary, quality reports, notebook | 2025 full year + Jan–Sep 2026; execute and develop the analysis |
-| B — space | Zone/distance transformation, reference boundaries, per-file quality report | Same 42 source files; develop spatial and OD analysis |
+| B — space | Zone ETL, spatial/OD notebook, GeoJSON, dashboard filters and verified database examples | Offline OD uses trip-level data; dashboard uses warehouse pickup-zone hours |
 | C — weather / fares | Weather preparation, fare cleaning, joined workflow and supplied QA | Reviewed joined workflow supports **2025 only**; 2026 integration remains to be extended |
 | Shared integration | Batch entry point combining A/B/C transformations | Seven synthetic/reference checks and an actual Jan 2025 Green pilot; full-scope integrated rerun still required |
-| Warehouse | Time-schema SQL and example queries | Design draft; PostgreSQL is not deployed or loaded by this migration |
-| Application | Reserved `app/` folder and agreed intended behavior | Working Streamlit/API demo still to implement |
+| Warehouse | Versioned `taxi` schema, source loading, audit and query modules | All 42 sources verified in PostgreSQL; load the bundle on the team's machine for continued use |
+| Application | Dashboard data service and interface contract | C connects the Streamlit page |
 
 The inspected time delivery contains **83,277,166 records**, from 42 monthly source
 files, about **1.43 GB of original inputs**. All source areas are retained. Use legal
@@ -51,7 +89,7 @@ filters, denominators, missingness and sample size. Weather associations are not
 |---|---|
 | `src/etl/` | Time, zones, fares, weather, and the shared integration entry point |
 | `src/analysis/` | Reusable analytical transformations |
-| `notebooks/` | Time analysis and locations for the other members' notebooks |
+| `notebooks/` | Time, spatial and handoff notebooks |
 | `data/reference/` | Small calendar, zone and weather-mapping tables |
 | `data/manifests/` | Source inventory, URLs and shard manifest |
 | `data/sample/` | Actual 1,000-row time-field preview; not a representative analysis dataset |

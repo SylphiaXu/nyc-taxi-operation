@@ -1,4 +1,4 @@
-"""Clean TLC fares and attach 2025 weather by NYC pickup zone and local hour."""
+"""Clean TLC fares and attach weather by NYC pickup zone and local hour."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from .fare import MONEY, clean_fare, field_map
-from .weather import WEATHER_NUMERIC
+from .weather import NYC_TZ, WEATHER_NUMERIC
 
 
 PICKUP_COLUMNS = {"yellow": "tpep_pickup_datetime", "green": "lpep_pickup_datetime"}
@@ -25,14 +25,13 @@ MATCH_REASONS = (
     "matched", "invalid_pickup_timestamp", "out_of_file_month", "invalid_pickup_zone_in_month",
     "dst_fall_back_ambiguous", "spring_forward_nonexistent", "other_unmatched",
 )
-FALL_BACK = pd.Timestamp("2025-11-02 01:00")
-SPRING_FORWARD = pd.Timestamp("2025-03-09 02:00")
-FILE_NAME = re.compile(r"(yellow|green)_tripdata_(2025-\d{2})")
+SOURCE_MONTH = r"202[56]-(?:0[1-9]|1[0-2])"
+FILE_NAME = re.compile(rf"(yellow|green)_tripdata_({SOURCE_MONTH})")
 
 
 def _month(value):
-    if not re.fullmatch(r"2025-(0[1-9]|1[0-2])", str(value)):
-        raise ValueError("source_month must be a 2025 month (YYYY-MM)")
+    if not re.fullmatch(SOURCE_MONTH, str(value)):
+        raise ValueError("source_month must be a 2025 or 2026 month (YYYY-MM)")
     return pd.Period(value, freq="M")
 
 
@@ -48,10 +47,10 @@ def _pickup_field(columns, service, pickup_col):
 def _local_time(values):
     # A timezone-aware Series already identifies real instants in a single timezone.
     if isinstance(values.dtype, pd.DatetimeTZDtype):
-        return values.dt.tz_convert("America/New_York").dt.tz_localize(None)
+        return values.dt.tz_convert(NYC_TZ).dt.tz_localize(None)
     parsed = pd.to_datetime(values, format="mixed", errors="coerce")
     if isinstance(parsed.dtype, pd.DatetimeTZDtype):
-        return parsed.dt.tz_convert("America/New_York").dt.tz_localize(None)
+        return parsed.dt.tz_convert(NYC_TZ).dt.tz_localize(None)
     if not pd.api.types.is_datetime64_any_dtype(parsed.dtype):
         raise ValueError("Use NYC-local naive pickup timestamps or a timezone-aware datetime column")
     return parsed
@@ -77,6 +76,16 @@ def _weather_month(weather, month, columns):
     return keys, pd.Index(zones.unique()), values
 
 
+def _transition_hours(month):
+    start = month.start_time
+    end = (month + 1).start_time
+    wall_hours = pd.date_range(start, end, freq="h", inclusive="left")
+    observed_hours = pd.date_range(
+        start.tz_localize(NYC_TZ), end.tz_localize(NYC_TZ), freq="h", inclusive="left"
+    ).tz_localize(None)
+    return observed_hours[observed_hours.duplicated()], wall_hours.difference(observed_hours)
+
+
 def _lookup(trips, pickup_col, zone_col, month, weather_keys, valid_zones):
     if zone_col not in trips:
         raise ValueError(f"Missing pickup zone field: {zone_col}")
@@ -85,9 +94,10 @@ def _lookup(trips, pickup_col, zone_col, month, weather_keys, valid_zones):
     zones = pd.to_numeric(trips[zone_col], errors="coerce")
     keys = pd.MultiIndex.from_arrays([zones, hours])
     positions = weather_keys.get_indexer(keys)
+    ambiguous_hours, nonexistent_hours = _transition_hours(month)
     reason_codes = np.select(
         [pickup.isna(), ~pickup.ge(month.start_time) | ~pickup.lt((month + 1).start_time),
-         ~zones.isin(valid_zones), hours.eq(FALL_BACK), hours.eq(SPRING_FORWARD), positions < 0],
+         ~zones.isin(valid_zones), hours.isin(ambiguous_hours), hours.isin(nonexistent_hours), positions < 0],
         [1, 2, 3, 4, 5, 6],
         default=0,
     )
@@ -119,7 +129,7 @@ def run_fare_weather(
     """Return enriched trip rows in input order, plus fare and weather quality counts.
 
     Pass one service and source file month per DataFrame, including any off-month rows.
-    The input index and all trip rows are preserved. Weather uses the audited 2025 table.
+    The input index and all trip rows are preserved. Weather must cover the source month.
     """
     month = _month(source_month)
     pickup_col = _pickup_field(trips.columns, service, pickup_col)

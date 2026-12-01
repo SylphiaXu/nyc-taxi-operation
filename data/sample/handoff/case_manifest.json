@@ -1,0 +1,50 @@
+{
+  "id": "green_jan2025_evening_nyc",
+  "description": "Previously executed PostgreSQL query, 2025 January, Green, all day types, pickup hours 17/18/19, all weather, NYC only. Not a Weekday-only case.",
+  "function": "src.database.queries.zone_summary",
+  "kwargs": {
+    "start_date": "2025-01-01",
+    "end_date": "2025-01-31",
+    "services": [
+      "green"
+    ],
+    "hours": [
+      17,
+      18,
+      19
+    ],
+    "day_types": null,
+    "weather_classes": null,
+    "nyc_only": true
+  },
+  "expected_csv": "reports/database/actual_zone_query.csv",
+  "expected_rows": 262,
+  "expected_clock_hours_per_zone": 93,
+  "integer_columns": [
+    "requested_hours",
+    "weather_observed_hours",
+    "eligible_hours",
+    "trip_count",
+    "duration_trip_count",
+    "fare_trip_count",
+    "total_amount_trip_count"
+  ],
+  "float_columns": [
+    "duration_minutes_sum",
+    "fare_amount_sum",
+    "total_amount_sum",
+    "avg_trips_per_hour",
+    "avg_trip_duration_minutes",
+    "avg_base_fare",
+    "weather_coverage_fraction"
+  ],
+  "comparison_tolerance": {
+    "relative": 1e-8,
+    "absolute": 0.000001
+  },
+  "provenance": {
+    "date": "2026-11-25",
+    "run_url": "https://github.com/SylphiaXu/nyc-taxi-operation/actions/runs/45674896489",
+    "note": "Existing actual PostgreSQL verification. The new handoff does not claim a fresh run against the user's local database."
+  }
+}
