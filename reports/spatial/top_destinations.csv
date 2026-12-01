@@ -1,0 +1,11 @@
+service_type,PULocationID,DOLocationID,trip_count,year,do_zone,do_borough,od_sample,destination_share,pu_zone
+yellow,132,230,7941,2026,Times Sq/Theatre District,Manhattan,164266,0.04834232281786858,JFK Airport
+yellow,132,132,7924,2026,JFK Airport,Queens,164266,0.04823883213811744,JFK Airport
+yellow,132,164,3981,2026,Midtown South,Manhattan,164266,0.024235082122898224,JFK Airport
+yellow,132,48,3787,2026,Clinton East,Manhattan,164266,0.023054070836326445,JFK Airport
+yellow,132,163,3171,2026,Midtown North,Manhattan,164266,0.019304055617108837,JFK Airport
+yellow,161,237,21763,2026,Upper East Side South,Manhattan,282665,0.07699219924645782,Midtown Center
+yellow,161,236,19845,2026,Upper East Side North,Manhattan,282665,0.07020678187961014,Midtown Center
+yellow,161,234,12090,2026,Union Sq,Manhattan,282665,0.0427714786054163,Midtown Center
+yellow,161,141,11154,2026,Lenox Hill West,Manhattan,282665,0.0394601383262873,Midtown Center
+yellow,161,142,10534,2026,Lincoln Square East,Manhattan,282665,0.03726672916703518,Midtown Center

@@ -1,0 +1,465 @@
+{
+  "status": "source_verified_and_warehouse_test_passed",
+  "scope": "2026-01-01 through 2026-09-30 NYC local, 8 ERA5 grids, 262 TLC zones",
+  "source": "Open-Meteo Historical Weather API (ERA5), CC BY 4.0",
+  "created_utc": "2026-12-01T17:23:47.794549+00:00",
+  "input": {
+    "tracked_csv_sha256": "c256aafbb9ce9f41113f706b49576f51e32c2c33087815bd0782fe577cc4b68f",
+    "current_csv_sha256": "c256aafbb9ce9f41113f706b49576f51e32c2c33087815bd0782fe577cc4b68f",
+    "current_csv_matches_tracked": true,
+    "tracked_provenance": "docs/data_sources/weather_provenance.json"
+  },
+  "source_requests": [
+    {
+      "grid": "era5_40.50_-73.75",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-73.75&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "405e7252e0d19b84c1b04c0af3bd2ee25ff6a51454402a7e649a95ecad89c78a",
+      "tracked_raw_sha256": "347adb460fed7af13f4e042c112d368e04e8a067f33b27fe6a484e81d141dbd8",
+      "raw_sha256_matches_tracked": false
+    },
+    {
+      "grid": "era5_40.50_-74.00",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-74.0&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "1ecc684899ab85ddb8ef3213806fa6168baf6dacbc755b86100bf4951018a536",
+      "tracked_raw_sha256": "00bb296fc835514cedcd55eecdb05e4c0b807938cb1e1358ff47e2db0ad8c77d",
+      "raw_sha256_matches_tracked": false
+    },
+    {
+      "grid": "era5_40.50_-74.25",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.5&longitude=-74.25&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "64d6a4f7b4bafb8a90ee1a4aa30a3538c6065ff46a8be71f84ffe856cde03f58",
+      "tracked_raw_sha256": "7c63206e61f2915ccbf99f5da81f81944dd0521403816679b34a5d8b688459c5",
+      "raw_sha256_matches_tracked": false
+    },
+    {
+      "grid": "era5_40.75_-73.75",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-73.75&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "951c6ceaa1c7a4bc273d914cb6f5f337a610a14f3a4424d25abbdeca762b6334",
+      "tracked_raw_sha256": "7cefba9109dfafee21ecad1bafe05b1559b9b841f04bcf55f12fa327a33b6517",
+      "raw_sha256_matches_tracked": false
+    },
+    {
+      "grid": "era5_40.75_-74.00",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-74.0&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "c4c301ca4a36c2847e373d3bcf8d6db729934019088b3fe33e7777a8f40f779e",
+      "tracked_raw_sha256": "9899308b9f07d21784b5519ae1125fb31e3e970c89d8d61293c43386964f650c",
+      "raw_sha256_matches_tracked": false
+    },
+    {
+      "grid": "era5_40.75_-74.25",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-74.25&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "43d1858ab31a194d9e90af6652f3cfb6cbb2ada71777c5b1f36e9b5626fa8964",
+      "tracked_raw_sha256": "7c51631cc41ed59ad7c163ecdfaf5e2e728381644c696f7b37215f606a430ba5",
+      "raw_sha256_matches_tracked": false
+    },
+    {
+      "grid": "era5_41.00_-73.75",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.0&longitude=-73.75&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "bc49da7df929f7229d971df10b5a17dd8e0dfeb13074845b926c2a59d94b2339",
+      "tracked_raw_sha256": "7651ace1c52ef0a9cde4e799051693c3a1027d8accedfa3dab6887a1ab1d1b13",
+      "raw_sha256_matches_tracked": false
+    },
+    {
+      "grid": "era5_41.00_-74.00",
+      "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.0&longitude=-74.0&start_date=2026-01-01&end_date=2026-10-01&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cwind_speed_10m&models=era5&timezone=GMT&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&cell_selection=nearest&elevation=nan",
+      "raw_hours": 6576,
+      "current_raw_sha256": "188aa9aa8e27c99fa32d309e945d65e93809f28d7c798bdcbd937c6f81077804",
+      "tracked_raw_sha256": "a5893014a25bc5e7b941b5d4f3d139efaff8a2ca4139baac8b4dfef2901ed6af",
+      "raw_sha256_matches_tracked": false
+    }
+  ],
+  "mapping": {
+    "repository_file": "data/reference/weather_zone_lookup.csv",
+    "lookup_sha256": "f2dba1dd7c4ab6b08c2ebc33d85e2ee90dc98d9483f2732f208574ef8f881ec5",
+    "matches_verified_2025_zone_to_grid": true
+  },
+  "method": "Temperature and wind use pickup-hour start; precipitation, rain and snowfall use accumulation available at the next UTC timestamp.",
+  "units": {
+    "temperature_2m": "°C",
+    "precipitation": "mm",
+    "rain": "mm",
+    "snowfall": "cm",
+    "wind_speed_10m": "km/h"
+  },
+  "grid_hours": 52408,
+  "monthly_grid_hours": {
+    "2026-01": 5952,
+    "2026-02": 5376,
+    "2026-03": 5944,
+    "2026-04": 5760,
+    "2026-05": 5952,
+    "2026-06": 5760,
+    "2026-07": 5952,
+    "2026-08": 5952,
+    "2026-09": 5760
+  },
+  "grid_hour_weather_classes": {
+    "dry": 43851,
+    "other_precipitation": 803,
+    "rain": 7754
+  },
+  "reference_january_2026": {
+    "grid_hours_compared_with_earlier_provisional_pilot": 5952,
+    "different_observations": {
+      "temperature_2m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "wind_speed_10m": 0
+    }
+  },
+  "zone_hour": {
+    "file": "weather_zone_hour_2026_01_to_09.parquet",
+    "sha256": "71a813bd8f19ae78fdd128e7043a37b5666f6baa52ea9dc4ba821882d3c76b7c",
+    "zone_hours": 1716362,
+    "zones": 262,
+    "hours_per_zone": 6551,
+    "zone_hour_duplicates": 0,
+    "missing_measurements": {
+      "temperature_2m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "wind_speed_10m": 0
+    },
+    "nonfinite_measurements": {
+      "temperature_2m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "wind_speed_10m": 0
+    },
+    "utc_start": "2026-01-01T05:00:00+00:00",
+    "utc_end_inclusive": "2026-10-01T03:00:00+00:00",
+    "local_start": "2026-01-01T00:00:00",
+    "local_end_inclusive": "2026-09-30T23:00:00",
+    "only_missing_local_wall_clock_hour": "2026-03-08T02:00:00",
+    "monthly_zone_hours": {
+      "2026-01": 194928,
+      "2026-02": 176064,
+      "2026-03": 194666,
+      "2026-04": 188640,
+      "2026-05": 194928,
+      "2026-06": 188640,
+      "2026-07": 194928,
+      "2026-08": 194928,
+      "2026-09": 188640
+    },
+    "parquet_readback_validated": true,
+    "stored_order": [
+      "weather_grid_id",
+      "pickup_hour",
+      "zone_id"
+    ]
+  },
+  "warehouse_trial": {
+    "type": "local rollback-only transaction",
+    "baseline_grid_hours": 70064,
+    "added": {
+      "status": "loaded",
+      "source_zone_hours": 1716362,
+      "grid_hours": 52408,
+      "zones": 262
+    },
+    "grid_hours_during_trial": 122472,
+    "grid_hours_after_rollback": 70064,
+    "cases_passed": 18,
+    "cases": [
+      {
+        "source_month": "2026-01",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 13,
+        "trip_count": 71250,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-01",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 13,
+        "trip_count": 688,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-02",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 84,
+        "weather_observed_hours": 84,
+        "eligible_hours": 7,
+        "trip_count": 28085,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-02",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 84,
+        "weather_observed_hours": 84,
+        "eligible_hours": 7,
+        "trip_count": 339,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-03",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 21,
+        "trip_count": 149450,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-03",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 21,
+        "trip_count": 1496,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-04",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 90,
+        "weather_observed_hours": 90,
+        "eligible_hours": 11,
+        "trip_count": 49881,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-04",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 90,
+        "weather_observed_hours": 90,
+        "eligible_hours": 11,
+        "trip_count": 533,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-05",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 17,
+        "trip_count": 117307,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-05",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 17,
+        "trip_count": 1381,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-06",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 90,
+        "weather_observed_hours": 90,
+        "eligible_hours": 16,
+        "trip_count": 97472,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-06",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 90,
+        "weather_observed_hours": 90,
+        "eligible_hours": 16,
+        "trip_count": 1194,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-07",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 33,
+        "trip_count": 148425,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-07",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 33,
+        "trip_count": 1863,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-08",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 29,
+        "trip_count": 176780,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-08",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 93,
+        "weather_observed_hours": 93,
+        "eligible_hours": 29,
+        "trip_count": 2155,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-09",
+        "service": "yellow",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 90,
+        "weather_observed_hours": 90,
+        "eligible_hours": 21,
+        "trip_count": 117600,
+        "weather_zone_hours_complete": true
+      },
+      {
+        "source_month": "2026-09",
+        "service": "green",
+        "weather": "rain",
+        "local_hours": [
+          17,
+          18,
+          19
+        ],
+        "status": "ok",
+        "requested_hours": 90,
+        "weather_observed_hours": 90,
+        "eligible_hours": 21,
+        "trip_count": 1356,
+        "weather_zone_hours_complete": true
+      }
+    ]
+  }
+}

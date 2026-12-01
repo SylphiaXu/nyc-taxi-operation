@@ -18,6 +18,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 import pandas as pd
 
+NYC_TZ = 'America/New_York'
 WEATHER_NUMERIC = ['temperature_2m', 'precipitation', 'rain', 'snowfall', 'wind_speed_10m']
 NEEDED_WEATHER = ['weather_grid_id', 'pickup_hour', 'time_utc', 'precipitation_window_end_utc',
                   'is_dst_ambiguous_hour', 'is_rainy', 'is_dry', 'weather_class'] + WEATHER_NUMERIC
@@ -60,7 +61,7 @@ def load_and_validate(weather_path: str | Path, lookup_path: str | Path,
     assert w['pickup_hour'].dt.minute.eq(0).all() and w['pickup_hour'].dt.second.eq(0).all()
     assert w['time_utc'].dt.minute.eq(0).all() and w['time_utc'].dt.second.eq(0).all()
     assert (w['time_utc'] + pd.Timedelta(hours=1)).eq(w['precipitation_window_end_utc']).all(), 'Precipitation hour misaligned'
-    local_from_utc = w['time_utc'].dt.tz_convert('America/New_York').dt.tz_localize(None)
+    local_from_utc = w['time_utc'].dt.tz_convert(NYC_TZ).dt.tz_localize(None)
     assert local_from_utc.eq(w['pickup_hour']).all(), 'UTC -> America/New_York hour mismatch'
     assert w['is_rainy'].eq(w['rain'] > 0).all()
     assert w['is_dry'].eq(w['precipitation'] == 0).all()
@@ -72,8 +73,11 @@ def load_and_validate(weather_path: str | Path, lookup_path: str | Path,
         ts = part['time_utc'].sort_values()
         assert ts.diff().iloc[1:].eq(pd.Timedelta(hours=1)).all(), f'Noncontinuous UTC sequence in {grid}'
 
-    amb = w.loc[w['is_dst_ambiguous_hour']]
-    assert amb['pickup_hour'].dt.strftime('%Y-%m-%d %H:%M').eq('2025-11-02 01:00').all() or amb.empty, 'Unexpected ambiguous hour'
+    ambiguous = w['pickup_hour'].dt.tz_localize(
+        NYC_TZ, ambiguous='NaT', nonexistent='shift_forward'
+    ).isna()
+    assert ambiguous.eq(w['is_dst_ambiguous_hour']).all(), 'Incorrect ambiguous-hour flags'
+    ambiguous_hours = sorted(w.loc[ambiguous, 'pickup_hour'].dt.strftime('%Y-%m-%d %H:%M').unique())
     assert w.loc[~w['is_dst_ambiguous_hour']].duplicated(['weather_grid_id','pickup_hour']).sum() == 0, 'Local duplicate after DST exclusion'
 
     sha = hashlib.file_digest(open(weather_path,'rb'), 'sha256').hexdigest()
@@ -96,7 +100,8 @@ def load_and_validate(weather_path: str | Path, lookup_path: str | Path,
             'duplicate_grid_utc': int(w.duplicated(['weather_grid_id','time_utc']).sum()),
             'duplicate_grid_local_before_dst_exclusion': int(w.duplicated(['weather_grid_id','pickup_hour']).sum()),
             'dst_ambiguous_grid_rows_excluded': int(w['is_dst_ambiguous_hour'].sum()),
-            'dst_hour_local': '2025-11-02 01:00',
+            'dst_hour_local': ambiguous_hours[0] if len(ambiguous_hours) == 1 else None,
+            'dst_ambiguous_hours_local': ambiguous_hours,
             'classes_grid_hours': {str(k):int(v) for k,v in w['weather_class'].value_counts().items()},
             'grids_row_counts': {str(k):int(v) for k,v in w['weather_grid_id'].value_counts().items()},
             'units': {'temperature_2m':'C','precipitation':'mm','rain':'mm','snowfall':'cm','wind_speed_10m':'km/h'},
@@ -186,8 +191,8 @@ def merge_trips_to_zone_weather(trips:pd.DataFrame, weather_zone_hour:pd.DataFra
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description='Build DST-safe 2025 NYC taxi zone-hour weather data')
-    ap.add_argument('--weather', required=True, help='2025 ERA5 hourly weather CSV')
+    ap = argparse.ArgumentParser(description='Build DST-safe NYC taxi zone-hour weather data')
+    ap.add_argument('--weather', required=True, help='ERA5 hourly weather CSV')
     ap.add_argument('--lookup', required=True, help='NYC Taxi Zone Weather Lookup CSV')
     ap.add_argument('--provenance', default=None, help='Optional source provenance JSON for SHA-256 verification')
     ap.add_argument('--outdir', default='output', help='Output directory')
