@@ -27,7 +27,11 @@ BASELINES = {
 
 # Generate real clocks from loaded sources, with the same local-time, calendar and
 # ambiguous fall-back exclusions as dashboard_rollups. Each cell is one NYC pickup
-# zone by real hour and taxi service. Missing facts in eligible cells are true zeros.
+# zone by real hour and taxi service. Aggregate the shared weather-grid clocks
+# before joining back to individual zones to retain zero-pickup cells. The blank
+# grid key keeps unmapped zones in the requested (but unobserved) denominator.
+# Materialize date-filtered facts so the planner can join instead of probing the
+# fact index once for every possible zone-service-hour.
 MATCHED_ZONE_SQL = """
 WITH loaded_hours AS (
     SELECT s.source_file, s.service_type, g.hour_start_utc,
@@ -52,14 +56,16 @@ WITH loaded_hours AS (
       AND (%(days)s::text[] IS NULL OR c.day_type = ANY(%(days)s::text[]))
       AND (%(weekdays)s::integer[] IS NULL OR c.weekday_number = ANY(%(weekdays)s::integer[]))
 ), zones AS (
-    SELECT z.zone_id, z.zone_name, z.borough, m.weather_grid_id
+    SELECT z.zone_id, z.zone_name, z.borough, coalesce(m.weather_grid_id, '') AS weather_grid_id
     FROM taxi.dim_zone z
     LEFT JOIN taxi.zone_weather_map m USING (zone_id)
     WHERE (NOT %(nyc_only)s OR z.is_nyc)
       AND (%(zones)s::integer[] IS NULL OR z.zone_id = ANY(%(zones)s::integer[]))
       AND (%(boroughs)s::text[] IS NULL OR z.borough = ANY(%(boroughs)s::text[]))
+), grids AS (
+    SELECT DISTINCT weather_grid_id FROM zones
 ), weather_cells AS (
-    SELECT z.zone_id, z.zone_name, z.borough, h.source_file, h.service_type,
+    SELECT g.weather_grid_id, h.source_file, h.service_type,
            h.hour_start_utc, h.local_month, h.pickup_hour, h.day_type,
            w.hour_start_utc IS NOT NULL AS observed,
            w.temperature_2m, w.wind_speed_10m, w.rain,
@@ -72,9 +78,9 @@ WITH loaded_hours AS (
                WHEN w.precipitation > 0 THEN 'other_precipitation'
            END AS category,
            w.snowfall = 0 AS no_snow
-    FROM hours h CROSS JOIN zones z
+    FROM hours h CROSS JOIN grids g
     LEFT JOIN taxi.weather_hour w
-      ON w.weather_grid_id = z.weather_grid_id AND w.hour_start_utc = h.hour_start_utc
+      ON w.weather_grid_id = g.weather_grid_id AND w.hour_start_utc = h.hour_start_utc
 ), cohorts AS (
     SELECT w.*,
            CASE
@@ -92,12 +98,27 @@ WITH loaded_hours AS (
                ) THEN 'baseline'
            END AS cohort
     FROM weather_cells w
-), strata AS (
-    SELECT w.zone_id, w.zone_name, w.borough, w.service_type, w.local_month, w.pickup_hour, w.day_type,
+), grid_strata AS (
+    SELECT weather_grid_id, service_type, local_month, pickup_hour, day_type,
            count(*) AS requested_zone_service_hours,
            count(*) FILTER (WHERE w.observed) AS observed_zone_service_hours,
            count(*) FILTER (WHERE w.cohort = 'target') AS target_hours,
-           count(*) FILTER (WHERE w.cohort = 'baseline') AS baseline_hours,
+           count(*) FILTER (WHERE w.cohort = 'baseline') AS baseline_hours
+    FROM cohorts w
+    GROUP BY weather_grid_id, service_type, local_month, pickup_hour, day_type
+), selected_facts AS MATERIALIZED (
+    SELECT f.source_file, f.zone_id, f.hour_start_utc, f.trip_count,
+           f.fare_trip_count, f.fare_amount_sum, f.duration_trip_count, f.duration_minutes_sum
+    FROM taxi.fact_zone_hour f
+    JOIN zones z USING (zone_id)
+    JOIN taxi.source_batch s USING (source_file)
+    WHERE s.service_type = ANY(%(services)s::text[])
+      AND f.hour_start_utc >= (%(start)s::date::timestamp AT TIME ZONE 'America/New_York')
+      AND f.hour_start_utc < ((%(end)s::date + 1)::timestamp AT TIME ZONE 'America/New_York')
+      AND extract(hour FROM f.hour_start_utc AT TIME ZONE 'America/New_York')::integer
+          = ANY(%(hours)s::integer[])
+), fact_strata AS (
+    SELECT z.zone_id, w.service_type, w.local_month, w.pickup_hour, w.day_type,
            coalesce(sum(f.trip_count) FILTER (WHERE w.cohort = 'target'), 0) AS target_pickups,
            coalesce(sum(f.trip_count) FILTER (WHERE w.cohort = 'baseline'), 0) AS baseline_pickups,
            coalesce(sum(f.fare_trip_count) FILTER (WHERE w.cohort = 'target'), 0) AS target_fare_count,
@@ -108,11 +129,28 @@ WITH loaded_hours AS (
            coalesce(sum(f.duration_trip_count) FILTER (WHERE w.cohort = 'baseline'), 0) AS baseline_duration_count,
            coalesce(sum(f.duration_minutes_sum) FILTER (WHERE w.cohort = 'target'), 0) AS target_duration_sum,
            coalesce(sum(f.duration_minutes_sum) FILTER (WHERE w.cohort = 'baseline'), 0) AS baseline_duration_sum
-    FROM cohorts w
-    LEFT JOIN taxi.fact_zone_hour f
-      ON f.source_file = w.source_file AND f.zone_id = w.zone_id AND f.hour_start_utc = w.hour_start_utc
-     AND w.cohort IS NOT NULL
-    GROUP BY w.zone_id, w.zone_name, w.borough, w.service_type, w.local_month, w.pickup_hour, w.day_type
+    FROM selected_facts f
+    JOIN zones z USING (zone_id)
+    JOIN cohorts w ON w.weather_grid_id = z.weather_grid_id
+                  AND w.source_file = f.source_file AND w.hour_start_utc = f.hour_start_utc
+    WHERE w.cohort IS NOT NULL
+    GROUP BY z.zone_id, w.service_type, w.local_month, w.pickup_hour, w.day_type
+), strata AS (
+    SELECT z.zone_id, z.zone_name, z.borough, g.requested_zone_service_hours,
+           g.observed_zone_service_hours, g.target_hours, g.baseline_hours,
+           coalesce(f.target_pickups, 0) AS target_pickups,
+           coalesce(f.baseline_pickups, 0) AS baseline_pickups,
+           coalesce(f.target_fare_count, 0) AS target_fare_count,
+           coalesce(f.baseline_fare_count, 0) AS baseline_fare_count,
+           coalesce(f.target_fare_sum, 0) AS target_fare_sum,
+           coalesce(f.baseline_fare_sum, 0) AS baseline_fare_sum,
+           coalesce(f.target_duration_count, 0) AS target_duration_count,
+           coalesce(f.baseline_duration_count, 0) AS baseline_duration_count,
+           coalesce(f.target_duration_sum, 0) AS target_duration_sum,
+           coalesce(f.baseline_duration_sum, 0) AS baseline_duration_sum
+    FROM zones z JOIN grid_strata g USING (weather_grid_id)
+    LEFT JOIN fact_strata f ON f.zone_id = z.zone_id AND f.service_type = g.service_type
+        AND f.local_month = g.local_month AND f.pickup_hour = g.pickup_hour AND f.day_type = g.day_type
 ), paired AS (
     SELECT *,
            target_hours > 0 AND baseline_hours > 0 AS pickup_match,
