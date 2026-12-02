@@ -52,6 +52,13 @@ The dashboard service returns a consistent zone table, summary, hourly profile, 
 and historical hints for one filter selection. The WGS84 boundaries join the zone table
 by integer `zone_id`. The Streamlit page is C’s interface work.
 
+## C: Weather, pickup activity and fares
+
+The Streamlit weather tab compares rain intensity, snowfall, dry temperature and
+wind conditions with matched reference hours. It uses A’s calendar and B’s
+pickup zones to map changes in recorded pickups, valid base fares and in-taxi
+duration. [Methods, dashboard and analysis notebook](docs/WEATHER_IMPACT.md)
+
 ## Current scope and status
 
 This repository imports the team's existing Drive work and adds a shared integration

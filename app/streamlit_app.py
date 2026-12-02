@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from app.charts import hourly_chart, weather_fare_chart, zone_map
+from app.weather_impact import render_weather_impact
 from src.services.dashboard import get_dashboard_data
 
 
@@ -182,7 +183,9 @@ def render_dashboard(result, filters, geometry):
         else:
             st.info("当前筛选下没有可显示的时段数据。")
     with weather_tab:
-        render_weather(result, filters)
+        render_weather_impact(filters, geometry)
+        with st.expander("Quick unadjusted base-fare comparison"):
+            render_weather(result, filters)
     if result.get("insights"):
         with st.expander("历史提示"):
             for insight in result["insights"]:
