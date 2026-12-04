@@ -13,6 +13,7 @@ from src.services.dashboard import get_dashboard_data
 
 
 ZONE_FILE = Path(__file__).resolve().parents[1] / "data/reference/taxi_zones.geojson"
+PICKUP_MAP_HOVER = Path(__file__).with_name("pickup_map_hover.html")
 WEATHER = {
     "all": "全部天气",
     "dry": "无降水",
@@ -167,7 +168,9 @@ def render_dashboard(result, filters, geometry):
     with zone_tab:
         rows = result["zone_table"]
         if rows and summary["eligible_hours"]:
-            st.plotly_chart(zone_map(rows, geometry), width="stretch")
+            with st.container(key="pickup-zone-map", gap=None):
+                st.plotly_chart(zone_map(rows, geometry), width="stretch")
+                st.html(PICKUP_MAP_HOVER, unsafe_allow_javascript=True)
             download_results(rows, filters)
             with st.expander("查看分区明细"):
                 st.dataframe(

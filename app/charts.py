@@ -70,7 +70,7 @@ def zone_map(zone_table, geojson):
             showscale=False,
             customdata=labels,
             marker=dict(line=dict(color="#bac5cc", width=0.7)),
-            hovertemplate="<b>%{customdata[0]}</b><br>%{customdata[1]}<br>%{customdata[2]}<extra></extra>",
+            hoverinfo="none",
         ))
     if observed:
         rates = [rows[zone_id]["avg_trips_per_hour"] for zone_id in observed]
@@ -91,15 +91,15 @@ def zone_map(zone_table, geojson):
             zmin=0,
             zmax=max(rates) or 1,
             colorscale=[(0, "#e0f3ef"), (0.45, "#55aca0"), (1, "#075869")],
-            colorbar=dict(title=dict(text="Pickups per<br>eligible hour"), thickness=10, len=0.67),
+            colorbar=dict(
+                title=dict(text="Pickups per<br>eligible hour", font=dict(size=18)),
+                tickfont=dict(size=16),
+                thickness=13,
+                len=0.67,
+            ),
             customdata=labels,
             marker=dict(line=dict(color="#f8fbfa", width=0.7)),
-            hovertemplate=(
-                "<b>%{customdata[0]}</b><br>%{customdata[1]}"
-                "<br>%{z:,.2f} pickups per eligible hour"
-                "<br>%{customdata[2]:,.0f} pickups · %{customdata[3]:,.0f} eligible hours"
-                "<br>%{customdata[4]:,.0f} valid base fares<extra></extra>"
-            ),
+            hoverinfo="none",
         ))
     _layout(figure, 430)
     figure.update_layout(

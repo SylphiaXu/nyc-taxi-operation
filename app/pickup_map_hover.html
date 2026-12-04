@@ -1,0 +1,193 @@
+<style>
+  .st-key-pickup-zone-map .js-plotly-plot {
+    position: relative;
+  }
+
+  .pickup-zone-hover-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .pickup-zone-hover-shape path {
+    fill-rule: evenodd;
+    stroke: #172d45;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 2px 3px #172d4559);
+  }
+
+  .pickup-zone-tooltip {
+    position: absolute;
+    z-index: 4;
+    box-sizing: border-box;
+    width: max-content;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #172d45;
+    color: white;
+    font: 18px / 1.35 Arial, sans-serif;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    visibility: hidden;
+  }
+</style>
+<script>
+  (() => {
+    const root = document.querySelector(".st-key-pickup-zone-map");
+    if (!root || root.dataset.zoneHoverObserver) return;
+    root.dataset.zoneHoverObserver = "true";
+
+    const mounted = new WeakSet();
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const enlargement = 2.1;
+    const gap = 16;
+    const padding = 8;
+    const preferredWidth = 280;
+    const minimumSideWidth = 176;
+    const rates = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const counts = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    const count = (value) => value == null ? "—" : counts.format(value);
+
+    function setTooltipText(tooltip, trace, index) {
+      const [name, borough, trips, hours, fares] = trace.customdata[index];
+      const lines = trace.showscale === false ? [borough, trips] : [
+        borough,
+        `${rates.format(trace.z[index])} pickups per eligible hour`,
+        `${count(trips)} pickups · ${count(hours)} eligible hours`,
+        `${count(fares)} valid base fares`,
+      ];
+      const heading = document.createElement("strong");
+      heading.textContent = name;
+      tooltip.replaceChildren(heading);
+      for (const line of lines) {
+        const row = document.createElement("div");
+        row.textContent = line;
+        tooltip.append(row);
+      }
+    }
+
+    function placeTooltip(tooltip, plotBox, mapBox, shapeBox) {
+      const left = Math.max(0, plotBox.left) + padding;
+      const right = Math.min(document.documentElement.clientWidth, plotBox.right) - padding;
+      const top = Math.max(0, plotBox.top) + padding;
+      const bottom = Math.min(document.documentElement.clientHeight, plotBox.bottom) - padding;
+      const rightOfShape = Math.min(shapeBox.right, mapBox.right) + gap;
+      const leftOfShape = Math.max(shapeBox.left, mapBox.left) - gap;
+      const belowShape = Math.min(shapeBox.bottom, mapBox.bottom) + gap;
+      const aboveShape = Math.max(shapeBox.top, mapBox.top) - gap;
+      const rightSpace = right - rightOfShape;
+      const leftSpace = leftOfShape - left;
+      const fitsRight = rightSpace >= minimumSideWidth;
+      const fitsLeft = leftSpace >= minimumSideWidth;
+      const availableWidth = fitsRight ? rightSpace : fitsLeft ? leftSpace : right - left;
+      tooltip.style.maxWidth = `${Math.min(preferredWidth, availableWidth)}px`;
+
+      const { width, height } = tooltip.getBoundingClientRect();
+      const centerY = (shapeBox.top + shapeBox.bottom - height) / 2;
+      let x;
+      let y;
+      if (fitsRight || fitsLeft) {
+        x = fitsRight ? rightOfShape : leftOfShape - width;
+        y = Math.max(top, Math.min(centerY, bottom - height));
+      } else {
+        x = Math.max(left, Math.min(rightOfShape, right - width));
+        y = bottom - belowShape >= height || aboveShape - height < top
+          ? belowShape
+          : aboveShape - height;
+      }
+      tooltip.style.left = `${x - plotBox.left}px`;
+      tooltip.style.top = `${y - plotBox.top}px`;
+      tooltip.style.visibility = "visible";
+    }
+
+    function attachZoneHover() {
+      const plot = root.querySelector(".js-plotly-plot");
+      // Project the shape into the same MapLibre viewport that Plotly uses.
+      const map = plot?._fullLayout?.map?._subplot?.map;
+      if (!map || mounted.has(map)) return;
+      mounted.add(map);
+
+      const overlay = document.createElementNS(svgNamespace, "svg");
+      const shape = document.createElementNS(svgNamespace, "path");
+      overlay.classList.add("pickup-zone-hover-shape");
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.append(shape);
+      const mapContainer = map.getContainer();
+      mapContainer.append(overlay);
+      const tooltip = document.createElement("div");
+      tooltip.className = "pickup-zone-tooltip";
+      tooltip.setAttribute("role", "tooltip");
+      plot.append(tooltip);
+
+      let activeZone = null;
+
+      function hideZone() {
+        activeZone = null;
+        overlay.style.visibility = "hidden";
+        tooltip.style.visibility = "hidden";
+      }
+
+      map.on("mousemove", ({ point, originalEvent }) => {
+        if (originalEvent.buttons || map.isMoving()) {
+          hideZone();
+          return;
+        }
+
+        // Plotly's fill layer carries the original zone ID and its color.
+        const hovered = map.queryRenderedFeatures(point).find(
+          ({ layer, properties }) => layer.type === "fill" && properties.fc,
+        );
+        if (!hovered) {
+          hideZone();
+          return;
+        }
+        const zone = Number(hovered.id);
+        if (zone === activeZone) return;
+
+        // Use the complete GeoJSON geometry rather than the tile-clipped hit area.
+        const trace = plot.data.find(({ locations }) => locations.includes(zone));
+        const feature = trace?.geojson.features.find(
+          ({ properties }) => Number(properties.zone_id) === zone,
+        );
+        if (!feature) {
+          hideZone();
+          return;
+        }
+        const { type, coordinates } = feature.geometry;
+        const rings = type === "Polygon" ? coordinates : coordinates.flat();
+        const path = rings.map((ring) => {
+          const points = ring.map((coordinate) => {
+            const { x, y } = map.project(coordinate);
+            return `${x.toFixed(2)},${y.toFixed(2)}`;
+          });
+          return `M${points.join("L")}Z`;
+        }).join("");
+
+        shape.setAttribute("d", path);
+        shape.setAttribute("fill", hovered.properties.fc);
+        const bounds = shape.getBBox();
+        const x = bounds.x + bounds.width / 2;
+        const y = bounds.y + bounds.height / 2;
+        shape.setAttribute("transform", `translate(${x} ${y}) scale(${enlargement}) translate(${-x} ${-y})`);
+        overlay.style.visibility = "visible";
+        setTooltipText(tooltip, trace, trace.locations.indexOf(zone));
+        placeTooltip(
+          tooltip, plot.getBoundingClientRect(), mapContainer.getBoundingClientRect(), shape.getBoundingClientRect(),
+        );
+        activeZone = zone;
+      });
+
+      map.getCanvasContainer().addEventListener("mouseleave", hideZone);
+      map.on("movestart", hideZone);
+      map.on("resize", hideZone);
+    }
+
+    new MutationObserver(attachZoneHover).observe(root, { childList: true, subtree: true });
+    attachZoneHover();
+  })();
+</script>
