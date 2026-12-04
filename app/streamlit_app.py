@@ -7,7 +7,9 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from app.charts import hourly_chart, weather_fare_chart, zone_map
+from app.charts import weather_fare_chart, zone_map
+from app.homepage import render_homepage
+from app.time_analysis import render_time_analysis
 from app.weather_impact import render_weather_impact
 from src.services.dashboard import get_dashboard_data
 
@@ -52,7 +54,7 @@ def filters_sidebar(zones):
     with st.sidebar.form("dashboard_filters"):
         st.header("筛选")
         dates = st.date_input(
-            "上车日期", value=(date(2025, 1, 1), date(2025, 1, 31)),
+            "上车日期", value=(date(2025, 1, 1), date(2025, 1, 31)), key="dashboard_pickup_dates",
             format="YYYY-MM-DD",
         )
         taxi = st.selectbox("车型", list(SERVICE), format_func=SERVICE.get)
@@ -70,6 +72,11 @@ def filters_sidebar(zones):
             format_func=lambda x: WEATHER[x] if x else "无对照",
         )
         submitted = st.form_submit_button("应用筛选", type="primary", width="stretch")
+
+    if submitted:
+        st.session_state.pop("time_date_proposed", None)
+    if st.session_state.get("time_date_proposed"):
+        st.sidebar.caption("Date selected from Time Analysis. Select Apply filters to update the dashboard.")
 
     if not isinstance(dates, (tuple, list)) or len(dates) != 2 or start >= end:
         return submitted, None
@@ -164,7 +171,9 @@ def render_dashboard(result, filters, geometry):
         st.warning(f"当前只有 {summary['trip_count']} 条接客记录，请结合样本量解读。")
 
     render_metrics(summary)
-    zone_tab, time_tab, weather_tab = st.tabs(["上车分区", "时段变化", "天气与收费"])
+    zone_tab, time_tab, weather_tab = st.tabs(
+        ["上车分区", "Time Analysis", "天气与收费"], key="dashboard_panel", on_change="rerun",
+    )
     with zone_tab:
         rows = result["zone_table"]
         if rows and summary["eligible_hours"]:
@@ -180,11 +189,9 @@ def render_dashboard(result, filters, geometry):
                 )
         else:
             st.info("当前筛选下没有可显示的分区数据。")
-    with time_tab:
-        if result["hourly_profile"] and summary["eligible_hours"]:
-            st.plotly_chart(hourly_chart(result["hourly_profile"]), width="stretch")
-        else:
-            st.info("当前筛选下没有可显示的时段数据。")
+    if time_tab.open:
+        with time_tab:
+            render_time_analysis(filters, meta["coverage"])
     with weather_tab:
         render_weather_impact(filters, geometry)
         with st.expander("Quick unadjusted base-fare comparison"):
@@ -197,8 +204,7 @@ def render_dashboard(result, filters, geometry):
                 st.caption(insight["scope_label"])
 
 
-def main():
-    st.set_page_config(page_title="纽约出租车运营分析", layout="wide")
+def render_dashboard_page():
     st.title("纽约出租车运营分析")
     st.caption("纽约本地上车时间 · 五区 · NYC TLC 历史行程")
     geometry, zones = load_zones()
@@ -212,6 +218,17 @@ def main():
     if "dashboard" in st.session_state:
         active_filters, result = st.session_state.dashboard
         render_dashboard(result, active_filters, geometry)
+
+
+def main():
+    st.set_page_config(layout="wide")
+    st.navigation(
+        [
+            st.Page(render_homepage, title="Home", default=True),
+            st.Page(render_dashboard_page, title="NYC Taxi Operations", url_path="dashboard"),
+        ],
+        position="top",
+    ).run()
 
 
 if __name__ == "__main__":

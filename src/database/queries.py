@@ -46,8 +46,8 @@ def _coverage(conn,start,end,services):
     return services
 
 
-# Both interfaces use the same date, DST, location, fare, and weather rules.
-ZONE_HOUR_BASE = '''WITH coverage AS (
+# All rollups use the same date, DST and location rules.
+ZONE_HOUR_GRID = '''WITH coverage AS (
       SELECT s.source_file,s.service_type,g.hour_start_utc,
         g.hour_start_utc AT TIME ZONE 'America/New_York' local_hour,
         count(*) OVER(PARTITION BY s.source_file,g.hour_start_utc AT TIME ZONE 'America/New_York') local_occurrences
@@ -61,7 +61,13 @@ ZONE_HOUR_BASE = '''WITH coverage AS (
         AND extract(hour FROM h.local_hour)::integer=ANY(%(hours)s::integer[])
         AND (%(days)s::text[] IS NULL OR c.day_type=ANY(%(days)s::text[]))
         AND (%(weekdays)s::integer[] IS NULL OR c.weekday_number=ANY(%(weekdays)s::integer[]))
-    ), base AS (
+    )'''
+
+ZONE_SELECTION = '''(NOT %(nyc)s OR z.is_nyc)
+        AND (%(zones)s::integer[] IS NULL OR z.zone_id=ANY(%(zones)s::integer[]))
+        AND (%(boroughs)s::text[] IS NULL OR z.borough=ANY(%(boroughs)s::text[]))'''
+
+ZONE_HOUR_BASE = ZONE_HOUR_GRID + ''', base AS (
       SELECT z.zone_id,z.zone_name,z.borough,h.hour_start_utc,
         extract(hour FROM h.local_hour)::integer pickup_hour,
         f.trip_count,f.duration_trip_count,f.duration_minutes_sum,
@@ -72,10 +78,7 @@ ZONE_HOUR_BASE = '''WITH coverage AS (
       LEFT JOIN taxi.fact_zone_hour f ON f.source_file=h.source_file AND f.zone_id=z.zone_id AND f.hour_start_utc=h.hour_start_utc
       LEFT JOIN taxi.zone_weather_map m ON m.zone_id=z.zone_id
       LEFT JOIN taxi.weather_hour w ON w.weather_grid_id=m.weather_grid_id AND w.hour_start_utc=h.hour_start_utc
-      WHERE (NOT %(nyc)s OR z.is_nyc)
-        AND (%(zones)s::integer[] IS NULL OR z.zone_id=ANY(%(zones)s::integer[]))
-        AND (%(boroughs)s::text[] IS NULL OR z.borough=ANY(%(boroughs)s::text[]))
-    )'''
+      WHERE ''' + ZONE_SELECTION + ')'
 
 ZONE_HOUR_TOTALS = '''count(DISTINCT hour_start_utc) requested_hours,
         count(DISTINCT hour_start_utc) FILTER(WHERE weather_observed) weather_observed_hours,
@@ -156,6 +159,58 @@ def dashboard_rollups(conn, *, start_date, end_date, services, hours, zone_ids,
     ) SELECT *,''' + ZONE_HOUR_RATES + '''
       FROM totals ORDER BY level, pickup_hour, trip_count DESC, zone_id'''
     return _frame(conn.execute(query, params))
+
+
+def time_rollups(conn, *, start_date, end_date, services, hours, zone_ids,
+                 day_types, weekdays, boroughs, weather_class, nyc_only):
+    """Return pickup and duration totals for each requested real clock hour."""
+    services = _coverage(conn, start_date, end_date, services)
+    params = {
+        "start": start_date, "end": end_date, "services": services, "hours": hours,
+        "zones": zone_ids, "days": day_types, "weekdays": weekdays,
+        "boroughs": boroughs, "classes": None if weather_class == "all" else [weather_class],
+        "nyc": nyc_only,
+    }
+    # Exposure depends on distinct weather grids, including the unmapped
+    # bucket. Aggregate recorded facts separately from zero-trip clock hours.
+    query = ZONE_HOUR_GRID + ''', selected_zones AS (
+      SELECT z.zone_id, m.weather_grid_id
+      FROM taxi.dim_zone z LEFT JOIN taxi.zone_weather_map m USING (zone_id)
+      WHERE ''' + ZONE_SELECTION + '''
+    ), grids AS (
+      SELECT DISTINCT weather_grid_id FROM selected_zones
+    ), exposure AS (
+      SELECT h.hour_start_utc, h.local_hour,
+        coalesce(bool_or(%(classes)s::text[] IS NULL OR
+          w.weather_class=ANY(%(classes)s::text[])), false)::integer AS eligible_hours,
+        bool_or(w.hour_start_utc IS NOT NULL)::integer AS weather_observed_hours,
+        bool_and(w.hour_start_utc IS NOT NULL) AS weather_zone_hours_complete
+      FROM (SELECT DISTINCT hour_start_utc, local_hour FROM hours) h
+      CROSS JOIN grids g
+      LEFT JOIN taxi.weather_hour w
+        ON w.hour_start_utc=h.hour_start_utc AND w.weather_grid_id=g.weather_grid_id
+      GROUP BY h.hour_start_utc, h.local_hour
+    ), trips AS (
+      SELECT h.hour_start_utc,
+        sum(f.trip_count)::bigint AS trip_count,
+        sum(f.duration_trip_count)::bigint AS duration_trip_count,
+        sum(f.duration_minutes_sum) AS duration_minutes_sum
+      FROM hours h JOIN taxi.fact_zone_hour f USING (source_file, hour_start_utc)
+      JOIN selected_zones z USING (zone_id)
+      LEFT JOIN taxi.weather_hour w
+        ON w.hour_start_utc=h.hour_start_utc AND w.weather_grid_id=z.weather_grid_id
+      WHERE %(classes)s::text[] IS NULL OR w.weather_class=ANY(%(classes)s::text[])
+      GROUP BY h.hour_start_utc
+    )
+    SELECT local_hour::date AS pickup_date, extract(hour FROM local_hour)::integer AS pickup_hour,
+      1 AS requested_hours, eligible_hours,
+      coalesce(trip_count, 0) AS trip_count,
+      coalesce(duration_trip_count, 0) AS duration_trip_count,
+      coalesce(duration_minutes_sum, 0.0) AS duration_minutes_sum,
+      weather_observed_hours, weather_zone_hours_complete
+    FROM exposure LEFT JOIN trips USING (hour_start_utc)
+    ORDER BY exposure.hour_start_utc'''
+    return conn.execute(query, params).fetchall()
 
 
 def city_time_profile(conn,*,year=2025):
