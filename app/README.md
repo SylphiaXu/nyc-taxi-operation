@@ -16,6 +16,10 @@ python -m streamlit run app/streamlit_app.py
 
 应用读取数据库中实际加载的行程和天气范围。当前 A/B 验证备份提供 2025 全年天气及截至 2026 年 9 月的行程。选择缺少天气的范围时可查看全部天气下的行程，限定天气类别时页面会提示覆盖情况。可在侧栏选择当前天气和对照天气，查看两组平均基础车费和有效样本数。
 
+## Weather impact
+
+Open **天气与收费**, choose **2025 Yellow taxi review example** or **Use dashboard filters**, and click **Run weather comparison**. The zone map, borough-to-zone treemap, ranked bars and CSV use the same matched estimates. Switch the outcome to compare recorded pickup rates, mean base fares or time in the taxi. [Weather impact methods and reproduction](../docs/WEATHER_IMPACT.md)
+
 ## 2026 月档试跑
 
 独立入口支持 2025 和 2026 月档。用对应月份的已核验天气 Parquet 做查询。以下命令只输出收费和天气质量报告，附加 `--write-parquet` 时也保存行程级结果。

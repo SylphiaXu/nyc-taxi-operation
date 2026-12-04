@@ -8,9 +8,8 @@ Add the spatial, weather/fare and joint-analysis notebooks here as work progress
 | Notebook | Owner | Focus |
 |---|---|---|
 | 01_time_analysis.ipynb | A | Peak timing, calendar patterns, holiday comparisons |
-| 02_spatial_analysis.ipynb (to add) | B | Pickup zones, destinations, OD patterns |
-| 03_weather_fare_analysis.ipynb (to add) | C | Weather associations, fare distributions and quality |
-| 04_joint_analysis.ipynb (to add) | A+B+C | Matched time/zone/weather comparisons |
+| 02_spatial_analysis.ipynb | B | Pickup zones, destinations, OD patterns |
+| [04_weather_impact.ipynb](04_weather_impact.ipynb) | C | Matched time and zone comparisons of pickup rates, base fares and duration across weather conditions |
 
 Use the shared quality masks, show sample sizes, clear large outputs before committing,
 and write conclusions only after executing the analysis. Do not overwrite another

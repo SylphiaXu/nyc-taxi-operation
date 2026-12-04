@@ -8,10 +8,12 @@ import pandas as pd
 import streamlit as st
 
 from app.charts import hourly_chart, weather_fare_chart, zone_map
+from app.weather_impact import render_weather_impact
 from src.services.dashboard import get_dashboard_data
 
 
 ZONE_FILE = Path(__file__).resolve().parents[1] / "data/reference/taxi_zones.geojson"
+PICKUP_MAP_HOVER = Path(__file__).with_name("pickup_map_hover.html")
 WEATHER = {
     "all": "全部天气",
     "dry": "无降水",
@@ -166,7 +168,9 @@ def render_dashboard(result, filters, geometry):
     with zone_tab:
         rows = result["zone_table"]
         if rows and summary["eligible_hours"]:
-            st.plotly_chart(zone_map(rows, geometry), width="stretch")
+            with st.container(key="pickup-zone-map", gap=None):
+                st.plotly_chart(zone_map(rows, geometry), width="stretch")
+                st.html(PICKUP_MAP_HOVER, unsafe_allow_javascript=True)
             download_results(rows, filters)
             with st.expander("查看分区明细"):
                 st.dataframe(
@@ -182,7 +186,9 @@ def render_dashboard(result, filters, geometry):
         else:
             st.info("当前筛选下没有可显示的时段数据。")
     with weather_tab:
-        render_weather(result, filters)
+        render_weather_impact(filters, geometry)
+        with st.expander("Quick unadjusted base-fare comparison"):
+            render_weather(result, filters)
     if result.get("insights"):
         with st.expander("历史提示"):
             for insight in result["insights"]:
