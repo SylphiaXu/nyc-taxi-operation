@@ -1,0 +1,16 @@
+.stApp:has(.st-key-pickup-zone-map) [data-testid="stMain"] [data-testid="stMetric"] {
+  background: white;
+  border: 1px solid #dce6e7;
+  border-top: 3px solid #edbd43;
+  border-radius: .55rem;
+  padding: .85rem 1rem;
+}
+
+.stApp:has(.st-key-pickup-zone-map) [data-testid="stAppDeployButton"] {
+  display: none;
+}
+
+.stApp:has(.st-key-pickup-zone-map) .st-key-pickup-zone-map .js-plotly-plot {
+  border-radius: .55rem;
+  box-shadow: inset 0 0 0 1px #dce6e7;
+}

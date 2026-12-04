@@ -6,11 +6,11 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 
-NAVY = "#172d45"
-TEAL = "#147d78"
+NAVY = "#142e3d"
+TEAL = "#086f67"
 AMBER = "#c77b25"
-MUTED = "#5d6d7e"
-GRID = "#e6ebe9"
+MUTED = "#536974"
+GRID = "#dce6e7"
 UNAVAILABLE = "#e9edef"
 WEATHER_LABELS = {
     "all": "All weather",
