@@ -1,0 +1,343 @@
+<style>
+  .pickup-borough-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem .75rem;
+    margin: .55rem 0 1rem;
+    font-size: .875rem;
+  }
+
+  .pickup-borough-controls select {
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: .35rem;
+    padding: .25rem .5rem;
+  }
+
+  .pickup-borough-controls select option {
+    background: white;
+    color: #172d45;
+  }
+
+  .st-key-pickup-zone-map .js-plotly-plot {
+    position: relative;
+  }
+
+  .pickup-zone-hover-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .pickup-zone-hover-shape path {
+    fill-rule: evenodd;
+    stroke: #142e3d;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 2px 3px #142e3d59);
+  }
+
+  .pickup-zone-tooltip {
+    position: absolute;
+    z-index: 4;
+    box-sizing: border-box;
+    width: max-content;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #142e3d;
+    color: white;
+    font: 18px / 1.35 Arial, sans-serif;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    visibility: hidden;
+  }
+</style>
+
+<div class="pickup-borough-controls">
+  <label for="pickup-borough-view">Map view</label>
+  <select id="pickup-borough-view" aria-describedby="pickup-borough-guide">
+    <option value="">All boroughs</option>
+    <option value="Bronx">Bronx</option>
+    <option value="Brooklyn">Brooklyn</option>
+    <option value="Manhattan">Manhattan</option>
+    <option value="Queens">Queens</option>
+    <option value="Staten Island">Staten Island</option>
+  </select>
+  <span id="pickup-borough-guide">Hover for zone details. Click a zone to zoom to its borough. Right-click the map to reset.</span>
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector(".st-key-pickup-zone-map");
+    if (!root || root.dataset.boroughViewMounted) return;
+    root.dataset.boroughViewMounted = "true";
+
+    const controllers = new WeakMap();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const enlargement = 2.1;
+    const gap = 16;
+    const padding = 8;
+    const preferredWidth = 280;
+    const minimumSideWidth = 176;
+    const rates = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const counts = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    const count = (value) => value == null ? "—" : counts.format(value);
+
+    function setTooltipText(tooltip, trace, index) {
+      const [name, borough, trips, hours, fares] = trace.customdata[index];
+      const lines = trace.showscale === false ? [borough, trips] : [
+        borough,
+        `${rates.format(trace.z[index])} pickups per eligible hour`,
+        `${count(trips)} pickups · ${count(hours)} eligible hours`,
+        `${count(fares)} valid base fares`,
+      ];
+      const heading = document.createElement("strong");
+      heading.textContent = name;
+      tooltip.replaceChildren(heading);
+      for (const line of lines) {
+        const row = document.createElement("div");
+        row.textContent = line;
+        tooltip.append(row);
+      }
+    }
+
+    function placeTooltip(tooltip, plotBox, mapBox, shapeBox) {
+      const left = Math.max(0, plotBox.left) + padding;
+      const right = Math.min(document.documentElement.clientWidth, plotBox.right) - padding;
+      const top = Math.max(0, plotBox.top) + padding;
+      const bottom = Math.min(document.documentElement.clientHeight, plotBox.bottom) - padding;
+      const rightOfShape = Math.min(shapeBox.right, mapBox.right) + gap;
+      const leftOfShape = Math.max(shapeBox.left, mapBox.left) - gap;
+      const belowShape = Math.min(shapeBox.bottom, mapBox.bottom) + gap;
+      const aboveShape = Math.max(shapeBox.top, mapBox.top) - gap;
+      const rightSpace = right - rightOfShape;
+      const leftSpace = leftOfShape - left;
+      const fitsRight = rightSpace >= minimumSideWidth;
+      const fitsLeft = leftSpace >= minimumSideWidth;
+      const availableWidth = fitsRight ? rightSpace : fitsLeft ? leftSpace : right - left;
+      tooltip.style.maxWidth = `${Math.min(preferredWidth, availableWidth)}px`;
+
+      const { width, height } = tooltip.getBoundingClientRect();
+      const centerY = (shapeBox.top + shapeBox.bottom - height) / 2;
+      let x;
+      let y;
+      if (fitsRight || fitsLeft) {
+        x = fitsRight ? rightOfShape : leftOfShape - width;
+        y = Math.max(top, Math.min(centerY, bottom - height));
+      } else {
+        x = Math.max(left, Math.min(rightOfShape, right - width));
+        y = bottom - belowShape >= height || aboveShape - height < top
+          ? belowShape
+          : aboveShape - height;
+      }
+      tooltip.style.left = `${x - plotBox.left}px`;
+      tooltip.style.top = `${y - plotBox.top}px`;
+      tooltip.style.visibility = "visible";
+    }
+
+    function emptyBounds() {
+      return [Infinity, Infinity, -Infinity, -Infinity];
+    }
+
+    function extendBounds(bounds, rings) {
+      for (const ring of rings) {
+        for (const [lon, lat] of ring) {
+          bounds[0] = Math.min(bounds[0], lon);
+          bounds[1] = Math.min(bounds[1], lat);
+          bounds[2] = Math.max(bounds[2], lon);
+          bounds[3] = Math.max(bounds[3], lat);
+        }
+      }
+    }
+
+    function boroughGeometry(plot) {
+      const areas = new Map([["", { bounds: emptyBounds(), zoneIds: [] }]]);
+      const byZone = new Map();
+      for (const trace of plot.data) {
+        const indices = new Map(Array.from(trace.locations, (id, index) => [Number(id), index]));
+        for (const { properties, geometry } of trace.geojson.features) {
+          const borough = properties.borough;
+          const id = Number(properties.zone_id);
+          if (!areas.has(borough)) areas.set(borough, { bounds: emptyBounds(), zoneIds: [] });
+          const area = areas.get(borough);
+          const rings = geometry.type === "Polygon" ? geometry.coordinates : geometry.coordinates.flat();
+          extendBounds(area.bounds, rings);
+          extendBounds(areas.get("").bounds, rings);
+          area.zoneIds.push(id);
+          byZone.set(id, { borough, rings, trace, index: indices.get(id) });
+        }
+      }
+      return { areas, byZone };
+    }
+
+    function attachBoroughView() {
+      const plot = root.querySelector(".js-plotly-plot");
+      const map = plot?._fullLayout?.map?._subplot?.map;
+      const select = root.querySelector("#pickup-borough-view");
+      if (!map || !select) return;
+      if (controllers.has(map)) {
+        controllers.get(map)(select);
+        return;
+      }
+
+      const canvas = map.getCanvasContainer();
+      const mapContainer = map.getContainer();
+      const overlay = document.createElementNS(svgNamespace, "svg");
+      const shape = document.createElementNS(svgNamespace, "path");
+      overlay.classList.add("pickup-zone-hover-shape");
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.append(shape);
+      mapContainer.append(overlay);
+      const tooltip = document.createElement("div");
+      tooltip.className = "pickup-zone-tooltip";
+      tooltip.setAttribute("role", "tooltip");
+      plot.append(tooltip);
+
+      const savedFilters = new Map();
+      let plotData;
+      let geometry;
+      let control;
+      let activeZone = null;
+      let selectedBorough = "";
+      let waitingForLayers = false;
+      canvas.style.cursor = "pointer";
+
+      function currentGeometry() {
+        if (plotData !== plot.data) {
+          plotData = plot.data;
+          geometry = boroughGeometry(plot);
+        }
+        return geometry;
+      }
+
+      function hideZone() {
+        activeZone = null;
+        overlay.style.visibility = "hidden";
+        tooltip.style.visibility = "hidden";
+      }
+
+      function fitSelectedBorough() {
+        const area = currentGeometry().areas.get(selectedBorough);
+        const sources = new Set(plot._fullData.map(trace => trace._glTrace?.sourceId));
+        const layers = (map.getStyle()?.layers ?? []).filter(layer => sources.has(layer.source));
+        if (!layers.length) {
+          if (!waitingForLayers) {
+            waitingForLayers = true;
+            map.once("idle", () => {
+              waitingForLayers = false;
+              fitSelectedBorough();
+            });
+          }
+          return;
+        }
+        const zoneFilter = ["in", ["to-number", ["id"], -1], ["literal", area.zoneIds]];
+        for (const { id } of layers) {
+          if (!savedFilters.has(id)) savedFilters.set(id, map.getFilter(id) ?? null);
+          const original = savedFilters.get(id);
+          const filter = original ? ["all", original, zoneFilter] : zoneFilter;
+          map.setFilter(id, selectedBorough ? filter : original);
+        }
+
+        const [west, south, east, north] = area.bounds;
+        const padding = Math.max(12, Math.min(36, map.getCanvas().clientWidth / 10));
+        map.stop();
+        map.fitBounds([[west, south], [east, north]], {
+          padding, bearing: 0, pitch: 0, duration: reducedMotion.matches ? 0 : 440, linear: true,
+        });
+      }
+
+      function focusBorough(borough) {
+        hideZone();
+        selectedBorough = borough;
+        control.value = borough;
+        fitSelectedBorough();
+      }
+
+      function bindControl(element) {
+        if (element === control) return;
+        control = element;
+        control.value = selectedBorough;
+        control.onchange = () => focusBorough(control.value);
+      }
+
+      function pickupAt(point) {
+        const { byZone } = currentGeometry();
+        const hit = map.queryRenderedFeatures(point).find(({ id, layer, properties }) => {
+          const zone = byZone.get(Number(id));
+          return layer.type === "fill" && properties.fc && zone &&
+            (!selectedBorough || zone.borough === selectedBorough);
+        });
+        if (!hit) return null;
+        const id = Number(hit.id);
+        return { id, color: hit.properties.fc, ...byZone.get(id) };
+      }
+
+      map.on("click", ({ point, originalEvent }) => {
+        if (originalEvent.button !== 0) return;
+        const zone = pickupAt(point);
+        if (zone && zone.borough !== selectedBorough) focusBorough(zone.borough);
+      });
+
+      map.on("mousemove", ({ point, originalEvent }) => {
+        if (originalEvent.buttons || map.isMoving()) {
+          hideZone();
+          return;
+        }
+        const zone = pickupAt(point);
+        if (!zone) {
+          hideZone();
+          return;
+        }
+        if (zone.id === activeZone) return;
+
+        // Project complete TLC boundaries rather than the tile-clipped hover hit.
+        const path = zone.rings.map(ring => {
+          const points = ring.map(coordinate => {
+            const { x, y } = map.project(coordinate);
+            return `${x.toFixed(2)},${y.toFixed(2)}`;
+          });
+          return `M${points.join("L")}Z`;
+        }).join("");
+        shape.setAttribute("d", path);
+        shape.setAttribute("fill", zone.color);
+        const bounds = shape.getBBox();
+        const x = bounds.x + bounds.width / 2;
+        const y = bounds.y + bounds.height / 2;
+        shape.setAttribute("transform", `translate(${x} ${y}) scale(${enlargement}) translate(${-x} ${-y})`);
+        overlay.style.visibility = "visible";
+        setTooltipText(tooltip, zone.trace, zone.index);
+        placeTooltip(
+          tooltip, plot.getBoundingClientRect(), mapContainer.getBoundingClientRect(), shape.getBoundingClientRect(),
+        );
+        activeZone = zone.id;
+      });
+
+      canvas.addEventListener("contextmenu", event => {
+        event.preventDefault();
+        focusBorough("");
+      });
+      canvas.addEventListener("mousedown", hideZone);
+      canvas.addEventListener("mouseleave", hideZone);
+      map.on("movestart", hideZone);
+      map.on("resize", hideZone);
+      plot.on("plotly_afterplot", () => {
+        hideZone();
+        const dataChanged = plotData !== plot.data;
+        if (dataChanged && selectedBorough) fitSelectedBorough();
+      });
+      controllers.set(map, bindControl);
+      bindControl(select);
+    }
+
+    new MutationObserver(attachBoroughView).observe(root, { childList: true, subtree: true });
+    attachBoroughView();
+  })();
+</script>

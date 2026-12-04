@@ -15,24 +15,26 @@ from src.services.dashboard import get_dashboard_data
 
 
 ZONE_FILE = Path(__file__).resolve().parents[1] / "data/reference/taxi_zones.geojson"
-PICKUP_MAP_HOVER = Path(__file__).with_name("pickup_map_hover.html")
+PICKUP_MAP_BOROUGH = Path(__file__).with_name("pickup_map_borough.html")
+DASHBOARD_STYLES = Path(__file__).with_name("dashboard.css")
+INSIGHTS_EN = Path(__file__).resolve().parents[1] / "data/reference/insight_catalog_en.json"
 WEATHER = {
-    "all": "全部天气",
-    "dry": "无降水",
-    "rain": "降雨",
-    "other_precipitation": "其他降水",
+    "all": "All weather",
+    "dry": "No precipitation",
+    "rain": "Rain",
+    "other_precipitation": "Other precipitation",
 }
-SERVICE = {"green": "绿车", "yellow": "黄车", "all": "黄车和绿车"}
-DAY_TYPE = {"Weekday": "工作日", "Weekend": "周末", "Federal holiday": "联邦节假日"}
+SERVICE = {"green": "Green taxi", "yellow": "Yellow taxi", "all": "Yellow and Green taxis"}
+DAY_TYPE = {"Weekday": "Weekday", "Weekend": "Weekend", "Federal holiday": "Federal holiday"}
 ERRORS = {
-    "invalid_filter": "筛选条件无效，请检查日期、时段和分区后重试。",
-    "source_coverage": "所选日期或车型超出已加载的行程范围，请调整筛选。",
-    "weather_coverage": "所选范围缺少天气观测。可改选「全部天气」或缩小日期范围。",
-    "database_error": "无法查询 PostgreSQL。请检查本地数据库配置，再应用筛选。",
+    "invalid_filter": "Invalid filters. Check the dates, hours and zones, then try again.",
+    "source_coverage": "The selected dates or taxi type are outside the loaded trip data. Adjust the filters.",
+    "weather_coverage": "Weather observations are missing for the selected range. Choose “All weather” or narrow the dates.",
+    "database_error": "Could not query PostgreSQL. Check the local database settings, then apply the filters again.",
 }
 EMPTY_STATES = {
-    "no_matching_hours": "筛选条件下没有可用小时。",
-    "zero_pickups": "有符合条件的小时，接客记录为 0。",
+    "no_matching_hours": "No hours match these filters.",
+    "zero_pickups": "Some hours match, but they have 0 recorded pickups.",
 }
 
 
@@ -46,32 +48,37 @@ def load_zones():
     return geometry, zones
 
 
+@st.cache_data
+def load_insight_text():
+    return json.loads(INSIGHTS_EN.read_text(encoding="utf-8"))
+
+
 def format_metric(value, pattern):
     return "—" if value is None else pattern.format(value)
 
 
 def filters_sidebar(zones):
     with st.sidebar.form("dashboard_filters"):
-        st.header("筛选")
+        st.header("Filters")
         dates = st.date_input(
-            "上车日期", value=(date(2025, 1, 1), date(2025, 1, 31)), key="dashboard_pickup_dates",
+            "Pickup dates", value=(date(2025, 1, 1), date(2025, 1, 31)), key="dashboard_pickup_dates",
             format="YYYY-MM-DD",
         )
-        taxi = st.selectbox("车型", list(SERVICE), format_func=SERVICE.get)
-        start, end = st.slider("上车时段", 0, 24, (17, 20), format="%02d:00")
-        days = st.multiselect("日期类型", list(DAY_TYPE), format_func=DAY_TYPE.get)
+        taxi = st.selectbox("Taxi type", list(SERVICE), format_func=SERVICE.get)
+        start, end = st.slider("Pickup hours", 0, 24, (17, 20), format="%02d:00")
+        days = st.multiselect("Day type", list(DAY_TYPE), format_func=DAY_TYPE.get)
         boroughs = sorted({zone["borough"] for zone in zones.values()})
-        borough = st.selectbox("行政区", [None, *boroughs], format_func=lambda x: x or "纽约五区")
+        borough = st.selectbox("Borough", [None, *boroughs], format_func=lambda x: x or "All five boroughs")
         zone_ids = st.multiselect(
-            "上车分区", sorted(zones, key=lambda key: zones[key]["zone_name"]),
+            "Pickup zones", sorted(zones, key=lambda key: zones[key]["zone_name"]),
             format_func=lambda key: f"{zones[key]['zone_name']} ({key})",
         )
-        weather = st.selectbox("天气", list(WEATHER), format_func=WEATHER.get)
+        weather = st.selectbox("Weather", list(WEATHER), format_func=WEATHER.get)
         comparison = st.selectbox(
-            "对照天气", [None, "dry", "rain", "other_precipitation"],
-            format_func=lambda x: WEATHER[x] if x else "无对照",
+            "Compare with weather", [None, "dry", "rain", "other_precipitation"],
+            format_func=lambda x: WEATHER[x] if x else "No comparison",
         )
-        submitted = st.form_submit_button("应用筛选", type="primary", width="stretch")
+        submitted = st.form_submit_button("Apply filters", type="primary", width="stretch")
 
     if submitted:
         st.session_state.pop("time_date_proposed", None)
@@ -99,14 +106,14 @@ def filters_sidebar(zones):
 
 def render_metrics(summary):
     tiles = st.columns(4)
-    tiles[0].metric("有效接客", format_metric(summary.get("trip_count"), "{:,}"))
-    tiles[1].metric("每小时接客", format_metric(summary.get("avg_trips_per_hour"), "{:,.1f}"))
-    tiles[2].metric("平均基础车费", format_metric(summary.get("avg_base_fare"), "${:,.2f}"))
-    tiles[3].metric("平均行程时长", format_metric(summary.get("avg_trip_duration_minutes"), "{:,.1f} 分钟"))
+    tiles[0].metric("Recorded pickups", format_metric(summary.get("trip_count"), "{:,}"))
+    tiles[1].metric("Pickups per hour", format_metric(summary.get("avg_trips_per_hour"), "{:,.1f}"))
+    tiles[2].metric("Mean base fare", format_metric(summary.get("avg_base_fare"), "${:,.2f}"))
+    tiles[3].metric("Mean trip duration", format_metric(summary.get("avg_trip_duration_minutes"), "{:,.1f} min"))
     st.caption(
-        f"符合条件的小时 {summary['eligible_hours']:,} · "
-        f"有效车费样本 {summary['fare_trip_count']:,} · "
-        f"有效时长样本 {summary['duration_trip_count']:,}"
+        f"Matching hours {summary['eligible_hours']:,} · "
+        f"Valid fare trips {summary['fare_trip_count']:,} · "
+        f"Valid duration trips {summary['duration_trip_count']:,}"
     )
 
 
@@ -115,16 +122,16 @@ def render_weather(result, filters):
     comparison = result.get("comparisons") or {}
     observed, requested = summary.get("weather_observed_hours"), summary.get("requested_hours")
     if requested is not None and observed is not None:
-        st.caption(f"有天气观测的小时 {observed:,} / {requested:,}")
+        st.caption(f"Hours with weather observations: {observed:,} / {requested:,}")
     if requested and not observed:
-        st.info("所选范围没有天气观测。全部天气下仍可查看行程和收费。")
+        st.info("No weather observations in the selected range. Trips and fares are still available under All weather.")
     elif summary.get("weather_zone_hours_complete") is False:
-        st.info("部分分区小时缺少天气观测。")
+        st.info("Some zone-hours are missing weather observations.")
     if not summary.get("fare_trip_count"):
-        st.info("当前筛选下没有有效基础车费样本。")
+        st.info("No valid base-fare trips for the current filters.")
     if comparison.get("status") == "unavailable":
         code = (comparison.get("error") or {}).get("code")
-        st.warning("对照组不可用。" + ERRORS.get(code, "请调整筛选后重试。"))
+        st.warning("Comparison group unavailable. " + ERRORS.get(code, "Adjust the filters and try again."))
     if summary.get("fare_trip_count") or (comparison.get("summary") or {}).get("fare_trip_count"):
         st.plotly_chart(
             weather_fare_chart(summary, comparison, weather_class=filters["weather_class"]),
@@ -146,7 +153,7 @@ def download_results(rows, filters):
     df["zone_ids_filter"] = ",".join(map(str, filters.get("zone_ids", [])))
     df["weather_class_filter"] = filters["weather_class"]
     st.download_button(
-        "下载当前分区结果（CSV）", df.to_csv(index=False).encode("utf-8-sig"),
+        "Download zone results (CSV)", df.to_csv(index=False).encode("utf-8-sig"),
         file_name="nyc_zone_summary.csv", mime="text/csv",
     )
 
@@ -155,12 +162,12 @@ def render_dashboard(result, filters, geometry):
     meta = result["meta"]
     if meta["status"] == "error":
         error = meta.get("error") or {}
-        st.error(ERRORS.get(error.get("code"), error.get("message", "查询失败，请调整筛选后重试。")))
+        st.error(ERRORS.get(error.get("code"), error.get("message", "Query failed. Adjust the filters and try again.")))
         return
 
     summary = result["summary"]
     heading = (
-        f"{filters['date_start']} 至 {filters['date_end']} · {SERVICE[filters['service']]} · "
+        f"{filters['date_start']} to {filters['date_end']} · {SERVICE[filters['service']]} · "
         f"{filters['hours'][0]:02d}:00–{filters['hours'][-1] + 1:02d}:00 · {WEATHER[filters['weather_class']]}"
     )
     st.caption(heading)
@@ -168,27 +175,27 @@ def render_dashboard(result, filters, geometry):
     if state in EMPTY_STATES:
         st.info(EMPTY_STATES[state])
     elif state == "low_sample":
-        st.warning(f"当前只有 {summary['trip_count']} 条接客记录，请结合样本量解读。")
+        st.warning(f"Only {summary['trip_count']} recorded pickups match. Interpret the results with the small sample in mind.")
 
     render_metrics(summary)
     zone_tab, time_tab, weather_tab = st.tabs(
-        ["上车分区", "Time Analysis", "天气与收费"], key="dashboard_panel", on_change="rerun",
+        ["Pickup zones", "Time Analysis", "Weather & fares"], key="dashboard_panel", on_change="rerun",
     )
     with zone_tab:
         rows = result["zone_table"]
         if rows and summary["eligible_hours"]:
             with st.container(key="pickup-zone-map", gap=None):
                 st.plotly_chart(zone_map(rows, geometry), width="stretch")
-                st.html(PICKUP_MAP_HOVER, unsafe_allow_javascript=True)
+                st.html(PICKUP_MAP_BOROUGH, unsafe_allow_javascript=True)
             download_results(rows, filters)
-            with st.expander("查看分区明细"):
+            with st.expander("View zone details"):
                 st.dataframe(
                     pd.DataFrame(rows)[["zone_id", "zone_name", "trip_count", "eligible_hours",
                                         "avg_trips_per_hour", "avg_base_fare", "fare_trip_count"]],
                     hide_index=True, width="stretch",
                 )
         else:
-            st.info("当前筛选下没有可显示的分区数据。")
+            st.info("No zone data to show for the current filters.")
     if time_tab.open:
         with time_tab:
             render_time_analysis(filters, meta["coverage"])
@@ -197,23 +204,28 @@ def render_dashboard(result, filters, geometry):
         with st.expander("Quick unadjusted base-fare comparison"):
             render_weather(result, filters)
     if result.get("insights"):
-        with st.expander("历史提示"):
+        english = load_insight_text()
+        with st.expander("Historical notes"):
             for insight in result["insights"]:
-                st.markdown(f"**{insight['title_cn']}**")
-                st.write(insight["text_cn"])
-                st.caption(insight["scope_label"])
+                text = english.get(insight["id"])
+                if text is None:
+                    continue
+                st.markdown(f"**{text['title']}**")
+                st.write(text["text"])
+                st.caption(text["scope"])
 
 
 def render_dashboard_page():
-    st.title("纽约出租车运营分析")
-    st.caption("纽约本地上车时间 · 五区 · NYC TLC 历史行程")
+    st.html(DASHBOARD_STYLES)
+    st.title("NYC Taxi Operations Dashboard")
+    st.caption("NYC local pickup time · Five boroughs · NYC TLC historical trips")
     geometry, zones = load_zones()
     submitted, filters = filters_sidebar(zones)
     if submitted or "dashboard" not in st.session_state:
         if filters is None:
-            st.warning("请选择起止日期和长度大于零的时段。")
+            st.warning("Select a start and end date and a pickup window longer than zero hours.")
         else:
-            with st.spinner("查询行程汇总…"):
+            with st.spinner("Querying trip summaries…"):
                 st.session_state.dashboard = (filters, get_dashboard_data(filters))
     if "dashboard" in st.session_state:
         active_filters, result = st.session_state.dashboard

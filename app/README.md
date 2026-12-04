@@ -16,11 +16,15 @@ python -m streamlit run app/streamlit_app.py
 
 应用读取数据库中实际加载的行程和天气范围。当前 A/B 验证备份提供 2025 全年天气及截至 2026 年 9 月的行程。选择缺少天气的范围时可查看全部天气下的行程，限定天气类别时页面会提示覆盖情况。可在侧栏选择当前天气和对照天气，查看两组平均基础车费和有效样本数。
 
+## Borough zoom
+
+Click any taxi zone on the homepage map or the pickup-zone map to zoom to its borough; zones in other boroughs are hidden. Right-click the map, or choose **All boroughs**, to return to the full city. On the dashboard map, hover over a zone to enlarge it and see its details. The map view is independent of the dashboard filters.
+
 ## Time Analysis
 
 The three views use the dashboard’s last applied filters. **Calendar & heatmap** shows the selected month's dates using the applied pickup hours, then expands to all hours for weekday comparisons and the inspected day. **24-hour rhythm** and **Pickups & trip time** use the applied dates and expand to all 24 hours. The bars and scatter distinguish the applied hours from the surrounding context.
 
-**Use this date in filters** fills the sidebar date range. **应用筛选** applies the proposed date to the dashboard. Time analysis reads date-by-hour aggregates from the same PostgreSQL warehouse. It preserves the dashboard’s weather coverage and daylight saving time rules.
+**Use this date in filters** fills the sidebar date range. **Apply filters** applies the proposed date to the dashboard. Time analysis reads date-by-hour aggregates from the same PostgreSQL warehouse. It preserves the dashboard’s weather coverage and daylight saving time rules.
 
 ## Weather impact
 
