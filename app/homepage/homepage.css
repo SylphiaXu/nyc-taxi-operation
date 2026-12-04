@@ -1,3 +1,6 @@
+.stApp:has(.taxi-homepage) {background:#171614}
+.stApp:has(.taxi-homepage) [data-testid="stHeader"] {background:#171614;color:#edebe8}
+.stApp:has(.taxi-homepage) [data-testid="stHeader"] :is(a,button) {color:#edebe8}
 .taxi-homepage {--ink:#142e3d;--muted:#536974;--teal:#086f67;--pale:#e9f4f0;--gold:#edbd43;--line:#dce6e7;--paper:#f7f9f8;--font:Arial,Helvetica,sans-serif}
 .taxi-homepage * {box-sizing:border-box}
 .taxi-homepage {margin:0;color:var(--ink);background:#fff;font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -34,10 +37,12 @@
 .taxi-homepage .map-head strong {font-size:16px}
 .taxi-homepage .map-head span {font-size:12px;color:#bdd6d7;letter-spacing:.6px}
 .taxi-homepage .map-canvas {position:relative;background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:38px 38px;margin:5px 18px 0}
-.taxi-homepage .map-canvas svg {width:100%;height:306px;display:block;overflow:visible}
-.taxi-homepage .taxi-zone {stroke:#112e3d;stroke-width:.6;stroke-linejoin:round;transition:opacity .2s,fill .2s}
-.taxi-homepage .taxi-zone.is-dim {opacity:.18}
+.taxi-homepage .map-canvas svg {width:100%;height:306px;display:block;overflow:hidden}
+.taxi-homepage .taxi-zone {stroke:#112e3d;stroke-width:.6;stroke-linejoin:round;cursor:zoom-in;transition:fill .2s}
+.taxi-homepage .taxi-zone.is-outside-borough {display:none}
 .taxi-homepage .taxi-zone.is-selected {fill:#edbd43}
+.taxi-homepage .map-canvas.is-zoomed .taxi-zone {cursor:default}
+.taxi-homepage .map-canvas.is-zoomed .map-label {display:none}
 .taxi-homepage .map-label {position:absolute;font-size:10px;font-weight:700;letter-spacing:.9px;color:#c5dcdb;pointer-events:none;white-space:nowrap}
 .taxi-homepage .map-label.bronx {top:11%;left:62%}
 .taxi-homepage .map-label.manhattan {top:31%;left:32%;transform:rotate(-52deg)}
