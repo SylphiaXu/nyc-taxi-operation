@@ -18,7 +18,7 @@ python -m streamlit run app/streamlit_app.py
 
 ## Borough zoom
 
-Click any taxi zone on the homepage map or the pickup-zone map to zoom to its borough; zones in other boroughs are hidden. Right-click the map, or choose **All boroughs**, to return to the full city. On the dashboard map, hover over a zone to enlarge it and see its details. The map view is independent of the dashboard filters.
+Click any taxi zone on the homepage map, the pickup-zone map or the weather comparison map to zoom to its borough; zones in other boroughs are hidden. Right-click the map, or choose **All boroughs**, to return to the full city. On the dashboard and weather maps, hover over a zone to enlarge it and see its details. The map view is independent of the dashboard filters.
 
 ## Time Analysis
 

@@ -1,9 +1,13 @@
 """Plotly figures for the PostgreSQL dashboard service's JSON payload."""
 
 import math
+from pathlib import Path
 
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+
+
+BOROUGH_ZOOM = Path(__file__).with_name("pickup_map_borough.html")
 
 
 NAVY = "#142e3d"
@@ -29,6 +33,18 @@ def _layout(figure, height):
         plot_bgcolor="white",
         font=dict(color=NAVY, family="Arial, sans-serif", size=13),
         hoverlabel=dict(bgcolor=NAVY, font_color="white"),
+    )
+
+
+def borough_zoom_html(container_key, *, tooltip="pickup"):
+    """Hover enlargement, click-to-zoom and right-click reset for the zone map in st.container(key=container_key).
+
+    tooltip="pickup" reads zone_map's customdata tuples; "html" shows each zone's customdata hover text.
+    """
+    return (
+        BOROUGH_ZOOM.read_text(encoding="utf-8")
+        .replace("__MAP_KEY__", container_key)
+        .replace("__TOOLTIP__", tooltip)
     )
 
 

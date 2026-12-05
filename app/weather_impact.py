@@ -3,6 +3,7 @@
 import pandas as pd
 import streamlit as st
 
+from app.charts import borough_zoom_html
 from app.weather_charts import IMPACT_METRICS, impact_bars, impact_map, impact_treemap
 from src.services.weather_impact import get_weather_impact
 
@@ -145,7 +146,11 @@ def _render_report(report, scope, geometry):
         "Blue shows an increase from the matched reference. Orange shows a decrease. "
         "Gray means an estimate is unavailable or the zone is outside the selection."
     )
-    st.plotly_chart(impact_map(rows, geometry, metric), width="stretch", key="weather_impact_map")
+    with st.container(key="weather-zone-map", gap=None):
+        st.plotly_chart(
+            impact_map(rows, geometry, metric, custom_hover=True), width="stretch", key="weather_impact_map",
+        )
+        st.html(borough_zoom_html("weather-zone-map", tooltip="html"), unsafe_allow_javascript=True)
 
     st.markdown("#### Weather comparison by borough and pickup zone")
     st.caption(

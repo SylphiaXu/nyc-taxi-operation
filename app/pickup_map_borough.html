@@ -21,7 +21,7 @@
     color: #172d45;
   }
 
-  .st-key-pickup-zone-map .js-plotly-plot {
+  .st-key-__MAP_KEY__ .js-plotly-plot {
     position: relative;
   }
 
@@ -57,11 +57,16 @@
     pointer-events: none;
     visibility: hidden;
   }
+
+  .pickup-zone-tooltip.is-detailed {
+    font-size: 14px;
+    line-height: 1.4;
+  }
 </style>
 
 <div class="pickup-borough-controls">
-  <label for="pickup-borough-view">Map view</label>
-  <select id="pickup-borough-view" aria-describedby="pickup-borough-guide">
+  <label for="__MAP_KEY__-view">Map view</label>
+  <select id="__MAP_KEY__-view" aria-describedby="__MAP_KEY__-guide">
     <option value="">All boroughs</option>
     <option value="Bronx">Bronx</option>
     <option value="Brooklyn">Brooklyn</option>
@@ -69,12 +74,12 @@
     <option value="Queens">Queens</option>
     <option value="Staten Island">Staten Island</option>
   </select>
-  <span id="pickup-borough-guide">Hover for zone details. Click a zone to zoom to its borough. Right-click the map to reset.</span>
+  <span id="__MAP_KEY__-guide">Hover for zone details. Click a zone to zoom to its borough. Right-click the map to reset.</span>
 </div>
 
 <script>
   (() => {
-    const root = document.querySelector(".st-key-pickup-zone-map");
+    const root = document.querySelector(".st-key-__MAP_KEY__");
     if (!root || root.dataset.boroughViewMounted) return;
     root.dataset.boroughViewMounted = "true";
 
@@ -82,16 +87,35 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const svgNamespace = "http://www.w3.org/2000/svg";
+    // "html": each zone's customdata is the app's hover text (bold, line breaks and plain text only).
+    const detailedTooltip = "__TOOLTIP__" === "html";
     const enlargement = 2.1;
     const gap = 16;
     const padding = 8;
-    const preferredWidth = 280;
+    const preferredWidth = detailedTooltip ? 400 : 280;
     const minimumSideWidth = 176;
     const rates = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const counts = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
     const count = (value) => value == null ? "—" : counts.format(value);
 
+    function appendHoverText(target, html) {
+      const copy = (from, to) => {
+        for (const node of from.childNodes) {
+          if (node.nodeType === Node.TEXT_NODE) to.append(node.textContent);
+          else if (node.nodeName === "BR") to.append(document.createElement("br"));
+          else if (node.nodeName === "B") copy(node, to.appendChild(document.createElement("strong")));
+          else copy(node, to);
+        }
+      };
+      copy(new DOMParser().parseFromString(html, "text/html").body, target);
+    }
+
     function setTooltipText(tooltip, trace, index) {
+      if (detailedTooltip) {
+        tooltip.replaceChildren();
+        appendHoverText(tooltip, String(trace.customdata[index]));
+        return;
+      }
       const [name, borough, trips, hours, fares] = trace.customdata[index];
       const lines = trace.showscale === false ? [borough, trips] : [
         borough,
@@ -181,7 +205,7 @@
     function attachBoroughView() {
       const plot = root.querySelector(".js-plotly-plot");
       const map = plot?._fullLayout?.map?._subplot?.map;
-      const select = root.querySelector("#pickup-borough-view");
+      const select = root.querySelector("#__MAP_KEY__-view");
       if (!map || !select) return;
       if (controllers.has(map)) {
         controllers.get(map)(select);
@@ -197,7 +221,7 @@
       overlay.append(shape);
       mapContainer.append(overlay);
       const tooltip = document.createElement("div");
-      tooltip.className = "pickup-zone-tooltip";
+      tooltip.className = detailedTooltip ? "pickup-zone-tooltip is-detailed" : "pickup-zone-tooltip";
       tooltip.setAttribute("role", "tooltip");
       plot.append(tooltip);
 

@@ -120,8 +120,12 @@ def _color(score, edge):
     return sample_colorscale(COLORSCALE, [0.5 + 0.5 * clipped / edge])[0]
 
 
-def impact_map(rows, geojson, metric):
-    """Map a signed change on B's WGS84 taxi zones, with gray unavailable areas."""
+def impact_map(rows, geojson, metric, *, custom_hover=False):
+    """Map a signed change on B's WGS84 taxi zones, with gray unavailable areas.
+
+    custom_hover=True turns off Plotly's hover label so the app's borough-zoom script
+    (app/pickup_map_borough.html) can show the same text beside the enlarged zone.
+    """
     scores = _scores(rows, metric)
     edge = _scale_edge(scores, metric)
     low = "≤" if min(scores.values(), default=0) < -edge else ""
@@ -163,7 +167,7 @@ def impact_map(rows, geojson, metric):
             ),
             marker=dict(line=dict(color="#ffffff" if available else "#bdc7d2", width=0.6)),
             customdata=hover,
-            hovertemplate="%{customdata}<extra></extra>",
+            **({"hoverinfo": "none"} if custom_hover else {"hovertemplate": "%{customdata}<extra></extra>"}),
         ))
     _layout(figure, 520)
     figure.update_layout(

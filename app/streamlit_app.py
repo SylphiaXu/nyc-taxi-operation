@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from app.charts import weather_fare_chart, zone_map
+from app.charts import borough_zoom_html, weather_fare_chart, zone_map
 from app.homepage import render_homepage
 from app.time_analysis import render_time_analysis
 from app.weather_impact import render_weather_impact
@@ -15,7 +15,6 @@ from src.services.dashboard import get_dashboard_data
 
 
 ZONE_FILE = Path(__file__).resolve().parents[1] / "data/reference/taxi_zones.geojson"
-PICKUP_MAP_BOROUGH = Path(__file__).with_name("pickup_map_borough.html")
 DASHBOARD_STYLES = Path(__file__).with_name("dashboard.css")
 INSIGHTS_EN = Path(__file__).resolve().parents[1] / "data/reference/insight_catalog_en.json"
 WEATHER = {
@@ -186,7 +185,7 @@ def render_dashboard(result, filters, geometry):
         if rows and summary["eligible_hours"]:
             with st.container(key="pickup-zone-map", gap=None):
                 st.plotly_chart(zone_map(rows, geometry), width="stretch")
-                st.html(PICKUP_MAP_BOROUGH, unsafe_allow_javascript=True)
+                st.html(borough_zoom_html("pickup-zone-map"), unsafe_allow_javascript=True)
             download_results(rows, filters)
             with st.expander("View zone details"):
                 st.dataframe(

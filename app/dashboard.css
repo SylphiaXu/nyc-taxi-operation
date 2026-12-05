@@ -10,7 +10,8 @@
   display: none;
 }
 
-.stApp:has(.st-key-pickup-zone-map) .st-key-pickup-zone-map .js-plotly-plot {
+.stApp:has(.st-key-pickup-zone-map) .st-key-pickup-zone-map .js-plotly-plot,
+.stApp:has(.st-key-pickup-zone-map) .st-key-weather-zone-map .js-plotly-plot {
   border-radius: .55rem;
   box-shadow: inset 0 0 0 1px #dce6e7;
 }
