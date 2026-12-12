@@ -13,6 +13,43 @@ demand, total passenger charges as profit, or historical rankings as optimal dis
 [中文开始说明](docs/GETTING_STARTED_CN.md) · [Team workflow](CONTRIBUTING.md) ·
 [Data access](docs/DATA_ACCESS.md) · [Migration record](docs/MIGRATION.md)
 
+## Reproduce the course submission
+
+The [final submission notebook](notebooks/05_final_submission.ipynb) runs the
+Python ETL on the January 2025 Green Taxi file. It includes saved outputs so
+readers can review the results directly on GitHub.
+
+To rerun the notebook, clone this repository, activate a Python 3.12 virtual
+environment, and run the following from the repository root:
+
+```bash
+python -m pip install -r requirements-analysis.txt
+jupyter lab notebooks/05_final_submission.ipynb
+```
+
+In JupyterLab, select **Restart Kernel and Run All Cells**. The notebook uses
+the committed taxi zone, calendar, and weather references and downloads the
+reviewed TLC Parquet file if a local copy is unavailable. The default run
+requires no PostgreSQL connection. It preserves all 48,326 input rows and
+checks the evening pickup counts and eligible hours for all 262 zones
+against the saved PostgreSQL acceptance result.
+
+To reproduce the full application, follow the
+[data access guide](docs/DATA_ACCESS.md) and the
+[warehouse handoff](docs/handoff/START_HERE_B_CN.md) to obtain the aggregate
+bundle, configure PostgreSQL, and load the data. Keep the connection settings
+in a local `.env` using [.env.example](.env.example) as a template. From the
+repository root, run:
+
+```bash
+python -m pip install -r requirements-app.txt
+python -m src.database check
+python scripts/check_B_handoff.py --database
+python -m streamlit run app/streamlit_app.py
+```
+
+Use the URL printed by Streamlit to open the homepage and dashboard.
+
 ## A → B handoff: start here
 
 **B: open [the step-by-step handoff](docs/handoff/START_HERE_B_CN.md).** It includes
